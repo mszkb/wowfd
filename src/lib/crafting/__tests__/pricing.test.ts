@@ -114,5 +114,16 @@ describe("priceCrate", () => {
     expect(v.costPerFavor).toBe(300);
     expect(v.warnings).toEqual(["B: nur 5 angeboten, 10 benötigt"]);
     expect(v.assumptions.length).toBe(2);
+    expect(v.crateAvailable).toBe(1);
+    expect(v.fillOptions[0].available).toBe(100);
+  });
+
+  it("nennt die angebotene Menge des Writs selbst nur bei Blizzard", () => {
+    const s = snap([[100, { minBuyout: 2_000, marketValue: 2_000, quantity: 7 }], [10, { minBuyout: 10, marketValue: 10, quantity: 40 }]], [100, 10]);
+    const blizz = priceWrit(writ(), priceLookup(s, "blizzard", "minBuyout"), factions);
+    expect(blizz.writAvailable).toBe(7);
+    expect(blizz.requiredItems[0].available).toBe(40);
+    const tsm = priceWrit(writ(), priceLookup(s, "tsm", "marketValue"), factions);
+    expect("writAvailable" in tsm).toBe(false);
   });
 });

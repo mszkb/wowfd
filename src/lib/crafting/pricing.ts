@@ -109,6 +109,8 @@ export interface WritView {
   requiredLevel: number | null;
   writPrice: number | null;
   writPriceStatus: PriceStatus;
+  /** Angebotene Menge des Writs selbst (nur Blizzard). */
+  writAvailable?: number;
   requiredItems: Line[];
   itemsCost: number | null;
   totalCost: number | null;
@@ -150,6 +152,7 @@ export function priceWrit(writ: Writ, prices: PriceLookup, factions: CraftingDat
     requiredLevel: writ.requiredLevel,
     writPrice: writPrice.price,
     writPriceStatus: writPrice.status,
+    ...(writPrice.available !== undefined ? { writAvailable: writPrice.available } : {}),
     requiredItems: lines,
     itemsCost,
     totalCost,
@@ -191,6 +194,8 @@ export interface CrateView {
   sealedCrateItemId: number | null;
   cratePrice: number | null;
   cratePriceStatus: PriceStatus;
+  /** Angebotene Menge der leeren Kiste (nur Blizzard). */
+  crateAvailable?: number;
   /** Alle Füllungen mit Kosten; es genügt eine davon. */
   fillOptions: Line[];
   /** Günstigste Füllung mit bekanntem Preis. */
@@ -237,6 +242,7 @@ export function priceCrate(crate: Crate, prices: PriceLookup, factions: Crafting
     sealedCrateItemId: crate.sealedCrateItemId,
     cratePrice: cratePrice.price,
     cratePriceStatus: cratePrice.status,
+    ...(cratePrice.available !== undefined ? { crateAvailable: cratePrice.available } : {}),
     fillOptions: options,
     cheapestFill,
     fillCost,
