@@ -22,6 +22,8 @@ dieselben Daten als JSON ohne Anmeldung.
   119/120/121 Roleplay, 123/124/125 Roleplay PvP.
   Felder: `tsmUpdatedAt` (Datenstand der Quelle), `fetchedAt` (Abrufzeit), `categories`,
   `items[]` mit `itemId`, `name`, `category`, `values` und bei Kräutern `farm` (Zonen, Route).
+  Für die Seite gedacht: bei leerem Cache ruft dieser Endpunkt TSM bzw. Blizzard ab. KI-Assistenten
+  nutzen stattdessen `/api/items` (nur gespeicherter Stand).
 - [/api/history?itemId=13468&region=eu&days=30](/api/history?itemId=13468&region=eu&days=30):
   Preisverlauf eines Items. `days` von 1 bis 365. Antwort: `points[]` mit `t` und `values`.
   `source` und `house` wie bei `/api/prices`.

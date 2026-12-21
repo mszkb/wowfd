@@ -11,7 +11,10 @@ Die API ist offen (kein Schlüssel) und nur lesend. In ChatGPT bindest du sie am
 3. *Aktionen → Neue Aktion erstellen*:
    - *Authentifizierung*: **Keine**.
    - *Schema*: **Aus URL importieren** → `https://wowfd.vercel.app/openapi.json`
-     (oder den Inhalt von `public/openapi.json` einfügen).
+     (oder den Inhalt von `public/openapi.json` einfügen). Die Spezifikation enthält nur Endpunkte,
+     die aus dem gespeicherten Stand lesen: `getWrits`, `getCrates`, `getItems`, `getItemsBatch`,
+     `getCoverage`, `getHistory`. Keine Anfrage über die Action löst einen Abruf bei Blizzard oder
+     TSM aus; die Preise aktualisiert ein täglicher Cron (05:00 UTC).
    - Die Datenschutz-URL braucht ChatGPT nur, wenn du den GPT öffentlich teilst.
 4. Testen, z. B. „Welche Writs bringen am günstigsten Ruf für die Horde auf EU, PvE?“ –
    ChatGPT fragt beim ersten Aufruf, ob es `wowfd.vercel.app` ansprechen darf.
@@ -28,9 +31,9 @@ ohne beides kommt die regionweite TSM-Statistik.
 
 Abfragen:
 - Writs: getWrits. Immer `fields` und `limit` setzen, z. B.
-  fields=name,tier,requiredItems,totalCost,netCost,reputation,netCostPer1000Rep,accuracy,assumptions
+  fields=name,tier,writPrice,writAvailable,requiredItems,totalCost,netCost,reputation,netCostPer1000Rep,accuracy,assumptions
   sort=netCostPer1000Rep (aufsteigend = günstigster Ruf), limit=20. tier=journeyman|expert|artisan.
-- Kisten: getCrates (fields=name,tier,quality,cheapestFill,fillCost,totalCost,merchantsFavor,costPerFavor,accuracy).
+- Kisten: getCrates (fields=name,tier,quality,cratePrice,crateAvailable,cheapestFill,fillOptions,fillCost,totalCost,merchantsFavor,costPerFavor,accuracy).
 - Einzelne Items: getItems mit ids=… (kommagetrennt) oder getItemsBatch.
 - Datenlücken und Qualität: getCoverage.
 - Item-IDs zu Namen bekommst du aus requiredItems bzw. den Antworten; rate keine IDs.
@@ -45,11 +48,25 @@ Regeln:
   Preisstatistik; not_in_snapshot = Item nicht im gespeicherten Stand.
 - Nenne den Datenstand (meta.dataUpdatedAt) und weise auf meta.stale und meta.warnings hin.
 - Höchstens 120 Anfragen pro Minute: lieber eine Abfrage mit mehreren IDs als viele einzelne.
+
+Einkaufslisten und Mengen:
+- Angebotene Mengen gibt es nur mit ruleset+faction (Blizzard-Auktionshaus), nicht bei TSM:
+  writAvailable (leerer Writ), crateAvailable (leere Kiste), requiredItems[].available und
+  fillOptions[].available bzw. cheapestFill.available (Materialien). Fehlt das Feld, ist die Menge
+  unbekannt; ist ein Item nicht angeboten, steht priceStatus=no_listings.
+- Preise sind der günstigste Sofortkauf je Stück (minBuyout). Wer viele Stück kauft, zahlt oft
+  mehr; nenne das bei großen Listen.
+- Benötigte Stückzahlen je Writ sind derzeit unbelegt (quantity=null, gerechnet mit
+  quantityUsed=1). Kosten und Mengen für Writs sind deshalb Untergrenzen; sag das ausdrücklich
+  und frage nach der tatsächlichen Stückzahl, wenn der Nutzer sie kennt.
+- Für mehrere Writs oder Kisten: Mengen je Item summieren und mit available vergleichen.
 ```
 
 ## Alternative: MCP
 
 Für Clients mit MCP-Unterstützung gibt es `POST https://wowfd.vercel.app/api/mcp`
-(Streamable HTTP, ohne Anmeldung, Tools `get_writs`, `get_crates`, `get_item_prices`,
-`get_coverage`). Ob und wie ChatGPT eigene MCP-Server einbindet, hängt von Plan und Einstellungen ab;
+(Streamable HTTP, ohne Anmeldung, nur lesend). Tools: `get_writs`, `get_crates`,
+`get_item_prices`, `get_coverage` – mit denselben Parametern und Feldern wie die Action. Alle Tools
+lesen nur den gespeicherten Stand; die Preistabellen der Seite (`/api/prices`) sind über MCP nicht
+erreichbar. Ob und wie ChatGPT eigene MCP-Server einbindet, hängt von Plan und Einstellungen ab;
 die Custom-GPT-Action oben funktioniert ohne das.

@@ -567,52 +567,6 @@
     }
    }
   },
-  "/api/prices": {
-   "get": {
-    "operationId": "getPrices",
-    "summary": "Bestehender Endpunkt: Preistabellen (Kräuter, Bufffood, …); kann die Quelle abrufen",
-    "parameters": [
-     {
-      "name": "region",
-      "in": "query",
-      "description": "Region",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "eu",
-        "us"
-       ],
-       "default": "eu"
-      }
-     },
-     {
-      "name": "source",
-      "in": "query",
-      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
-      "schema": {
-       "type": "string",
-       "enum": [
-        "tsm",
-        "blizzard"
-       ]
-      }
-     },
-     {
-      "name": "house",
-      "in": "query",
-      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
-      "schema": {
-       "type": "integer"
-      }
-     }
-    ],
-    "responses": {
-     "200": {
-      "description": "Preise"
-     }
-    }
-   }
-  },
   "/api/history": {
    "get": {
     "operationId": "getHistory",
@@ -869,6 +823,10 @@
      "writPriceStatus": {
       "$ref": "#/components/schemas/PriceStatus"
      },
+     "writAvailable": {
+      "type": "integer",
+      "description": "Angebotene Menge des Writs selbst (nur blizzard)"
+     },
      "requiredItems": {
       "type": "array",
       "items": {
@@ -1026,6 +984,10 @@
      },
      "cratePriceStatus": {
       "$ref": "#/components/schemas/PriceStatus"
+     },
+     "crateAvailable": {
+      "type": "integer",
+      "description": "Angebotene Menge der leeren Kiste (nur blizzard)"
      },
      "fillOptions": {
       "type": "array",
