@@ -1,0 +1,259 @@
+/**
+ * Preisberechnung für Writs und Waylaid Crates aus einem vorhandenen Snapshot.
+ * Rein und synchron: keine Netzwerkzugriffe, ein Snapshot reicht für beliebig viele Writs.
+ * Alle Geldbeträge in Kupfer (10.000 Kupfer = 1 Gold).
+ */
+import type { SourceKey } from "../sources";
+import type { Snapshot } from "../tsm";
+import type { Crate, CraftingDataset, ItemRef, Side, Writ } from "./types";
+
+/**
+ * ok: Preis vorhanden.
+ * no_listings: Item wird verfolgt, im Auktionshaus aber gerade nicht angeboten (nur Blizzard).
+ * no_price_data: Quelle hat für das Item keine Statistik bzw. keinen Wert im gewählten Feld.
+ * not_in_snapshot: Item war beim Abruf nicht verfolgt oder es gibt keinen Snapshot.
+ */
+export type PriceStatus = "ok" | "no_listings" | "no_price_data" | "not_in_snapshot";
+
+export interface PriceInfo {
+  itemId: number;
+  price: number | null;
+  status: PriceStatus;
+  /** Angebotene Menge (nur Blizzard). */
+  available?: number;
+}
+
+export const PRICE_FIELDS: Record<SourceKey, readonly string[]> = {
+  tsm: ["marketValue", "historical", "avgSalePrice"],
+  blizzard: ["minBuyout"],
+};
+export const DEFAULT_PRICE_FIELD: Record<SourceKey, string> = { tsm: "marketValue", blizzard: "minBuyout" };
+
+export type PriceLookup = (itemId: number) => PriceInfo;
+
+/** Index über einen Snapshot: O(1) je Item, einmal pro Anfrage aufgebaut. */
+export function priceLookup(snapshot: Snapshot | null, source: SourceKey, field: string): PriceLookup {
+  const byId = new Map(snapshot?.items.map((i) => [i.itemId, i]) ?? []);
+  const tracked = new Set(snapshot?.trackedItemIds ?? []);
+  return (itemId) => {
+    const item = byId.get(itemId);
+    if (item) {
+      const v = item.values[field];
+      const available = source === "blizzard" ? item.values.quantity : undefined;
+      if (typeof v === "number" && v > 0) {
+        return { itemId, price: Math.round(v), status: "ok", ...(available !== undefined ? { available } : {}) };
+      }
+      return { itemId, price: null, status: "no_price_data" };
+    }
+    if (!snapshot || !tracked.has(itemId)) return { itemId, price: null, status: "not_in_snapshot" };
+    return { itemId, price: null, status: source === "blizzard" ? "no_listings" : "no_price_data" };
+  };
+}
+
+export interface Line {
+  itemId: number | null;
+  name: string;
+  /** Belegte Stückzahl; null = unbelegt. */
+  quantity: number | null;
+  /** Für die Rechnung verwendete Stückzahl (bei fehlender Angabe die Mindestmenge 1). */
+  quantityUsed: number;
+  unitPrice: number | null;
+  priceStatus: PriceStatus | "unresolved_item";
+  cost: number | null;
+  available?: number;
+}
+
+function line(ref: ItemRef, prices: PriceLookup): Line {
+  const quantityUsed = ref.quantity ?? 1;
+  if (ref.itemId === null) {
+    return { ...ref, quantityUsed, unitPrice: null, priceStatus: "unresolved_item", cost: null };
+  }
+  const p = prices(ref.itemId);
+  return {
+    itemId: ref.itemId,
+    name: ref.name,
+    quantity: ref.quantity,
+    quantityUsed,
+    unitPrice: p.price,
+    priceStatus: p.status,
+    cost: p.price === null ? null : p.price * quantityUsed,
+    ...(p.available !== undefined ? { available: p.available } : {}),
+  };
+}
+
+const sum = (values: (number | null)[]) =>
+  values.some((v) => v === null) ? null : values.reduce<number>((a, b) => a + (b as number), 0);
+
+/** Ruf für eine Seite; ohne Seite der gemeinsame Wert, falls alle Fraktionen gleich viel geben. */
+export function reputationFor(
+  rewards: { factionId: number; value: number }[],
+  factions: CraftingDataset["factions"],
+  side?: Side,
+): number | null {
+  if (side) {
+    const id = factions.find((f) => f.side === side)?.id;
+    return rewards.find((r) => r.factionId === id)?.value ?? null;
+  }
+  const values = new Set(rewards.map((r) => r.value));
+  return values.size === 1 ? [...values][0] : null;
+}
+
+const per = (cost: number | null, amount: number | null, unit: number) =>
+  cost === null || !amount ? null : Math.round((cost / amount) * unit);
+
+export interface WritView {
+  itemId: number;
+  questId: number | null;
+  name: string;
+  tier: Writ["tier"];
+  requiredLevel: number | null;
+  writPrice: number | null;
+  writPriceStatus: PriceStatus;
+  requiredItems: Line[];
+  itemsCost: number | null;
+  totalCost: number | null;
+  goldReward: number | null;
+  /** Gesamtkosten minus Goldbelohnung; negativ = Gewinn. */
+  netCost: number | null;
+  reputation: number | null;
+  reputationByFaction: Writ["reputation"];
+  netCostPer1000Rep: number | null;
+  /** exact: alle Eingaben belegt; estimate: siehe assumptions. */
+  accuracy: "exact" | "estimate";
+  assumptions: string[];
+  warnings: string[];
+  turnIn: Writ["turnIn"];
+  repeatable: boolean | null;
+  prerequisites: Writ["prerequisites"];
+  sources: string[];
+  verifiedAt: string;
+  missing: string[];
+}
+
+export function priceWrit(writ: Writ, prices: PriceLookup, factions: CraftingDataset["factions"], side?: Side): WritView {
+  const writPrice = prices(writ.itemId);
+  const lines = writ.requiredItems.map((r) => line(r, prices));
+  const itemsCost = lines.length ? sum(lines.map((l) => l.cost)) : null;
+  const totalCost = itemsCost === null || writPrice.price === null ? null : writPrice.price + itemsCost;
+  const assumptions: string[] = [];
+  if (lines.some((l) => l.quantity === null)) {
+    assumptions.push("requiredItems.quantity unbelegt: mit Mindestmenge 1 gerechnet (Kosten sind eine Untergrenze)");
+  }
+  if (writ.goldReward === null) assumptions.push("goldReward unbelegt: mit 0 gerechnet");
+  const netCost = totalCost === null ? null : totalCost - (writ.goldReward ?? 0);
+  const reputation = reputationFor(writ.reputation, factions, side);
+  return {
+    itemId: writ.itemId,
+    questId: writ.questId,
+    name: writ.name,
+    tier: writ.tier,
+    requiredLevel: writ.requiredLevel,
+    writPrice: writPrice.price,
+    writPriceStatus: writPrice.status,
+    requiredItems: lines,
+    itemsCost,
+    totalCost,
+    goldReward: writ.goldReward,
+    netCost,
+    reputation,
+    reputationByFaction: writ.reputation,
+    netCostPer1000Rep: per(netCost, reputation, 1000),
+    accuracy: assumptions.length ? "estimate" : "exact",
+    assumptions,
+    warnings: warningsFor(lines),
+    turnIn: writ.turnIn,
+    repeatable: writ.repeatable,
+    prerequisites: writ.prerequisites,
+    sources: writ.sources,
+    verifiedAt: writ.verifiedAt,
+    missing: writ.missing,
+  };
+}
+
+function warningsFor(lines: Line[]): string[] {
+  const out: string[] = [];
+  for (const l of lines) {
+    if (l.priceStatus !== "ok") out.push(`${l.name}: ${l.priceStatus}`);
+    else if (l.available !== undefined && l.available < l.quantityUsed) {
+      out.push(`${l.name}: nur ${l.available} angeboten, ${l.quantityUsed} benötigt`);
+    }
+  }
+  return out;
+}
+
+export interface CrateView {
+  itemId: number;
+  name: string;
+  tier: Crate["tier"];
+  category: string;
+  quality: string | null;
+  requiredLevel: number | null;
+  sealedCrateItemId: number | null;
+  cratePrice: number | null;
+  cratePriceStatus: PriceStatus;
+  /** Alle Füllungen mit Kosten; es genügt eine davon. */
+  fillOptions: Line[];
+  /** Günstigste Füllung mit bekanntem Preis. */
+  cheapestFill: Line | null;
+  fillCost: number | null;
+  totalCost: number | null;
+  merchantsFavor: number | null;
+  goldReward: number | null;
+  netCost: number | null;
+  costPerFavor: number | null;
+  reputation: number | null;
+  netCostPer1000Rep: number | null;
+  accuracy: "exact" | "estimate";
+  assumptions: string[];
+  warnings: string[];
+  turnIn: Crate["turnIn"];
+  repeatable: boolean | null;
+  sources: string[];
+  verifiedAt: string;
+  missing: string[];
+}
+
+export function priceCrate(crate: Crate, prices: PriceLookup, factions: CraftingDataset["factions"], side?: Side): CrateView {
+  const cratePrice = prices(crate.itemId);
+  const options = crate.fillOptions.map((r) => line(r, prices));
+  const priced = options.filter((o) => o.cost !== null).sort((a, b) => a.cost! - b.cost!);
+  const cheapestFill = priced[0] ?? null;
+  const fillCost = cheapestFill?.cost ?? null;
+  const totalCost = fillCost === null || cratePrice.price === null ? null : cratePrice.price + fillCost;
+  const assumptions: string[] = [];
+  if (crate.goldReward === null) assumptions.push("goldReward unbelegt: mit 0 gerechnet");
+  if (priced.length > 0 && priced.length < options.length) {
+    assumptions.push("Nicht alle Füllungen haben einen Preis: günstigste nur unter den bepreisten");
+  }
+  const netCost = totalCost === null ? null : totalCost - (crate.goldReward ?? 0);
+  const reputation = reputationFor(crate.reputation, factions, side);
+  return {
+    itemId: crate.itemId,
+    name: crate.name,
+    tier: crate.tier,
+    category: crate.category,
+    quality: crate.quality,
+    requiredLevel: crate.requiredLevel,
+    sealedCrateItemId: crate.sealedCrateItemId,
+    cratePrice: cratePrice.price,
+    cratePriceStatus: cratePrice.status,
+    fillOptions: options,
+    cheapestFill,
+    fillCost,
+    totalCost,
+    merchantsFavor: crate.merchantsFavor,
+    goldReward: crate.goldReward,
+    netCost,
+    costPerFavor: per(netCost, crate.merchantsFavor, 1),
+    reputation,
+    netCostPer1000Rep: per(netCost, reputation, 1000),
+    accuracy: assumptions.length ? "estimate" : "exact",
+    assumptions,
+    warnings: cheapestFill ? warningsFor([cheapestFill]) : ["Keine Füllung mit Preis"],
+    turnIn: crate.turnIn,
+    repeatable: crate.repeatable,
+    sources: crate.sources,
+    verifiedAt: crate.verifiedAt,
+    missing: crate.missing,
+  };
+}

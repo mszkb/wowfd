@@ -1,0 +1,8 @@
+{
+ "_doc": "Von Hand geprüfte Werte, die keine API liefert. Jeder Eintrag braucht source (URL oder 'in-game') und verifiedAt (YYYY-MM-DD), sonst wird er ignoriert. Overrides füllen nur Felder ohne API-Wert; Widersprüche zur API erscheinen im Coverage-Report. Schlüssel: Item-ID des Writs, der Kiste bzw. der gefüllten Kiste (sealedCrates). Beispiel siehe docs/crafting-data.md.",
+ "writDefaults": {},
+ "crateDefaults": {},
+ "writs": {},
+ "crates": {},
+ "sealedCrates": {}
+}

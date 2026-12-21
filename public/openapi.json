@@ -1,0 +1,1213 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "WoW-Forever-Preise: Writs, Waylaid Crates, Items",
+  "version": "1.0.0",
+  "description": "Nur lesende JSON-API für KI-Assistenten. Alle Antworten kommen aus dem lokalen Datenbestand (src/data/crafting.json) und dem zuletzt gespeicherten Preis-Snapshot; Leseanfragen lösen keine Anfragen an Blizzard oder TSM aus. Beträge in Kupfer. meta nennt Datenstand (dataUpdatedAt, ageSeconds, stale) und Warnungen. Unbelegte Werte sind null; accuracy=estimate und assumptions nennen Annahmen. Limit: 120 Anfragen/Minute je IP, GET-Antworten 5 Minuten CDN-gecacht. MCP (read-only): POST /api/mcp."
+ },
+ "servers": [
+  {
+   "url": "/"
+  }
+ ],
+ "security": [],
+ "paths": {
+  "/api/writs": {
+   "get": {
+    "operationId": "getWrits",
+    "summary": "Alle Craftsman's Writs mit Preisen und Kosten (eine Anfrage für alle 150)",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "ruleset",
+      "in": "query",
+      "description": "Statt house: Regelwerk (normal = PvE), zusammen mit faction",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "normal",
+        "pvp",
+        "roleplay",
+        "roleplay-pvp"
+       ]
+      }
+     },
+     {
+      "name": "faction",
+      "in": "query",
+      "description": "Ruf-Fraktion (horde = Durotar Supply and Logistics, alliance = Azeroth Commerce Authority); mit ruleset auch Auktionshaus",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "horde",
+        "alliance"
+       ]
+      }
+     },
+     {
+      "name": "price",
+      "in": "query",
+      "description": "Preisfeld. tsm: marketValue (Standard), historical, avgSalePrice; blizzard: minBuyout",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tier",
+      "in": "query",
+      "description": "Kommagetrennt",
+      "schema": {
+       "type": "string",
+       "example": "journeyman,expert"
+      }
+     },
+     {
+      "name": "itemId",
+      "in": "query",
+      "description": "Kommagetrennte Item-IDs (max. 500, dedupliziert). Writs: Writ-, Quest- oder benötigte Item-ID; Kisten: Kisten-, Füll- oder gefüllte-Kisten-ID",
+      "schema": {
+       "type": "string",
+       "example": "264015,8956"
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "Kommagetrennte Feldnamen je Eintrag (itemId ist immer dabei), z. B. name,netCostPer1000Rep",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "Sortierfeld, '-' davor = absteigend; null-Werte immer zuletzt",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "Höchstens so viele Einträge",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Writs",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "writs": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Writ"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/api/crates": {
+   "get": {
+    "operationId": "getCrates",
+    "summary": "Alle Waylaid Crates mit Füllungen und Kosten",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "ruleset",
+      "in": "query",
+      "description": "Statt house: Regelwerk (normal = PvE), zusammen mit faction",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "normal",
+        "pvp",
+        "roleplay",
+        "roleplay-pvp"
+       ]
+      }
+     },
+     {
+      "name": "faction",
+      "in": "query",
+      "description": "Ruf-Fraktion (horde = Durotar Supply and Logistics, alliance = Azeroth Commerce Authority); mit ruleset auch Auktionshaus",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "horde",
+        "alliance"
+       ]
+      }
+     },
+     {
+      "name": "price",
+      "in": "query",
+      "description": "Preisfeld. tsm: marketValue (Standard), historical, avgSalePrice; blizzard: minBuyout",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "tier",
+      "in": "query",
+      "description": "Kommagetrennt",
+      "schema": {
+       "type": "string",
+       "example": "apprentice,journeyman"
+      }
+     },
+     {
+      "name": "quality",
+      "in": "query",
+      "description": "common, uncommon (kommagetrennt)",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "itemId",
+      "in": "query",
+      "description": "Kommagetrennte Item-IDs (max. 500, dedupliziert). Writs: Writ-, Quest- oder benötigte Item-ID; Kisten: Kisten-, Füll- oder gefüllte-Kisten-ID",
+      "schema": {
+       "type": "string",
+       "example": "264015,8956"
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "Kommagetrennte Feldnamen je Eintrag (itemId ist immer dabei), z. B. name,netCostPer1000Rep",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "Sortierfeld, '-' davor = absteigend; null-Werte immer zuletzt",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "Höchstens so viele Einträge",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Kisten",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "crates": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Crate"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/api/items": {
+   "get": {
+    "operationId": "getItems",
+    "summary": "Preise mehrerer Items",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "ruleset",
+      "in": "query",
+      "description": "Statt house: Regelwerk (normal = PvE), zusammen mit faction",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "normal",
+        "pvp",
+        "roleplay",
+        "roleplay-pvp"
+       ]
+      }
+     },
+     {
+      "name": "faction",
+      "in": "query",
+      "description": "Ruf-Fraktion (horde = Durotar Supply and Logistics, alliance = Azeroth Commerce Authority); mit ruleset auch Auktionshaus",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "horde",
+        "alliance"
+       ]
+      }
+     },
+     {
+      "name": "price",
+      "in": "query",
+      "description": "Preisfeld. tsm: marketValue (Standard), historical, avgSalePrice; blizzard: minBuyout",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "ids",
+      "in": "query",
+      "description": "Kommagetrennte Item-IDs (max. 500, dedupliziert)",
+      "schema": {
+       "type": "string"
+      },
+      "required": true
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "Felder je Eintrag",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Items"
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/api/items/batch": {
+   "post": {
+    "operationId": "getItemsBatch",
+    "summary": "Wie GET /api/items mit JSON-Body",
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "required": [
+         "ids"
+        ],
+        "properties": {
+         "ids": {
+          "type": "array",
+          "items": {
+           "type": "integer"
+          },
+          "maxItems": 500
+         },
+         "region": {
+          "type": "string"
+         },
+         "source": {
+          "type": "string"
+         },
+         "house": {
+          "type": "integer"
+         },
+         "ruleset": {
+          "type": "string"
+         },
+         "faction": {
+          "type": "string"
+         },
+         "price": {
+          "type": "string"
+         },
+         "fields": {
+          "type": "string"
+         }
+        }
+       },
+       "example": {
+        "ids": [
+         2447,
+         765,
+         264015
+        ],
+        "ruleset": "normal",
+        "faction": "horde"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "$ref": "#/components/responses/Items"
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/api/coverage": {
+   "get": {
+    "operationId": "getCoverage",
+    "summary": "Data-Coverage-Report: Feldabdeckung, Validierungsmeldungen, fehlende Preise",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "ruleset",
+      "in": "query",
+      "description": "Statt house: Regelwerk (normal = PvE), zusammen mit faction",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "normal",
+        "pvp",
+        "roleplay",
+        "roleplay-pvp"
+       ]
+      }
+     },
+     {
+      "name": "severity",
+      "in": "query",
+      "description": "error,warning (Standard), info",
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Report",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/prices": {
+   "get": {
+    "operationId": "getPrices",
+    "summary": "Bestehender Endpunkt: Preistabellen (Kräuter, Bufffood, …); kann die Quelle abrufen",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Preise"
+     }
+    }
+   }
+  },
+  "/api/history": {
+   "get": {
+    "operationId": "getHistory",
+    "summary": "Bestehender Endpunkt: Preisverlauf eines Items der Preistabellen",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "itemId",
+      "in": "query",
+      "description": "Item-ID",
+      "schema": {
+       "type": "integer"
+      },
+      "required": true
+     },
+     {
+      "name": "days",
+      "in": "query",
+      "description": "1–365",
+      "schema": {
+       "type": "integer",
+       "default": 30
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Verlauf"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "PriceStatus": {
+    "type": "string",
+    "enum": [
+     "ok",
+     "no_listings",
+     "no_price_data",
+     "not_in_snapshot",
+     "unresolved_item"
+    ],
+    "description": "ok; no_listings = verfolgt, aber kein Angebot im Auktionshaus (blizzard); no_price_data = Quelle hat keine Statistik/keinen Wert; not_in_snapshot = nicht verfolgt oder kein Snapshot; unresolved_item = Itemname ohne ID"
+   },
+   "Meta": {
+    "type": "object",
+    "properties": {
+     "region": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "house": {
+      "type": "integer"
+     },
+     "houseLabel": {
+      "type": "string"
+     },
+     "faction": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "priceField": {
+      "type": "string"
+     },
+     "currency": {
+      "type": "string"
+     },
+     "dataUpdatedAt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time",
+      "description": "Datenstand der Preisquelle"
+     },
+     "fetchedAt": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "format": "date-time"
+     },
+     "ageSeconds": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "stale": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "staleAfterSeconds": {
+      "type": "integer"
+     },
+     "snapshot": {
+      "type": "object",
+      "properties": {
+       "servedFrom": {
+        "type": "string",
+        "enum": [
+         "memory",
+         "blob",
+         "stale-memory"
+        ]
+       },
+       "loadedAt": {
+        "type": "string"
+       },
+       "error": {
+        "type": "string"
+       }
+      }
+     },
+     "dataset": {
+      "type": "object",
+      "properties": {
+       "importedAt": {
+        "type": "string"
+       },
+       "schemaVersion": {
+        "type": "integer"
+       }
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Line": {
+    "type": "object",
+    "properties": {
+     "itemId": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "quantity": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Belegte Menge; null = unbelegt"
+     },
+     "quantityUsed": {
+      "type": "integer",
+      "description": "In der Rechnung verwendet (bei null die Mindestmenge 1)"
+     },
+     "unitPrice": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "priceStatus": {
+      "$ref": "#/components/schemas/PriceStatus"
+     },
+     "cost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "available": {
+      "type": "integer",
+      "description": "Angebotene Menge (nur blizzard)"
+     }
+    }
+   },
+   "Writ": {
+    "type": "object",
+    "properties": {
+     "itemId": {
+      "type": "integer"
+     },
+     "questId": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "name": {
+      "type": "string"
+     },
+     "tier": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "requiredLevel": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "writPrice": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "writPriceStatus": {
+      "$ref": "#/components/schemas/PriceStatus"
+     },
+     "requiredItems": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      }
+     },
+     "itemsCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "totalCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Writ-Preis + Materialkosten"
+     },
+     "goldReward": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "netCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "totalCost − goldReward; negativ = Gewinn"
+     },
+     "reputation": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "reputationByFaction": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "factionId": {
+         "type": "integer"
+        },
+        "value": {
+         "type": "integer"
+        }
+       }
+      }
+     },
+     "netCostPer1000Rep": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "accuracy": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "estimate"
+      ]
+     },
+     "assumptions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "turnIn": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "repeatable": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "prerequisites": {
+      "type": "object"
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verifiedAt": {
+      "type": "string"
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Crate": {
+    "type": "object",
+    "properties": {
+     "itemId": {
+      "type": "integer"
+     },
+     "name": {
+      "type": "string"
+     },
+     "tier": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "category": {
+      "type": "string"
+     },
+     "quality": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "requiredLevel": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "sealedCrateItemId": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "cratePrice": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "cratePriceStatus": {
+      "$ref": "#/components/schemas/PriceStatus"
+     },
+     "fillOptions": {
+      "type": "array",
+      "description": "Alternativen – eine genügt",
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      }
+     },
+     "cheapestFill": {
+      "oneOf": [
+       {
+        "$ref": "#/components/schemas/Line"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "fillCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "totalCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "merchantsFavor": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "goldReward": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "netCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "costPerFavor": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "reputation": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "netCostPer1000Rep": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "accuracy": {
+      "type": "string"
+     },
+     "assumptions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verifiedAt": {
+      "type": "string"
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "Item": {
+    "type": "object",
+    "properties": {
+     "itemId": {
+      "type": "integer"
+     },
+     "name": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "price": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Kupfer (10000 = 1 Gold); null = unbekannt"
+     },
+     "status": {
+      "$ref": "#/components/schemas/PriceStatus"
+     },
+     "available": {
+      "type": "integer"
+     },
+     "values": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "description": "Alle Rohwerte der Quelle"
+     }
+    }
+   }
+  },
+  "responses": {
+   "Items": {
+    "description": "Items in Reihenfolge der Anfrage",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "meta": {
+         "$ref": "#/components/schemas/Meta"
+        },
+        "count": {
+         "type": "integer"
+        },
+        "items": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/Item"
+         }
+        }
+       }
+      }
+     }
+    }
+   },
+   "BadRequest": {
+    "description": "Ungültiger Parameter",
+    "content": {
+     "application/json": {
+      "schema": {
+       "type": "object",
+       "properties": {
+        "error": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   },
+   "TooMany": {
+    "description": "Rate-Limit erreicht; Retry-After-Header beachten"
+   }
+  }
+ }
+}

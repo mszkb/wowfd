@@ -1,5 +1,5 @@
 import { BlobNotFoundError, get, head, list, put } from "@vercel/blob";
-import { HISTORY_MAX_AGE_DAYS, blobAccess, type Region } from "./config";
+import { HISTORY_MAX_AGE_DAYS, blobAccess, isBoardItem, type Region } from "./config";
 import type { Snapshot } from "./tsm";
 
 /** Aggregierte Historie: ein Eintrag pro TSM-Datenstand, aufsteigend sortiert. */
@@ -50,8 +50,15 @@ async function exists(pathname: string): Promise<boolean> {
 
 const toEntry = (s: Snapshot): HistoryEntry => ({
   t: s.tsmUpdatedAt,
-  items: Object.fromEntries(s.items.map((i) => [i.itemId, i.values])),
+  items: Object.fromEntries(
+    s.items.filter((i) => isBoardItem(i.itemId)).map((i) => [i.itemId, i.values]),
+  ),
 });
+
+/** Letzter gespeicherter Snapshot einer Quelle (null, wenn es noch keinen gibt). */
+export function readLatestSnapshot(region: Region, scope = ""): Promise<Snapshot | null> {
+  return readJson<Snapshot>(latestPath(region, scope));
+}
 
 function prune(entries: HistoryEntry[]): HistoryEntry[] {
   const cutoff = new Date(Date.now() - HISTORY_MAX_AGE_DAYS * 86_400_000).toISOString();

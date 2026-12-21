@@ -1,4 +1,4 @@
-import { CATEGORIES, itemMeta, type FarmInfo, type Region } from "./config";
+import { CATEGORIES, isBoardItem, itemMeta, type FarmInfo, type Region } from "./config";
 import type { SourceKey } from "./sources";
 import type { PriceItem, Snapshot } from "./tsm";
 
@@ -24,7 +24,9 @@ export function toPricesView(snapshot: Snapshot): PricesView {
     region: snapshot.region,
     tsmUpdatedAt: snapshot.tsmUpdatedAt,
     fetchedAt: snapshot.fetchedAt,
-    items: snapshot.items.map((item) => ({ ...item, ...itemMeta(item.itemId) })),
+    items: snapshot.items
+      .filter((item) => isBoardItem(item.itemId))
+      .map((item) => ({ ...item, ...itemMeta(item.itemId) })),
     categories: CATEGORIES.map(({ key, label }) => ({ key, label })),
   };
 }

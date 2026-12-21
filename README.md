@@ -9,7 +9,23 @@ Persistenz ausschließlich in Vercel Blob.
 | --- | --- |
 | `GET /api/prices?region=eu` | Holt die CSV serverseitig (10 Min gecacht), filtert die Items, speichert bei neuem TSM-Datenstand einen Snapshot. Antwort: `items` (mit `category`, `rank`), `categories`, `tsmUpdatedAt`, `fetchedAt`, `stored`. Mit `&refresh=1` am Cache vorbei (max. 1x pro Minute je Region). |
 | `GET /api/history?itemId=…&region=…&days=30` | Verlauf eines Items für die Charts. |
-| `GET /api/cron` | Speichert EU und US. Nur mit `Authorization: Bearer $CRON_SECRET`. |
+| `GET /api/cron` | Speichert EU und US (TSM und die Blizzard-Häuser aus `CRON_BLIZZARD_HOUSES`, Standard alle). Nur mit `Authorization: Bearer $CRON_SECRET`. |
+| `GET /api/writs`, `/api/crates` | Alle Craftsman's Writs bzw. Waylaid Crates mit Preisen und berechneten Kosten, in einer Anfrage. |
+| `GET /api/items?ids=…`, `POST /api/items/batch` | Preise von bis zu 500 Items. |
+| `GET /api/coverage` | Data-Coverage-Report. |
+| `POST /api/mcp` | Read-only MCP-Server mit denselben Daten. |
+
+Die neuen Endpunkte lesen nur gespeicherte Daten (`latest.json` aus Blob) und rufen nie TSM oder
+Blizzard auf; sie sind auf 120 Anfragen/Minute je IP begrenzt und 5 Minuten CDN-gecacht.
+Spezifikation: `public/openapi.json`, Details und Datenlücken: [`docs/crafting-data.md`](docs/crafting-data.md).
+
+## Writs und Waylaid Crates
+
+Der Datenbestand `src/data/crafting.json` entsteht mit `npm run import:crafting` (TSM-CSV +
+Blizzard Static API, braucht `BLIZZARD_CLIENT_ID`/`BLIZZARD_CLIENT_SECRET`; hinter einem Proxy
+zusätzlich `NODE_USE_ENV_PROXY=1`). Der Import ist wiederholbar, schreibt
+`docs/data-coverage.md` und übernimmt geprüfte Ergänzungen aus `src/data/crafting-overrides.json`.
+Tests: `npm test`.
 
 ## Seiten und Auffindbarkeit
 

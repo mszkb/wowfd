@@ -12,18 +12,18 @@ export type SourceKey = (typeof SOURCES)[number]["key"];
  * mit den TSM-Dateien abgeleitet.
  */
 export const HOUSES = [
-  { id: 111, label: "Normal – Allianz" },
-  { id: 114, label: "Normal – Horde" },
-  { id: 117, label: "Normal – Blackwater" },
-  { id: 110, label: "PvP – Allianz" },
-  { id: 113, label: "PvP – Horde" },
-  { id: 116, label: "PvP – Blackwater" },
-  { id: 119, label: "Roleplay – Allianz" },
-  { id: 120, label: "Roleplay – Horde" },
-  { id: 121, label: "Roleplay – Blackwater" },
-  { id: 123, label: "Roleplay PvP – Allianz" },
-  { id: 124, label: "Roleplay PvP – Horde" },
-  { id: 125, label: "Roleplay PvP – Blackwater" },
+  { id: 111, label: "Normal – Allianz", ruleset: "normal", faction: "alliance" },
+  { id: 114, label: "Normal – Horde", ruleset: "normal", faction: "horde" },
+  { id: 117, label: "Normal – Blackwater", ruleset: "normal", faction: "blackwater" },
+  { id: 110, label: "PvP – Allianz", ruleset: "pvp", faction: "alliance" },
+  { id: 113, label: "PvP – Horde", ruleset: "pvp", faction: "horde" },
+  { id: 116, label: "PvP – Blackwater", ruleset: "pvp", faction: "blackwater" },
+  { id: 119, label: "Roleplay – Allianz", ruleset: "roleplay", faction: "alliance" },
+  { id: 120, label: "Roleplay – Horde", ruleset: "roleplay", faction: "horde" },
+  { id: 121, label: "Roleplay – Blackwater", ruleset: "roleplay", faction: "blackwater" },
+  { id: 123, label: "Roleplay PvP – Allianz", ruleset: "roleplay-pvp", faction: "alliance" },
+  { id: 124, label: "Roleplay PvP – Horde", ruleset: "roleplay-pvp", faction: "horde" },
+  { id: 125, label: "Roleplay PvP – Blackwater", ruleset: "roleplay-pvp", faction: "blackwater" },
 ] as const;
 export const DEFAULT_HOUSE = 111;
 

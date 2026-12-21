@@ -20,6 +20,11 @@ export interface Snapshot {
   tsmUpdatedAt: string;
   /** Zeitpunkt des CSV-Abrufs (ISO 8601, UTC). */
   fetchedAt: string;
+  /**
+   * Beim Abruf verfolgte Item-IDs. Fehlt ein verfolgtes Item in `items`, hat die Quelle keine
+   * Daten dazu (Blizzard: kein Angebot); ältere Snapshots ohne das Feld sagen darüber nichts.
+   */
+  trackedItemIds?: number[];
   items: PriceItem[];
 }
 
@@ -87,6 +92,7 @@ export function buildSnapshot(
     region,
     tsmUpdatedAt: updated.toISOString(),
     fetchedAt: now.toISOString(),
+    trackedItemIds: [...tracked].sort((a, b) => a - b),
     items,
   };
 }

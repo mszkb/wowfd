@@ -1,0 +1,8113 @@
+{
+ "schemaVersion": 1,
+ "importedAt": "2026-12-21",
+ "sources": [
+  {
+   "id": "tsm-csv",
+   "name": "TradeSkillMaster Public Data (WoW Forever, Region EU und US)",
+   "url": "https://public-data.tradeskillmaster.com/forever/{region}/region/items.csv",
+   "usedFor": "Erkennung der Writ- und Kisten-Items, Zuordnung von Namen zu Item-IDs"
+  },
+  {
+   "id": "blizzard-static",
+   "name": "Blizzard Game Data API, Namespace static-forever-eu (Build 1.60.1_70399)",
+   "url": "https://eu.api.blizzard.com/data/wow/{item|quest|search/item}?namespace=static-forever-eu",
+   "usedFor": "Quest-IDs, Writ-Stufe, Mindeststufe, Rufbelohnung, Geldbelohnung, Wiederholbarkeit, Kisten-Füllungen, gefüllte Kisten"
+  },
+  {
+   "id": "override",
+   "name": "src/data/crafting-overrides.json",
+   "url": "src/data/crafting-overrides.json",
+   "usedFor": "Von Hand geprüfte Werte, die keine API liefert (je Eintrag mit source und verifiedAt)"
+  }
+ ],
+ "factions": [
+  {
+   "id": 2587,
+   "name": "Durotar Supply and Logistics",
+   "side": "horde"
+  },
+  {
+   "id": 2586,
+   "name": "Azeroth Commerce Authority",
+   "side": "alliance"
+  }
+ ],
+ "writs": [
+  {
+   "itemId": 264011,
+   "questId": 94004,
+   "name": "Craftsman's Writ: Elixir of Ogre's Strength",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3391,
+     "name": "Elixir of Ogre Strength",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264012,
+   "questId": 94212,
+   "name": "Craftsman's Writ: Elixir of Wisdom",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3383,
+     "name": "Elixir of Wisdom",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264013,
+   "questId": 94213,
+   "name": "Craftsman's Writ: Lesser Mana Potion",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3385,
+     "name": "Lesser Mana Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264014,
+   "questId": 94214,
+   "name": "Craftsman's Writ: Shadow Protection Potion",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 6048,
+     "name": "Shadow Protection Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264015,
+   "questId": 94215,
+   "name": "Craftsman's Writ: Free Action Potion",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5634,
+     "name": "Free Action Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264016,
+   "questId": 94216,
+   "name": "Craftsman's Writ: Elixir of Lesser Agility",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3390,
+     "name": "Elixir of Lesser Agility",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264017,
+   "questId": 94217,
+   "name": "Craftsman's Writ: Lesser Troll's Blood Elixir",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3388,
+     "name": "Lesser Troll's Blood Elixir",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264018,
+   "questId": 94218,
+   "name": "Craftsman's Writ: Elixir of Defense",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 8951,
+     "name": "Elixir of Defense",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264019,
+   "questId": 94219,
+   "name": "Craftsman's Writ: Draught of Water Breathing",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5996,
+     "name": "Draught of Water Breathing",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264020,
+   "questId": 94220,
+   "name": "Craftsman's Writ: Pearl-Handled Dagger",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5540,
+     "name": "Pearl-handled Dagger",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264021,
+   "questId": 94221,
+   "name": "Craftsman's Writ: Golden Rod",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 11128,
+     "name": "Golden Rod",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264022,
+   "questId": 94222,
+   "name": "Craftsman's Writ: Iridescent Hammer",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5541,
+     "name": "Iridescent Hammer",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264023,
+   "questId": 94223,
+   "name": "Craftsman's Writ: Silver Skeleton Key",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 15869,
+     "name": "Silver Skeleton Key",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264024,
+   "questId": 94224,
+   "name": "Craftsman's Writ: Heavy Bronze Mace",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3491,
+     "name": "Heavy Bronze Mace",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264025,
+   "questId": 94225,
+   "name": "Craftsman's Writ: Rough Bronze Leggings",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 2865,
+     "name": "Rough Bronze Leggings",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264026,
+   "questId": 94226,
+   "name": "Craftsman's Writ: Green Iron Gauntlets",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3485,
+     "name": "Green Iron Gauntlets",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264027,
+   "questId": 94227,
+   "name": "Craftsman's Writ: Big Bronze Knife",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3848,
+     "name": "Big Bronze Knife",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264028,
+   "questId": 94228,
+   "name": "Craftsman's Writ: Green Iron Boots",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 3484,
+     "name": "Green Iron Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264029,
+   "questId": 94229,
+   "name": "Craftsman's Writ: Ornate Spyglass",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5507,
+     "name": "Ornate Spyglass",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264030,
+   "questId": 94230,
+   "name": "Craftsman's Writ: Explosive Sheep",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4384,
+     "name": "Explosive Sheep",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264031,
+   "questId": 94231,
+   "name": "Craftsman's Writ: Moonsight Rifle",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4383,
+     "name": "Moonsight Rifle",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264032,
+   "questId": 94232,
+   "name": "Craftsman's Writ: Minor Recombobulator",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4381,
+     "name": "Minor Recombobulator",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264033,
+   "questId": 94233,
+   "name": "Craftsman's Writ: Practice Lock",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 6712,
+     "name": "Practice Lock",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264034,
+   "questId": 94234,
+   "name": "Craftsman's Writ: Shadow Goggles",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4373,
+     "name": "Shadow Goggles",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264035,
+   "questId": 94235,
+   "name": "Craftsman's Writ: Gnomish Universal Remote",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7506,
+     "name": "Gnomish Universal Remote",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264036,
+   "questId": 94236,
+   "name": "Craftsman's Writ: Big Bronze Bomb",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4380,
+     "name": "Big Bronze Bomb",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264037,
+   "questId": 94237,
+   "name": "Craftsman's Writ: Crafted Solid Shot",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 8069,
+     "name": "Crafted Solid Shot",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264038,
+   "questId": 94238,
+   "name": "Craftsman's Writ: Heavy Leather Ball",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 18662,
+     "name": "Heavy Leather Ball",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264039,
+   "questId": 94239,
+   "name": "Craftsman's Writ: Fine Leather Pants",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5958,
+     "name": "Fine Leather Pants",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264040,
+   "questId": 94240,
+   "name": "Craftsman's Writ: Herbalist's Gloves",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7349,
+     "name": "Herbalist's Gloves",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264041,
+   "questId": 94241,
+   "name": "Craftsman's Writ: Dark Leather Tunic",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 2317,
+     "name": "Dark Leather Tunic",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264042,
+   "questId": 94242,
+   "name": "Craftsman's Writ: Pilferer's Gloves",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7358,
+     "name": "Pilferer's Gloves",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264043,
+   "questId": 94243,
+   "name": "Craftsman's Writ: Heavy Quiver",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7371,
+     "name": "Heavy Quiver",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264044,
+   "questId": 94244,
+   "name": "Craftsman's Writ: Dark Leather Shoulders",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4252,
+     "name": "Dark Leather Shoulders",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264045,
+   "questId": 94245,
+   "name": "Craftsman's Writ: Barbaric Gloves",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4254,
+     "name": "Barbaric Gloves",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264046,
+   "questId": 94246,
+   "name": "Craftsman's Writ: Red Whelp Gloves",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7284,
+     "name": "Red Whelp Gloves",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264047,
+   "questId": 94247,
+   "name": "Craftsman's Writ: Lesser Wizard's Robe",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 5766,
+     "name": "Lesser Wizard's Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264048,
+   "questId": 94248,
+   "name": "Craftsman's Writ: Blue Overalls",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 6263,
+     "name": "Blue Overalls",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264049,
+   "questId": 94249,
+   "name": "Craftsman's Writ: Azure Silk Hood",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 7048,
+     "name": "Azure Silk Hood",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264050,
+   "questId": 94250,
+   "name": "Craftsman's Writ: Small Silk Pack",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4245,
+     "name": "Small Silk Pack",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264051,
+   "questId": 94251,
+   "name": "Craftsman's Writ: Phoenix Pants",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4317,
+     "name": "Phoenix Pants",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264052,
+   "questId": 94252,
+   "name": "Craftsman's Writ: Red Woolen Boots",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4313,
+     "name": "Red Woolen Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264053,
+   "questId": 94253,
+   "name": "Craftsman's Writ: Colorful Kilt",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 10048,
+     "name": "Colorful Kilt",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264054,
+   "questId": 94254,
+   "name": "Craftsman's Writ: Greater Adept's Robe",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 6264,
+     "name": "Greater Adept's Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264055,
+   "questId": 94255,
+   "name": "Craftsman's Writ: Spider Silk Slippers",
+   "tier": "journeyman",
+   "requiredLevel": 10,
+   "requiredItems": [
+    {
+     "itemId": 4321,
+     "name": "Spider Silk Slippers",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 175
+    },
+    {
+     "factionId": 2587,
+     "value": 175
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 10,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264056,
+   "questId": 94256,
+   "name": "Craftsman's Writ: Frost Protection Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 6050,
+     "name": "Frost Protection Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264057,
+   "questId": 94257,
+   "name": "Craftsman's Writ: Lesser Invisibility Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 3823,
+     "name": "Lesser Invisibility Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264058,
+   "questId": 94258,
+   "name": "Craftsman's Writ: Lesser Stoneshield Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4623,
+     "name": "Lesser Stoneshield Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264059,
+   "questId": 94259,
+   "name": "Craftsman's Writ: Nature Protection Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 6052,
+     "name": "Nature Protection Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264060,
+   "questId": 94260,
+   "name": "Craftsman's Writ: Catseye Draught",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10592,
+     "name": "Catseye Draught",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264061,
+   "questId": 94261,
+   "name": "Craftsman's Writ: Great Rage Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 5633,
+     "name": "Great Rage Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264062,
+   "questId": 94262,
+   "name": "Craftsman's Writ: Mana Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 3827,
+     "name": "Mana Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264063,
+   "questId": 94263,
+   "name": "Craftsman's Writ: Fire Protection Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 6049,
+     "name": "Fire Protection Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264064,
+   "questId": 94264,
+   "name": "Craftsman's Writ: Shadow Oil",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 3824,
+     "name": "Shadow Oil",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264065,
+   "questId": 94265,
+   "name": "Craftsman's Writ: Goblin Rocket Fuel",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 9061,
+     "name": "Goblin Rocket Fuel",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264066,
+   "questId": 94266,
+   "name": "Craftsman's Writ: Elixir of Agility",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8949,
+     "name": "Elixir of Agility",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264067,
+   "questId": 94267,
+   "name": "Craftsman's Writ: Wildvine Potion",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 9144,
+     "name": "Wildvine Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264068,
+   "questId": 94268,
+   "name": "Craftsman's Writ: Steel Plate Helm",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7922,
+     "name": "Steel Plate Helm",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264069,
+   "questId": 94269,
+   "name": "Craftsman's Writ: Inlaid Mithril Cylinder",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 9060,
+     "name": "Inlaid Mithril Cylinder",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264070,
+   "questId": 94270,
+   "name": "Craftsman's Writ: Steel Weapon Chain",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 6041,
+     "name": "Steel Weapon Chain",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264071,
+   "questId": 94271,
+   "name": "Craftsman's Writ: Ornate Mithril Shoulders",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7928,
+     "name": "Ornate Mithril Shoulders",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264072,
+   "questId": 94272,
+   "name": "Craftsman's Writ: Blue Glittering Axe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7942,
+     "name": "Blue Glittering Axe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264073,
+   "questId": 94273,
+   "name": "Craftsman's Writ: Moonsteel Broadsword",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 3853,
+     "name": "Moonsteel Broadsword",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264074,
+   "questId": 94274,
+   "name": "Craftsman's Writ: Golden Scale Coif",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 3837,
+     "name": "Golden Scale Coif",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264075,
+   "questId": 94275,
+   "name": "Craftsman's Writ: Solid Sharpening Stone",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7964,
+     "name": "Solid Sharpening Stone",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264076,
+   "questId": 94276,
+   "name": "Craftsman's Writ: Wicked Mithril Blade",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7943,
+     "name": "Wicked Mithril Blade",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264077,
+   "questId": 94277,
+   "name": "Craftsman's Writ: Truesilver Rod",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 11144,
+     "name": "Truesilver Rod",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264078,
+   "questId": 94278,
+   "name": "Craftsman's Writ: Golden Scale Gauntlets",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 9366,
+     "name": "Golden Scale Gauntlets",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264079,
+   "questId": 94279,
+   "name": "Craftsman's Writ: Heavy Mithril Axe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7941,
+     "name": "Heavy Mithril Axe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264080,
+   "questId": 94280,
+   "name": "Craftsman's Writ: Mechanical Dragonling",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4396,
+     "name": "Mechanical Dragonling",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264081,
+   "questId": 94281,
+   "name": "Craftsman's Writ: Advanced Target Dummy",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4392,
+     "name": "Advanced Target Dummy",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264082,
+   "questId": 94282,
+   "name": "Craftsman's Writ: Craftsman's Monocle",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4393,
+     "name": "Craftsman's Monocle",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264083,
+   "questId": 94283,
+   "name": "Craftsman's Writ: Goblin Land Mine",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4395,
+     "name": "Goblin Land Mine",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264084,
+   "questId": 94284,
+   "name": "Craftsman's Writ: Catseye Ultra Goggles",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10501,
+     "name": "Catseye Ultra Goggles",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264085,
+   "questId": 94285,
+   "name": "Craftsman's Writ: Unstable Trigger",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10560,
+     "name": "Unstable Trigger",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264086,
+   "questId": 94286,
+   "name": "Craftsman's Writ: Flash Bomb",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4852,
+     "name": "Flash Bomb",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264087,
+   "questId": 94287,
+   "name": "Craftsman's Writ: Fire Goggles",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10500,
+     "name": "Fire Goggles",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264088,
+   "questId": 94288,
+   "name": "Craftsman's Writ: Mithril Frag Bomb",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10514,
+     "name": "Mithril Frag Bomb",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264089,
+   "questId": 94289,
+   "name": "Craftsman's Writ: Gyromatic Micro-Adjuster",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": null,
+     "name": "Gyromatic Micro-Adjuster",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.itemId",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264090,
+   "questId": 94290,
+   "name": "Craftsman's Writ: Mechanical Repair Kit",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 11590,
+     "name": "Mechanical Repair Kit",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264091,
+   "questId": 94291,
+   "name": "Craftsman's Writ: Dark Iron Bomb",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 16005,
+     "name": "Dark Iron Bomb",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264092,
+   "questId": 94292,
+   "name": "Craftsman's Writ: Comfortable Leather Hat",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8174,
+     "name": "Comfortable Leather Hat",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264093,
+   "questId": 94293,
+   "name": "Craftsman's Writ: Guardian Cloak",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 5965,
+     "name": "Guardian Cloak",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264094,
+   "questId": 94294,
+   "name": "Craftsman's Writ: Dusky Bracers",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7378,
+     "name": "Dusky Bracers",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264095,
+   "questId": 94295,
+   "name": "Craftsman's Writ: Wild Leather Helmet",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8214,
+     "name": "Wild Leather Helmet",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264096,
+   "questId": 94296,
+   "name": "Craftsman's Writ: Wild Leather Shoulders",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8210,
+     "name": "Wild Leather Shoulders",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264097,
+   "questId": 94297,
+   "name": "Craftsman's Writ: Quickdraw Quiver",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8217,
+     "name": "Quickdraw Quiver",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264098,
+   "questId": 94298,
+   "name": "Craftsman's Writ: Swift Boots",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7391,
+     "name": "Swift Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264099,
+   "questId": 94299,
+   "name": "Craftsman's Writ: Nightscape Shoulders",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8192,
+     "name": "Nightscape Shoulders",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264100,
+   "questId": 94300,
+   "name": "Craftsman's Writ: Big Voodoo Mask",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8201,
+     "name": "Big Voodoo Mask",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264101,
+   "questId": 94301,
+   "name": "Craftsman's Writ: Big Voodoo Robe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8200,
+     "name": "Big Voodoo Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264102,
+   "questId": 94302,
+   "name": "Craftsman's Writ: Turtle Scale Breastplate",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8189,
+     "name": "Turtle Scale Breastplate",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264103,
+   "questId": 94303,
+   "name": "Craftsman's Writ: Thick Leather Ammo Pouch",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 8218,
+     "name": "Thick Leather Ammo Pouch",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264104,
+   "questId": 94304,
+   "name": "Craftsman's Writ: Mageweave Bag",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10050,
+     "name": "Mageweave Bag",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264105,
+   "questId": 94305,
+   "name": "Craftsman's Writ: Shadoweave Gloves",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10023,
+     "name": "Shadoweave Gloves",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264106,
+   "questId": 94306,
+   "name": "Craftsman's Writ: Crimson Silk Robe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7063,
+     "name": "Crimson Silk Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264107,
+   "questId": 94307,
+   "name": "Craftsman's Writ: Shadoweave Robe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10004,
+     "name": "Shadoweave Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264108,
+   "questId": 94308,
+   "name": "Craftsman's Writ: Enchanted Mageweave Pouch",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 22246,
+     "name": "Enchanted Mageweave Pouch",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264109,
+   "questId": 94309,
+   "name": "Craftsman's Writ: Star Belt",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 4329,
+     "name": "Star Belt",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264110,
+   "questId": 94310,
+   "name": "Craftsman's Writ: Black Mageweave Vest",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 9998,
+     "name": "Black Mageweave Vest",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264111,
+   "questId": 94311,
+   "name": "Craftsman's Writ: Red Mageweave Pants",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10009,
+     "name": "Red Mageweave Pants",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264112,
+   "questId": 94312,
+   "name": "Craftsman's Writ: Orange Martial Shirt",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10052,
+     "name": "Orange Martial Shirt",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264113,
+   "questId": 94313,
+   "name": "Craftsman's Writ: White Bandit Mask",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10008,
+     "name": "White Bandit Mask",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264114,
+   "questId": 94314,
+   "name": "Craftsman's Writ: Cindercloth Robe",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 10042,
+     "name": "Cindercloth Robe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264115,
+   "questId": 94315,
+   "name": "Craftsman's Writ: Earthen Silk Belt",
+   "tier": "expert",
+   "requiredLevel": 20,
+   "requiredItems": [
+    {
+     "itemId": 7061,
+     "name": "Earthen Silk Belt",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 225
+    },
+    {
+     "factionId": 2587,
+     "value": 225
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 20,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264116,
+   "questId": 94316,
+   "name": "Craftsman's Writ: Potion of Demonslaying",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 9224,
+     "name": "Potion of Demon Slaying",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264117,
+   "questId": 94317,
+   "name": "Craftsman's Writ: Dreamless Sleep Potion",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 12190,
+     "name": "Dreamless Sleep Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264118,
+   "questId": 94318,
+   "name": "Craftsman's Writ: Greater Fire Protection Potion",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 13457,
+     "name": "Greater Fire Protection Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264119,
+   "questId": 94319,
+   "name": "Craftsman's Writ: Draught of Detect Demon",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 9233,
+     "name": "Draught of Detect Demon",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264120,
+   "questId": 94320,
+   "name": "Craftsman's Writ: Gift of Arthas",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 9088,
+     "name": "Gift of Arthas",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264121,
+   "questId": 94321,
+   "name": "Craftsman's Writ: Flask of Chromatic Resistance",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 13513,
+     "name": "Flask of Chromatic Resistance",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264122,
+   "questId": 94322,
+   "name": "Craftsman's Writ: Limited Invulnerability Potion",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 3387,
+     "name": "Limited Invulnerability Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264123,
+   "questId": 94323,
+   "name": "Craftsman's Writ: Major Rejuvenation Potion",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18253,
+     "name": "Major Rejuvenation Potion",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264124,
+   "questId": 94324,
+   "name": "Craftsman's Writ: Distilled Firewater",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 246948,
+     "name": "Distilled Firewater",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264125,
+   "questId": 94325,
+   "name": "Craftsman's Writ: Radiant Circlet",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 12417,
+     "name": "Radiant Circlet",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264126,
+   "questId": 94326,
+   "name": "Craftsman's Writ: Radiant Belt",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 12416,
+     "name": "Radiant Belt",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264127,
+   "questId": 94327,
+   "name": "Craftsman's Writ: Orcish War Leggings",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 7929,
+     "name": "Orcish War Leggings",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264128,
+   "questId": 94328,
+   "name": "Craftsman's Writ: Mithril Spurs",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 7969,
+     "name": "Mithril Spurs",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264129,
+   "questId": 94329,
+   "name": "Craftsman's Writ: Imperial Plate Chest",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 12422,
+     "name": "Imperial Plate Chest",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264130,
+   "questId": 94330,
+   "name": "Craftsman's Writ: Darkrune Gauntlets",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 20549,
+     "name": "Darkrune Gauntlets",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264131,
+   "questId": 94331,
+   "name": "Craftsman's Writ: Huge Thorium Battleaxe",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 12775,
+     "name": "Huge Thorium Battleaxe",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264132,
+   "questId": 94332,
+   "name": "Craftsman's Writ: Arcanite Skeleton Key",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15872,
+     "name": "Arcanite Skeleton Key",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264133,
+   "questId": 94333,
+   "name": "Craftsman's Writ: Ebon Shiv",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 7947,
+     "name": "Ebon Shiv",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264134,
+   "questId": 94334,
+   "name": "Craftsman's Writ: Masterwork Target Dummy",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 16023,
+     "name": "Masterwork Target Dummy",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264135,
+   "questId": 94335,
+   "name": "Craftsman's Writ: Green Lens",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 10504,
+     "name": "Green Lens",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264136,
+   "questId": 94336,
+   "name": "Craftsman's Writ: Lifelike Mechanical Toad",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15996,
+     "name": "Lifelike Mechanical Toad",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264137,
+   "questId": 94337,
+   "name": "Craftsman's Writ: Gnomish Alarm-O-Bot",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18645,
+     "name": "Gnomish Alarm-O-Bot",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264138,
+   "questId": 94338,
+   "name": "Craftsman's Writ: Goblin Jumper Cables XL",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18587,
+     "name": "Goblin Jumper Cables XL",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264139,
+   "questId": 94339,
+   "name": "Craftsman's Writ: Field Repair Bot 74A",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18232,
+     "name": "Field Repair Bot 74A",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264140,
+   "questId": 94340,
+   "name": "Craftsman's Writ: Truesilver Transformer",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18631,
+     "name": "Truesilver Transformer",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264141,
+   "questId": 94341,
+   "name": "Craftsman's Writ: Sniper Scope",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 10548,
+     "name": "Sniper Scope",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264142,
+   "questId": 94342,
+   "name": "Craftsman's Writ: Tranquil Mechanical Yeti",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 21277,
+     "name": "Tranquil Mechanical Yeti",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264143,
+   "questId": 94343,
+   "name": "Craftsman's Writ: Wicked Leather Pants",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15087,
+     "name": "Wicked Leather Pants",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264144,
+   "questId": 94344,
+   "name": "Craftsman's Writ: Gordok Ogre Suit",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 18258,
+     "name": "Gordok Ogre Suit",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264145,
+   "questId": 94345,
+   "name": "Craftsman's Writ: Volcanic Breastplate",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15053,
+     "name": "Volcanic Breastplate",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264146,
+   "questId": 94346,
+   "name": "Craftsman's Writ: Runic Leather Headband",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15094,
+     "name": "Runic Leather Headband",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264147,
+   "questId": 94347,
+   "name": "Craftsman's Writ: Wicked Leather Bracers",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15084,
+     "name": "Wicked Leather Bracers",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264148,
+   "questId": 94348,
+   "name": "Craftsman's Writ: Chimeric Vest",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15075,
+     "name": "Chimeric Vest",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264149,
+   "questId": 94349,
+   "name": "Craftsman's Writ: Heavy Scorpid Helm",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15080,
+     "name": "Heavy Scorpid Helm",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264150,
+   "questId": 94350,
+   "name": "Craftsman's Writ: Runic Leather Bracers",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15092,
+     "name": "Runic Leather Bracers",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264151,
+   "questId": 94351,
+   "name": "Craftsman's Writ: Frostsaber Boots",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 15071,
+     "name": "Frostsaber Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264152,
+   "questId": 94352,
+   "name": "Craftsman's Writ: Wizardweave Turban",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 14130,
+     "name": "Wizardweave Turban",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264153,
+   "questId": 94353,
+   "name": "Craftsman's Writ: Runecloth Bag",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 14046,
+     "name": "Runecloth Bag",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264154,
+   "questId": 94354,
+   "name": "Craftsman's Writ: Runecloth Boots",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 13864,
+     "name": "Runecloth Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264155,
+   "questId": 94355,
+   "name": "Craftsman's Writ: Tuxedo Jacket",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 10036,
+     "name": "Tuxedo Jacket",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264156,
+   "questId": 94356,
+   "name": "Craftsman's Writ: Felcloth Boots",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 14108,
+     "name": "Felcloth Boots",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264157,
+   "questId": 94357,
+   "name": "Craftsman's Writ: Cenarion Herb Bag",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 22251,
+     "name": "Cenarion Herb Bag",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264158,
+   "questId": 94358,
+   "name": "Craftsman's Writ: Shadoweave Mask",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 10025,
+     "name": "Shadoweave Mask",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264159,
+   "questId": 94359,
+   "name": "Craftsman's Writ: Ghostweave Vest",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 14141,
+     "name": "Ghostweave Vest",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  },
+  {
+   "itemId": 264160,
+   "questId": 94360,
+   "name": "Craftsman's Writ: Soul Pouch",
+   "tier": "artisan",
+   "requiredLevel": 35,
+   "requiredItems": [
+    {
+     "itemId": 21340,
+     "name": "Soul Pouch",
+     "quantity": null
+    }
+   ],
+   "reputation": [
+    {
+     "factionId": 2586,
+     "value": 300
+    },
+    {
+     "factionId": 2587,
+     "value": 300
+    }
+   ],
+   "goldReward": null,
+   "turnIn": null,
+   "repeatable": false,
+   "prerequisites": {
+    "minLevel": 35,
+    "notes": []
+   },
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "goldReward",
+    "turnIn",
+    "requiredItems.quantity"
+   ]
+  }
+ ],
+ "crates": [
+  {
+   "itemId": 248682,
+   "name": "Waylaid Crate: Apprentice Herbs",
+   "tier": "apprentice",
+   "category": "Herbs",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248765,
+   "fillOptions": [
+    {
+     "itemId": 2447,
+     "name": "Peacebloom",
+     "quantity": 20
+    },
+    {
+     "itemId": 765,
+     "name": "Silverleaf",
+     "quantity": 20
+    },
+    {
+     "itemId": 2449,
+     "name": "Earthroot",
+     "quantity": 10
+    },
+    {
+     "itemId": 785,
+     "name": "Mageroyal",
+     "quantity": 10
+    },
+    {
+     "itemId": 2450,
+     "name": "Briarthorn",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248683,
+   "name": "Waylaid Crate: Apprentice Ore",
+   "tier": "apprentice",
+   "category": "Ore",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248765,
+   "fillOptions": [
+    {
+     "itemId": 2770,
+     "name": "Copper Ore",
+     "quantity": 20
+    },
+    {
+     "itemId": 2771,
+     "name": "Tin Ore",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248684,
+   "name": "Waylaid Crate: Apprentice Textiles",
+   "tier": "apprentice",
+   "category": "Textiles",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248765,
+   "fillOptions": [
+    {
+     "itemId": 2589,
+     "name": "Linen Cloth",
+     "quantity": 40
+    },
+    {
+     "itemId": 2318,
+     "name": "Light Leather",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248685,
+   "name": "Waylaid Crate: Apprentice Curiosities",
+   "tier": "apprentice",
+   "category": "Curiosities",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248765,
+   "fillOptions": [
+    {
+     "itemId": 10940,
+     "name": "Strange Dust",
+     "quantity": 20
+    },
+    {
+     "itemId": 10939,
+     "name": "Greater Magic Essence",
+     "quantity": 4
+    },
+    {
+     "itemId": 10978,
+     "name": "Small Glimmering Shard",
+     "quantity": 6
+    },
+    {
+     "itemId": 11084,
+     "name": "Large Glimmering Shard",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248686,
+   "name": "Waylaid Crate: Journeyman Herbs",
+   "tier": "journeyman",
+   "category": "Herbs",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248766,
+   "fillOptions": [
+    {
+     "itemId": 3820,
+     "name": "Stranglekelp",
+     "quantity": 10
+    },
+    {
+     "itemId": 2453,
+     "name": "Bruiseweed",
+     "quantity": 10
+    },
+    {
+     "itemId": 3355,
+     "name": "Wild Steelbloom",
+     "quantity": 10
+    },
+    {
+     "itemId": 3369,
+     "name": "Grave Moss",
+     "quantity": 10
+    },
+    {
+     "itemId": 3356,
+     "name": "Kingsblood",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248687,
+   "name": "Waylaid Crate: Journeyman Ore",
+   "tier": "journeyman",
+   "category": "Ore",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248766,
+   "fillOptions": [
+    {
+     "itemId": 2775,
+     "name": "Silver Ore",
+     "quantity": 10
+    },
+    {
+     "itemId": 2772,
+     "name": "Iron Ore",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248688,
+   "name": "Waylaid Crate: Journeyman Textiles",
+   "tier": "journeyman",
+   "category": "Textiles",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248766,
+   "fillOptions": [
+    {
+     "itemId": 2592,
+     "name": "Wool Cloth",
+     "quantity": 20
+    },
+    {
+     "itemId": 4306,
+     "name": "Silk Cloth",
+     "quantity": 40
+    },
+    {
+     "itemId": 2319,
+     "name": "Medium Leather",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248689,
+   "name": "Waylaid Crate: Journeyman Curiosities",
+   "tier": "journeyman",
+   "category": "Curiosities",
+   "quality": "common",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248766,
+   "fillOptions": [
+    {
+     "itemId": 11083,
+     "name": "Soul Dust",
+     "quantity": 20
+    },
+    {
+     "itemId": 11082,
+     "name": "Greater Astral Essence",
+     "quantity": 4
+    },
+    {
+     "itemId": 11138,
+     "name": "Small Glowing Shard",
+     "quantity": 6
+    },
+    {
+     "itemId": 11139,
+     "name": "Large Glowing Shard",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248690,
+   "name": "Waylaid Crate: Earthly Expert Herbs",
+   "tier": "expert",
+   "category": "Earthly Herbs",
+   "quality": "common",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248767,
+   "fillOptions": [
+    {
+     "itemId": 3357,
+     "name": "Liferoot",
+     "quantity": 20
+    },
+    {
+     "itemId": 3818,
+     "name": "Fadeleaf",
+     "quantity": 10
+    },
+    {
+     "itemId": 3821,
+     "name": "Goldthorn",
+     "quantity": 10
+    },
+    {
+     "itemId": 3358,
+     "name": "Khadgar's Whisker",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248691,
+   "name": "Waylaid Crate: Flowering Expert Herbs",
+   "tier": "expert",
+   "category": "Flowering Herbs",
+   "quality": "common",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248767,
+   "fillOptions": [
+    {
+     "itemId": 3819,
+     "name": "Wintersbite",
+     "quantity": 10
+    },
+    {
+     "itemId": 4625,
+     "name": "Firebloom",
+     "quantity": 10
+    },
+    {
+     "itemId": 8831,
+     "name": "Purple Lotus",
+     "quantity": 20
+    },
+    {
+     "itemId": 8836,
+     "name": "Arthas' Tears",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248692,
+   "name": "Waylaid Crate: Expert Ore",
+   "tier": "expert",
+   "category": "Ore",
+   "quality": "common",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248767,
+   "fillOptions": [
+    {
+     "itemId": 2776,
+     "name": "Gold Ore",
+     "quantity": 10
+    },
+    {
+     "itemId": 3858,
+     "name": "Mithril Ore",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248693,
+   "name": "Waylaid Crate: Expert Textiles",
+   "tier": "expert",
+   "category": "Textiles",
+   "quality": "common",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248767,
+   "fillOptions": [
+    {
+     "itemId": 4338,
+     "name": "Mageweave Cloth",
+     "quantity": 40
+    },
+    {
+     "itemId": 4234,
+     "name": "Heavy Leather",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248694,
+   "name": "Waylaid Crate: Expert Curiosities",
+   "tier": "expert",
+   "category": "Curiosities",
+   "quality": "common",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248767,
+   "fillOptions": [
+    {
+     "itemId": 11137,
+     "name": "Vision Dust",
+     "quantity": 20
+    },
+    {
+     "itemId": 11135,
+     "name": "Greater Mystic Essence",
+     "quantity": 4
+    },
+    {
+     "itemId": 11177,
+     "name": "Small Radiant Shard",
+     "quantity": 6
+    },
+    {
+     "itemId": 11178,
+     "name": "Large Radiant Shard",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248695,
+   "name": "Waylaid Crate: Earthly Artisan Herbs",
+   "tier": "artisan",
+   "category": "Earthly Herbs",
+   "quality": "common",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248768,
+   "fillOptions": [
+    {
+     "itemId": 13464,
+     "name": "Golden Sansam",
+     "quantity": 10
+    },
+    {
+     "itemId": 8838,
+     "name": "Sungrass",
+     "quantity": 20
+    },
+    {
+     "itemId": 8839,
+     "name": "Blindweed",
+     "quantity": 10
+    },
+    {
+     "itemId": 8845,
+     "name": "Ghost Mushroom",
+     "quantity": 10
+    },
+    {
+     "itemId": 8846,
+     "name": "Gromsblood",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248696,
+   "name": "Waylaid Crate: Flowering Artisan Herbs",
+   "tier": "artisan",
+   "category": "Flowering Herbs",
+   "quality": "common",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248768,
+   "fillOptions": [
+    {
+     "itemId": 13463,
+     "name": "Dreamfoil",
+     "quantity": 20
+    },
+    {
+     "itemId": 13465,
+     "name": "Mountain Silversage",
+     "quantity": 20
+    },
+    {
+     "itemId": 13466,
+     "name": "Plaguebloom",
+     "quantity": 20
+    },
+    {
+     "itemId": 13467,
+     "name": "Icecap",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248697,
+   "name": "Waylaid Crate: Artisan Ore",
+   "tier": "artisan",
+   "category": "Ore",
+   "quality": "common",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248768,
+   "fillOptions": [
+    {
+     "itemId": 7911,
+     "name": "Truesilver Ore",
+     "quantity": 10
+    },
+    {
+     "itemId": 10620,
+     "name": "Thorium Ore",
+     "quantity": 20
+    },
+    {
+     "itemId": 11370,
+     "name": "Dark Iron Ore",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248698,
+   "name": "Waylaid Crate: Artisan Textiles",
+   "tier": "artisan",
+   "category": "Textiles",
+   "quality": "common",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248768,
+   "fillOptions": [
+    {
+     "itemId": 14047,
+     "name": "Runecloth",
+     "quantity": 40
+    },
+    {
+     "itemId": 4304,
+     "name": "Thick Leather",
+     "quantity": 20
+    },
+    {
+     "itemId": 8170,
+     "name": "Rugged Leather",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248699,
+   "name": "Waylaid Crate: Artisan Curiosities",
+   "tier": "artisan",
+   "category": "Curiosities",
+   "quality": "common",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248768,
+   "fillOptions": [
+    {
+     "itemId": 11176,
+     "name": "Dream Dust",
+     "quantity": 20
+    },
+    {
+     "itemId": 11175,
+     "name": "Greater Nether Essence",
+     "quantity": 4
+    },
+    {
+     "itemId": 14343,
+     "name": "Small Brilliant Shard",
+     "quantity": 6
+    },
+    {
+     "itemId": 14344,
+     "name": "Large Brilliant Shard",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248702,
+   "name": "Waylaid Crate: Apprentice Fabrics",
+   "tier": "apprentice",
+   "category": "Fabrics",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248770,
+   "fillOptions": [
+    {
+     "itemId": 4231,
+     "name": "Cured Light Hide",
+     "quantity": 2
+    },
+    {
+     "itemId": 2996,
+     "name": "Bolt of Linen Cloth",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248703,
+   "name": "Waylaid Crate: Apprentice Ingots",
+   "tier": "apprentice",
+   "category": "Ingots",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248770,
+   "fillOptions": [
+    {
+     "itemId": 2840,
+     "name": "Copper Bar",
+     "quantity": 20
+    },
+    {
+     "itemId": 3576,
+     "name": "Tin Bar",
+     "quantity": 20
+    },
+    {
+     "itemId": 2841,
+     "name": "Bronze Bar",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248704,
+   "name": "Waylaid Crate: Apprentice Parts",
+   "tier": "apprentice",
+   "category": "Parts",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248770,
+   "fillOptions": [
+    {
+     "itemId": 4359,
+     "name": "Handful of Copper Bolts",
+     "quantity": 16
+    },
+    {
+     "itemId": 4361,
+     "name": "Copper Tube",
+     "quantity": 16
+    },
+    {
+     "itemId": 4363,
+     "name": "Copper Modulator",
+     "quantity": 4
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248705,
+   "name": "Waylaid Crate: Journeyman Fabrics",
+   "tier": "journeyman",
+   "category": "Fabrics",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248771,
+   "fillOptions": [
+    {
+     "itemId": 2997,
+     "name": "Bolt of Woolen Cloth",
+     "quantity": 6
+    },
+    {
+     "itemId": 4305,
+     "name": "Bolt of Silk Cloth",
+     "quantity": 10
+    },
+    {
+     "itemId": 4233,
+     "name": "Cured Medium Hide",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248706,
+   "name": "Waylaid Crate: Journeyman Ingots",
+   "tier": "journeyman",
+   "category": "Ingots",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248771,
+   "fillOptions": [
+    {
+     "itemId": 2842,
+     "name": "Silver Bar",
+     "quantity": 10
+    },
+    {
+     "itemId": 3575,
+     "name": "Iron Bar",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248707,
+   "name": "Waylaid Crate: Journeyman Parts",
+   "tier": "journeyman",
+   "category": "Parts",
+   "quality": "uncommon",
+   "requiredLevel": 10,
+   "sealedCrateItemId": 248771,
+   "fillOptions": [
+    {
+     "itemId": 4371,
+     "name": "Bronze Tube",
+     "quantity": 8
+    },
+    {
+     "itemId": 4375,
+     "name": "Whirring Bronze Gizmo",
+     "quantity": 7
+    },
+    {
+     "itemId": 4382,
+     "name": "Bronze Framework",
+     "quantity": 4
+    },
+    {
+     "itemId": 10558,
+     "name": "Gold Power Core",
+     "quantity": 45
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248708,
+   "name": "Waylaid Crate: Expert Fabrics",
+   "tier": "expert",
+   "category": "Fabrics",
+   "quality": "uncommon",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248772,
+   "fillOptions": [
+    {
+     "itemId": 4339,
+     "name": "Bolt of Mageweave",
+     "quantity": 8
+    },
+    {
+     "itemId": 4236,
+     "name": "Cured Heavy Hide",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248709,
+   "name": "Waylaid Crate: Expert Ingots",
+   "tier": "expert",
+   "category": "Ingots",
+   "quality": "uncommon",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248772,
+   "fillOptions": [
+    {
+     "itemId": 3860,
+     "name": "Mithril Bar",
+     "quantity": 20
+    },
+    {
+     "itemId": 3859,
+     "name": "Steel Bar",
+     "quantity": 15
+    },
+    {
+     "itemId": 3577,
+     "name": "Gold Bar",
+     "quantity": 10
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248710,
+   "name": "Waylaid Crate: Expert Parts",
+   "tier": "expert",
+   "category": "Parts",
+   "quality": "uncommon",
+   "requiredLevel": 20,
+   "sealedCrateItemId": 248772,
+   "fillOptions": [
+    {
+     "itemId": 4387,
+     "name": "Iron Strut",
+     "quantity": 8
+    },
+    {
+     "itemId": 10559,
+     "name": "Mithril Tube",
+     "quantity": 5
+    },
+    {
+     "itemId": 10560,
+     "name": "Unstable Trigger",
+     "quantity": 12
+    },
+    {
+     "itemId": 10561,
+     "name": "Mithril Casing",
+     "quantity": 5
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248711,
+   "name": "Waylaid Crate: Artisan Fabrics",
+   "tier": "artisan",
+   "category": "Fabrics",
+   "quality": "uncommon",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248773,
+   "fillOptions": [
+    {
+     "itemId": 14048,
+     "name": "Bolt of Runecloth",
+     "quantity": 8
+    },
+    {
+     "itemId": 8172,
+     "name": "Cured Thick Hide",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248712,
+   "name": "Waylaid Crate: Artisan Ingots",
+   "tier": "artisan",
+   "category": "Ingots",
+   "quality": "uncommon",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248773,
+   "fillOptions": [
+    {
+     "itemId": 11371,
+     "name": "Dark Iron Bar",
+     "quantity": 2
+    },
+    {
+     "itemId": 6037,
+     "name": "Truesilver Bar",
+     "quantity": 10
+    },
+    {
+     "itemId": 12359,
+     "name": "Thorium Bar",
+     "quantity": 20
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  },
+  {
+   "itemId": 248713,
+   "name": "Waylaid Crate: Artisan Parts",
+   "tier": "artisan",
+   "category": "Parts",
+   "quality": "uncommon",
+   "requiredLevel": 35,
+   "sealedCrateItemId": 248773,
+   "fillOptions": [
+    {
+     "itemId": 15994,
+     "name": "Thorium Widget",
+     "quantity": 5
+    },
+    {
+     "itemId": 18631,
+     "name": "Truesilver Transformer",
+     "quantity": 5
+    },
+    {
+     "itemId": 16000,
+     "name": "Thorium Tube",
+     "quantity": 2
+    }
+   ],
+   "merchantsFavor": null,
+   "goldReward": null,
+   "reputation": [],
+   "turnIn": null,
+   "repeatable": null,
+   "sources": [
+    "blizzard-static",
+    "tsm-csv"
+   ],
+   "verifiedAt": "2026-12-21",
+   "missing": [
+    "merchantsFavor",
+    "goldReward",
+    "reputation",
+    "turnIn",
+    "repeatable"
+   ]
+  }
+ ],
+ "sealedWrits": [
+  {
+   "itemId": 22568,
+   "name": "Sealed Craftsman's Writ",
+   "tier": null,
+   "requiredLevel": 0
+  },
+  {
+   "itemId": 248206,
+   "name": "Sealed Craftsman's Writ",
+   "tier": null,
+   "requiredLevel": 10
+  },
+  {
+   "itemId": 262887,
+   "name": "Sealed Apprentice's Writ",
+   "tier": "apprentice",
+   "requiredLevel": 10
+  },
+  {
+   "itemId": 262888,
+   "name": "Sealed Journeyman's Writ",
+   "tier": "journeyman",
+   "requiredLevel": 10
+  },
+  {
+   "itemId": 262889,
+   "name": "Sealed Expert's Writ",
+   "tier": "expert",
+   "requiredLevel": 10
+  },
+  {
+   "itemId": 262890,
+   "name": "Sealed Artisan's Writ",
+   "tier": "artisan",
+   "requiredLevel": 10
+  }
+ ],
+ "sealedCrates": [
+  {
+   "itemId": 248765,
+   "name": "Sealed Apprentice Crate",
+   "tier": "apprentice",
+   "quality": "common"
+  },
+  {
+   "itemId": 248766,
+   "name": "Sealed Journeyman Crate",
+   "tier": "journeyman",
+   "quality": "common"
+  },
+  {
+   "itemId": 248767,
+   "name": "Sealed Expert Crate",
+   "tier": "expert",
+   "quality": "common"
+  },
+  {
+   "itemId": 248768,
+   "name": "Sealed Artisan Crate",
+   "tier": "artisan",
+   "quality": "common"
+  },
+  {
+   "itemId": 248769,
+   "name": "Sealed Elite Crate",
+   "tier": "elite",
+   "quality": "common"
+  },
+  {
+   "itemId": 248770,
+   "name": "Sealed Apprentice Crate",
+   "tier": "apprentice",
+   "quality": "uncommon"
+  },
+  {
+   "itemId": 248771,
+   "name": "Sealed Journeyman Crate",
+   "tier": "journeyman",
+   "quality": "uncommon"
+  },
+  {
+   "itemId": 248772,
+   "name": "Sealed Expert Crate",
+   "tier": "expert",
+   "quality": "uncommon"
+  },
+  {
+   "itemId": 248773,
+   "name": "Sealed Artisan Crate",
+   "tier": "artisan",
+   "quality": "uncommon"
+  },
+  {
+   "itemId": 248774,
+   "name": "Sealed Elite Crate",
+   "tier": "elite",
+   "quality": "uncommon"
+  },
+  {
+   "itemId": 248775,
+   "name": "Sealed Apprentice Crate",
+   "tier": "apprentice",
+   "quality": "rare"
+  },
+  {
+   "itemId": 248776,
+   "name": "Sealed Journeyman Crate",
+   "tier": "journeyman",
+   "quality": "rare"
+  },
+  {
+   "itemId": 248777,
+   "name": "Sealed Expert Crate",
+   "tier": "expert",
+   "quality": "rare"
+  },
+  {
+   "itemId": 248778,
+   "name": "Sealed Artisan Crate",
+   "tier": "artisan",
+   "quality": "rare"
+  },
+  {
+   "itemId": 248779,
+   "name": "Sealed Elite Crate",
+   "tier": "elite",
+   "quality": "rare"
+  }
+ ],
+ "items": {
+  "765": "Silverleaf",
+  "785": "Mageroyal",
+  "2317": "Dark Leather Tunic",
+  "2318": "Light Leather",
+  "2319": "Medium Leather",
+  "2447": "Peacebloom",
+  "2449": "Earthroot",
+  "2450": "Briarthorn",
+  "2453": "Bruiseweed",
+  "2589": "Linen Cloth",
+  "2592": "Wool Cloth",
+  "2770": "Copper Ore",
+  "2771": "Tin Ore",
+  "2772": "Iron Ore",
+  "2775": "Silver Ore",
+  "2776": "Gold Ore",
+  "2840": "Copper Bar",
+  "2841": "Bronze Bar",
+  "2842": "Silver Bar",
+  "2865": "Rough Bronze Leggings",
+  "2996": "Bolt of Linen Cloth",
+  "2997": "Bolt of Woolen Cloth",
+  "3355": "Wild Steelbloom",
+  "3356": "Kingsblood",
+  "3357": "Liferoot",
+  "3358": "Khadgar's Whisker",
+  "3369": "Grave Moss",
+  "3383": "Elixir of Wisdom",
+  "3385": "Lesser Mana Potion",
+  "3387": "Limited Invulnerability Potion",
+  "3388": "Lesser Troll's Blood Elixir",
+  "3390": "Elixir of Lesser Agility",
+  "3391": "Elixir of Ogre Strength",
+  "3484": "Green Iron Boots",
+  "3485": "Green Iron Gauntlets",
+  "3491": "Heavy Bronze Mace",
+  "3575": "Iron Bar",
+  "3576": "Tin Bar",
+  "3577": "Gold Bar",
+  "3818": "Fadeleaf",
+  "3819": "Wintersbite",
+  "3820": "Stranglekelp",
+  "3821": "Goldthorn",
+  "3823": "Lesser Invisibility Potion",
+  "3824": "Shadow Oil",
+  "3827": "Mana Potion",
+  "3837": "Golden Scale Coif",
+  "3848": "Big Bronze Knife",
+  "3853": "Moonsteel Broadsword",
+  "3858": "Mithril Ore",
+  "3859": "Steel Bar",
+  "3860": "Mithril Bar",
+  "4231": "Cured Light Hide",
+  "4233": "Cured Medium Hide",
+  "4234": "Heavy Leather",
+  "4236": "Cured Heavy Hide",
+  "4245": "Small Silk Pack",
+  "4252": "Dark Leather Shoulders",
+  "4254": "Barbaric Gloves",
+  "4304": "Thick Leather",
+  "4305": "Bolt of Silk Cloth",
+  "4306": "Silk Cloth",
+  "4313": "Red Woolen Boots",
+  "4317": "Phoenix Pants",
+  "4321": "Spider Silk Slippers",
+  "4329": "Star Belt",
+  "4338": "Mageweave Cloth",
+  "4339": "Bolt of Mageweave",
+  "4359": "Handful of Copper Bolts",
+  "4361": "Copper Tube",
+  "4363": "Copper Modulator",
+  "4371": "Bronze Tube",
+  "4373": "Shadow Goggles",
+  "4375": "Whirring Bronze Gizmo",
+  "4380": "Big Bronze Bomb",
+  "4381": "Minor Recombobulator",
+  "4382": "Bronze Framework",
+  "4383": "Moonsight Rifle",
+  "4384": "Explosive Sheep",
+  "4387": "Iron Strut",
+  "4392": "Advanced Target Dummy",
+  "4393": "Craftsman's Monocle",
+  "4395": "Goblin Land Mine",
+  "4396": "Mechanical Dragonling",
+  "4623": "Lesser Stoneshield Potion",
+  "4625": "Firebloom",
+  "4852": "Flash Bomb",
+  "5507": "Ornate Spyglass",
+  "5540": "Pearl-handled Dagger",
+  "5541": "Iridescent Hammer",
+  "5633": "Great Rage Potion",
+  "5634": "Free Action Potion",
+  "5766": "Lesser Wizard's Robe",
+  "5958": "Fine Leather Pants",
+  "5965": "Guardian Cloak",
+  "5996": "Draught of Water Breathing",
+  "6037": "Truesilver Bar",
+  "6041": "Steel Weapon Chain",
+  "6048": "Shadow Protection Potion",
+  "6049": "Fire Protection Potion",
+  "6050": "Frost Protection Potion",
+  "6052": "Nature Protection Potion",
+  "6263": "Blue Overalls",
+  "6264": "Greater Adept's Robe",
+  "6712": "Practice Lock",
+  "7048": "Azure Silk Hood",
+  "7061": "Earthen Silk Belt",
+  "7063": "Crimson Silk Robe",
+  "7284": "Red Whelp Gloves",
+  "7349": "Herbalist's Gloves",
+  "7358": "Pilferer's Gloves",
+  "7371": "Heavy Quiver",
+  "7378": "Dusky Bracers",
+  "7391": "Swift Boots",
+  "7506": "Gnomish Universal Remote",
+  "7911": "Truesilver Ore",
+  "7922": "Steel Plate Helm",
+  "7928": "Ornate Mithril Shoulders",
+  "7929": "Orcish War Leggings",
+  "7941": "Heavy Mithril Axe",
+  "7942": "Blue Glittering Axe",
+  "7943": "Wicked Mithril Blade",
+  "7947": "Ebon Shiv",
+  "7964": "Solid Sharpening Stone",
+  "7969": "Mithril Spurs",
+  "8069": "Crafted Solid Shot",
+  "8170": "Rugged Leather",
+  "8172": "Cured Thick Hide",
+  "8174": "Comfortable Leather Hat",
+  "8189": "Turtle Scale Breastplate",
+  "8192": "Nightscape Shoulders",
+  "8200": "Big Voodoo Robe",
+  "8201": "Big Voodoo Mask",
+  "8210": "Wild Leather Shoulders",
+  "8214": "Wild Leather Helmet",
+  "8217": "Quickdraw Quiver",
+  "8218": "Thick Leather Ammo Pouch",
+  "8831": "Purple Lotus",
+  "8836": "Arthas' Tears",
+  "8838": "Sungrass",
+  "8839": "Blindweed",
+  "8845": "Ghost Mushroom",
+  "8846": "Gromsblood",
+  "8949": "Elixir of Agility",
+  "8951": "Elixir of Defense",
+  "9060": "Inlaid Mithril Cylinder",
+  "9061": "Goblin Rocket Fuel",
+  "9088": "Gift of Arthas",
+  "9144": "Wildvine Potion",
+  "9224": "Potion of Demon Slaying",
+  "9233": "Draught of Detect Demon",
+  "9366": "Golden Scale Gauntlets",
+  "9998": "Black Mageweave Vest",
+  "10004": "Shadoweave Robe",
+  "10008": "White Bandit Mask",
+  "10009": "Red Mageweave Pants",
+  "10023": "Shadoweave Gloves",
+  "10025": "Shadoweave Mask",
+  "10036": "Tuxedo Jacket",
+  "10042": "Cindercloth Robe",
+  "10048": "Colorful Kilt",
+  "10050": "Mageweave Bag",
+  "10052": "Orange Martial Shirt",
+  "10500": "Fire Goggles",
+  "10501": "Catseye Ultra Goggles",
+  "10504": "Green Lens",
+  "10514": "Mithril Frag Bomb",
+  "10548": "Sniper Scope",
+  "10558": "Gold Power Core",
+  "10559": "Mithril Tube",
+  "10560": "Unstable Trigger",
+  "10561": "Mithril Casing",
+  "10592": "Catseye Draught",
+  "10620": "Thorium Ore",
+  "10939": "Greater Magic Essence",
+  "10940": "Strange Dust",
+  "10978": "Small Glimmering Shard",
+  "11082": "Greater Astral Essence",
+  "11083": "Soul Dust",
+  "11084": "Large Glimmering Shard",
+  "11128": "Golden Rod",
+  "11135": "Greater Mystic Essence",
+  "11137": "Vision Dust",
+  "11138": "Small Glowing Shard",
+  "11139": "Large Glowing Shard",
+  "11144": "Truesilver Rod",
+  "11175": "Greater Nether Essence",
+  "11176": "Dream Dust",
+  "11177": "Small Radiant Shard",
+  "11178": "Large Radiant Shard",
+  "11370": "Dark Iron Ore",
+  "11371": "Dark Iron Bar",
+  "11590": "Mechanical Repair Kit",
+  "12190": "Dreamless Sleep Potion",
+  "12359": "Thorium Bar",
+  "12416": "Radiant Belt",
+  "12417": "Radiant Circlet",
+  "12422": "Imperial Plate Chest",
+  "12775": "Huge Thorium Battleaxe",
+  "13457": "Greater Fire Protection Potion",
+  "13463": "Dreamfoil",
+  "13464": "Golden Sansam",
+  "13465": "Mountain Silversage",
+  "13466": "Plaguebloom",
+  "13467": "Icecap",
+  "13513": "Flask of Chromatic Resistance",
+  "13864": "Runecloth Boots",
+  "14046": "Runecloth Bag",
+  "14047": "Runecloth",
+  "14048": "Bolt of Runecloth",
+  "14108": "Felcloth Boots",
+  "14130": "Wizardweave Turban",
+  "14141": "Ghostweave Vest",
+  "14343": "Small Brilliant Shard",
+  "14344": "Large Brilliant Shard",
+  "15053": "Volcanic Breastplate",
+  "15071": "Frostsaber Boots",
+  "15075": "Chimeric Vest",
+  "15080": "Heavy Scorpid Helm",
+  "15084": "Wicked Leather Bracers",
+  "15087": "Wicked Leather Pants",
+  "15092": "Runic Leather Bracers",
+  "15094": "Runic Leather Headband",
+  "15869": "Silver Skeleton Key",
+  "15872": "Arcanite Skeleton Key",
+  "15994": "Thorium Widget",
+  "15996": "Lifelike Mechanical Toad",
+  "16000": "Thorium Tube",
+  "16005": "Dark Iron Bomb",
+  "16023": "Masterwork Target Dummy",
+  "18232": "Field Repair Bot 74A",
+  "18253": "Major Rejuvenation Potion",
+  "18258": "Gordok Ogre Suit",
+  "18587": "Goblin Jumper Cables XL",
+  "18631": "Truesilver Transformer",
+  "18645": "Gnomish Alarm-O-Bot",
+  "18662": "Heavy Leather Ball",
+  "20549": "Darkrune Gauntlets",
+  "21277": "Tranquil Mechanical Yeti",
+  "21340": "Soul Pouch",
+  "22246": "Enchanted Mageweave Pouch",
+  "22251": "Cenarion Herb Bag",
+  "22568": "Sealed Craftsman's Writ",
+  "246948": "Distilled Firewater",
+  "248206": "Sealed Craftsman's Writ",
+  "248682": "Waylaid Crate: Apprentice Herbs",
+  "248683": "Waylaid Crate: Apprentice Ore",
+  "248684": "Waylaid Crate: Apprentice Textiles",
+  "248685": "Waylaid Crate: Apprentice Curiosities",
+  "248686": "Waylaid Crate: Journeyman Herbs",
+  "248687": "Waylaid Crate: Journeyman Ore",
+  "248688": "Waylaid Crate: Journeyman Textiles",
+  "248689": "Waylaid Crate: Journeyman Curiosities",
+  "248690": "Waylaid Crate: Earthly Expert Herbs",
+  "248691": "Waylaid Crate: Flowering Expert Herbs",
+  "248692": "Waylaid Crate: Expert Ore",
+  "248693": "Waylaid Crate: Expert Textiles",
+  "248694": "Waylaid Crate: Expert Curiosities",
+  "248695": "Waylaid Crate: Earthly Artisan Herbs",
+  "248696": "Waylaid Crate: Flowering Artisan Herbs",
+  "248697": "Waylaid Crate: Artisan Ore",
+  "248698": "Waylaid Crate: Artisan Textiles",
+  "248699": "Waylaid Crate: Artisan Curiosities",
+  "248702": "Waylaid Crate: Apprentice Fabrics",
+  "248703": "Waylaid Crate: Apprentice Ingots",
+  "248704": "Waylaid Crate: Apprentice Parts",
+  "248705": "Waylaid Crate: Journeyman Fabrics",
+  "248706": "Waylaid Crate: Journeyman Ingots",
+  "248707": "Waylaid Crate: Journeyman Parts",
+  "248708": "Waylaid Crate: Expert Fabrics",
+  "248709": "Waylaid Crate: Expert Ingots",
+  "248710": "Waylaid Crate: Expert Parts",
+  "248711": "Waylaid Crate: Artisan Fabrics",
+  "248712": "Waylaid Crate: Artisan Ingots",
+  "248713": "Waylaid Crate: Artisan Parts",
+  "248765": "Sealed Apprentice Crate",
+  "248766": "Sealed Journeyman Crate",
+  "248767": "Sealed Expert Crate",
+  "248768": "Sealed Artisan Crate",
+  "248769": "Sealed Elite Crate",
+  "248770": "Sealed Apprentice Crate",
+  "248771": "Sealed Journeyman Crate",
+  "248772": "Sealed Expert Crate",
+  "248773": "Sealed Artisan Crate",
+  "248774": "Sealed Elite Crate",
+  "248775": "Sealed Apprentice Crate",
+  "248776": "Sealed Journeyman Crate",
+  "248777": "Sealed Expert Crate",
+  "248778": "Sealed Artisan Crate",
+  "248779": "Sealed Elite Crate",
+  "262887": "Sealed Apprentice's Writ",
+  "262888": "Sealed Journeyman's Writ",
+  "262889": "Sealed Expert's Writ",
+  "262890": "Sealed Artisan's Writ",
+  "264011": "Craftsman's Writ: Elixir of Ogre's Strength",
+  "264012": "Craftsman's Writ: Elixir of Wisdom",
+  "264013": "Craftsman's Writ: Lesser Mana Potion",
+  "264014": "Craftsman's Writ: Shadow Protection Potion",
+  "264015": "Craftsman's Writ: Free Action Potion",
+  "264016": "Craftsman's Writ: Elixir of Lesser Agility",
+  "264017": "Craftsman's Writ: Lesser Troll's Blood Elixir",
+  "264018": "Craftsman's Writ: Elixir of Defense",
+  "264019": "Craftsman's Writ: Draught of Water Breathing",
+  "264020": "Craftsman's Writ: Pearl-Handled Dagger",
+  "264021": "Craftsman's Writ: Golden Rod",
+  "264022": "Craftsman's Writ: Iridescent Hammer",
+  "264023": "Craftsman's Writ: Silver Skeleton Key",
+  "264024": "Craftsman's Writ: Heavy Bronze Mace",
+  "264025": "Craftsman's Writ: Rough Bronze Leggings",
+  "264026": "Craftsman's Writ: Green Iron Gauntlets",
+  "264027": "Craftsman's Writ: Big Bronze Knife",
+  "264028": "Craftsman's Writ: Green Iron Boots",
+  "264029": "Craftsman's Writ: Ornate Spyglass",
+  "264030": "Craftsman's Writ: Explosive Sheep",
+  "264031": "Craftsman's Writ: Moonsight Rifle",
+  "264032": "Craftsman's Writ: Minor Recombobulator",
+  "264033": "Craftsman's Writ: Practice Lock",
+  "264034": "Craftsman's Writ: Shadow Goggles",
+  "264035": "Craftsman's Writ: Gnomish Universal Remote",
+  "264036": "Craftsman's Writ: Big Bronze Bomb",
+  "264037": "Craftsman's Writ: Crafted Solid Shot",
+  "264038": "Craftsman's Writ: Heavy Leather Ball",
+  "264039": "Craftsman's Writ: Fine Leather Pants",
+  "264040": "Craftsman's Writ: Herbalist's Gloves",
+  "264041": "Craftsman's Writ: Dark Leather Tunic",
+  "264042": "Craftsman's Writ: Pilferer's Gloves",
+  "264043": "Craftsman's Writ: Heavy Quiver",
+  "264044": "Craftsman's Writ: Dark Leather Shoulders",
+  "264045": "Craftsman's Writ: Barbaric Gloves",
+  "264046": "Craftsman's Writ: Red Whelp Gloves",
+  "264047": "Craftsman's Writ: Lesser Wizard's Robe",
+  "264048": "Craftsman's Writ: Blue Overalls",
+  "264049": "Craftsman's Writ: Azure Silk Hood",
+  "264050": "Craftsman's Writ: Small Silk Pack",
+  "264051": "Craftsman's Writ: Phoenix Pants",
+  "264052": "Craftsman's Writ: Red Woolen Boots",
+  "264053": "Craftsman's Writ: Colorful Kilt",
+  "264054": "Craftsman's Writ: Greater Adept's Robe",
+  "264055": "Craftsman's Writ: Spider Silk Slippers",
+  "264056": "Craftsman's Writ: Frost Protection Potion",
+  "264057": "Craftsman's Writ: Lesser Invisibility Potion",
+  "264058": "Craftsman's Writ: Lesser Stoneshield Potion",
+  "264059": "Craftsman's Writ: Nature Protection Potion",
+  "264060": "Craftsman's Writ: Catseye Draught",
+  "264061": "Craftsman's Writ: Great Rage Potion",
+  "264062": "Craftsman's Writ: Mana Potion",
+  "264063": "Craftsman's Writ: Fire Protection Potion",
+  "264064": "Craftsman's Writ: Shadow Oil",
+  "264065": "Craftsman's Writ: Goblin Rocket Fuel",
+  "264066": "Craftsman's Writ: Elixir of Agility",
+  "264067": "Craftsman's Writ: Wildvine Potion",
+  "264068": "Craftsman's Writ: Steel Plate Helm",
+  "264069": "Craftsman's Writ: Inlaid Mithril Cylinder",
+  "264070": "Craftsman's Writ: Steel Weapon Chain",
+  "264071": "Craftsman's Writ: Ornate Mithril Shoulders",
+  "264072": "Craftsman's Writ: Blue Glittering Axe",
+  "264073": "Craftsman's Writ: Moonsteel Broadsword",
+  "264074": "Craftsman's Writ: Golden Scale Coif",
+  "264075": "Craftsman's Writ: Solid Sharpening Stone",
+  "264076": "Craftsman's Writ: Wicked Mithril Blade",
+  "264077": "Craftsman's Writ: Truesilver Rod",
+  "264078": "Craftsman's Writ: Golden Scale Gauntlets",
+  "264079": "Craftsman's Writ: Heavy Mithril Axe",
+  "264080": "Craftsman's Writ: Mechanical Dragonling",
+  "264081": "Craftsman's Writ: Advanced Target Dummy",
+  "264082": "Craftsman's Writ: Craftsman's Monocle",
+  "264083": "Craftsman's Writ: Goblin Land Mine",
+  "264084": "Craftsman's Writ: Catseye Ultra Goggles",
+  "264085": "Craftsman's Writ: Unstable Trigger",
+  "264086": "Craftsman's Writ: Flash Bomb",
+  "264087": "Craftsman's Writ: Fire Goggles",
+  "264088": "Craftsman's Writ: Mithril Frag Bomb",
+  "264089": "Craftsman's Writ: Gyromatic Micro-Adjuster",
+  "264090": "Craftsman's Writ: Mechanical Repair Kit",
+  "264091": "Craftsman's Writ: Dark Iron Bomb",
+  "264092": "Craftsman's Writ: Comfortable Leather Hat",
+  "264093": "Craftsman's Writ: Guardian Cloak",
+  "264094": "Craftsman's Writ: Dusky Bracers",
+  "264095": "Craftsman's Writ: Wild Leather Helmet",
+  "264096": "Craftsman's Writ: Wild Leather Shoulders",
+  "264097": "Craftsman's Writ: Quickdraw Quiver",
+  "264098": "Craftsman's Writ: Swift Boots",
+  "264099": "Craftsman's Writ: Nightscape Shoulders",
+  "264100": "Craftsman's Writ: Big Voodoo Mask",
+  "264101": "Craftsman's Writ: Big Voodoo Robe",
+  "264102": "Craftsman's Writ: Turtle Scale Breastplate",
+  "264103": "Craftsman's Writ: Thick Leather Ammo Pouch",
+  "264104": "Craftsman's Writ: Mageweave Bag",
+  "264105": "Craftsman's Writ: Shadoweave Gloves",
+  "264106": "Craftsman's Writ: Crimson Silk Robe",
+  "264107": "Craftsman's Writ: Shadoweave Robe",
+  "264108": "Craftsman's Writ: Enchanted Mageweave Pouch",
+  "264109": "Craftsman's Writ: Star Belt",
+  "264110": "Craftsman's Writ: Black Mageweave Vest",
+  "264111": "Craftsman's Writ: Red Mageweave Pants",
+  "264112": "Craftsman's Writ: Orange Martial Shirt",
+  "264113": "Craftsman's Writ: White Bandit Mask",
+  "264114": "Craftsman's Writ: Cindercloth Robe",
+  "264115": "Craftsman's Writ: Earthen Silk Belt",
+  "264116": "Craftsman's Writ: Potion of Demonslaying",
+  "264117": "Craftsman's Writ: Dreamless Sleep Potion",
+  "264118": "Craftsman's Writ: Greater Fire Protection Potion",
+  "264119": "Craftsman's Writ: Draught of Detect Demon",
+  "264120": "Craftsman's Writ: Gift of Arthas",
+  "264121": "Craftsman's Writ: Flask of Chromatic Resistance",
+  "264122": "Craftsman's Writ: Limited Invulnerability Potion",
+  "264123": "Craftsman's Writ: Major Rejuvenation Potion",
+  "264124": "Craftsman's Writ: Distilled Firewater",
+  "264125": "Craftsman's Writ: Radiant Circlet",
+  "264126": "Craftsman's Writ: Radiant Belt",
+  "264127": "Craftsman's Writ: Orcish War Leggings",
+  "264128": "Craftsman's Writ: Mithril Spurs",
+  "264129": "Craftsman's Writ: Imperial Plate Chest",
+  "264130": "Craftsman's Writ: Darkrune Gauntlets",
+  "264131": "Craftsman's Writ: Huge Thorium Battleaxe",
+  "264132": "Craftsman's Writ: Arcanite Skeleton Key",
+  "264133": "Craftsman's Writ: Ebon Shiv",
+  "264134": "Craftsman's Writ: Masterwork Target Dummy",
+  "264135": "Craftsman's Writ: Green Lens",
+  "264136": "Craftsman's Writ: Lifelike Mechanical Toad",
+  "264137": "Craftsman's Writ: Gnomish Alarm-O-Bot",
+  "264138": "Craftsman's Writ: Goblin Jumper Cables XL",
+  "264139": "Craftsman's Writ: Field Repair Bot 74A",
+  "264140": "Craftsman's Writ: Truesilver Transformer",
+  "264141": "Craftsman's Writ: Sniper Scope",
+  "264142": "Craftsman's Writ: Tranquil Mechanical Yeti",
+  "264143": "Craftsman's Writ: Wicked Leather Pants",
+  "264144": "Craftsman's Writ: Gordok Ogre Suit",
+  "264145": "Craftsman's Writ: Volcanic Breastplate",
+  "264146": "Craftsman's Writ: Runic Leather Headband",
+  "264147": "Craftsman's Writ: Wicked Leather Bracers",
+  "264148": "Craftsman's Writ: Chimeric Vest",
+  "264149": "Craftsman's Writ: Heavy Scorpid Helm",
+  "264150": "Craftsman's Writ: Runic Leather Bracers",
+  "264151": "Craftsman's Writ: Frostsaber Boots",
+  "264152": "Craftsman's Writ: Wizardweave Turban",
+  "264153": "Craftsman's Writ: Runecloth Bag",
+  "264154": "Craftsman's Writ: Runecloth Boots",
+  "264155": "Craftsman's Writ: Tuxedo Jacket",
+  "264156": "Craftsman's Writ: Felcloth Boots",
+  "264157": "Craftsman's Writ: Cenarion Herb Bag",
+  "264158": "Craftsman's Writ: Shadoweave Mask",
+  "264159": "Craftsman's Writ: Ghostweave Vest",
+  "264160": "Craftsman's Writ: Soul Pouch"
+ },
+ "issues": [
+  {
+   "severity": "warning",
+   "code": "name-unresolved",
+   "subject": "writ:264089",
+   "message": "\"Gyromatic Micro-Adjuster\" keinem Item zuordenbar; ähnlich: Gyromatic Micro-Adjustor (10498)"
+  },
+  {
+   "severity": "info",
+   "code": "name-normalized",
+   "subject": "writ:264011",
+   "message": "\"Elixir of Ogre's Strength\" als \"Elixir of Ogre Strength\" (3391) zugeordnet (Schreibweise abweichend)"
+  },
+  {
+   "severity": "info",
+   "code": "name-normalized",
+   "subject": "writ:264020",
+   "message": "\"Pearl-Handled Dagger\" als \"Pearl-handled Dagger\" (5540) zugeordnet (Schreibweise abweichend)"
+  },
+  {
+   "severity": "info",
+   "code": "name-normalized",
+   "subject": "writ:264116",
+   "message": "\"Potion of Demonslaying\" als \"Potion of Demon Slaying\" (9224) zugeordnet (Schreibweise abweichend)"
+  }
+ ]
+}

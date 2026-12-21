@@ -1,3 +1,5 @@
+import { CRAFTING_ITEM_IDS, craftingItemName } from "./crafting/dataset";
+
 export const REGIONS = ["eu", "us"] as const;
 export type Region = (typeof REGIONS)[number];
 
@@ -206,19 +208,43 @@ export function itemMeta(itemId: number) {
 }
 
 export function itemName(itemId: number): string | undefined {
-  return ITEM_META.get(itemId)?.name;
+  return ITEM_META.get(itemId)?.name ?? craftingItemName(itemId);
 }
 
-/**
- * Item-IDs, die aus der TSM-CSV übernommen werden. TSM_ITEM_IDS
- * (kommagetrennt) überschreibt die Liste ohne Code-Änderung.
- */
-export function trackedItemIds(): number[] {
-  const fromEnv = (process.env.TSM_ITEM_IDS ?? "")
+function envItemIds(): number[] {
+  return (process.env.TSM_ITEM_IDS ?? "")
     .split(",")
     .map((v) => Number(v.trim()))
     .filter((n) => Number.isInteger(n) && n > 0);
+}
+
+/** Items der Preistabellen: Kategorien oder, falls gesetzt, TSM_ITEM_IDS (kommagetrennt). */
+export function boardItemIds(): number[] {
+  const fromEnv = envItemIds();
   return fromEnv.length > 0 ? fromEnv : DEFAULT_ITEM_IDS;
+}
+
+/**
+ * Item-IDs, die aus den Quellen übernommen werden: die Items der Preistabellen plus alle Items
+ * für Writs und Waylaid Crates (Preisgrundlage von /api/writs und /api/crates).
+ */
+export function trackedItemIds(): number[] {
+  return [...new Set([...boardItemIds(), ...CRAFTING_ITEM_IDS])];
+}
+
+/**
+ * Nur für Writs/Kisten verfolgte Items erscheinen nicht in den Preistabellen und nicht in der
+ * Historie – sonst würde die Historie (eine Datei je Region) um ein Vielfaches größer.
+ */
+export function isBoardItem(itemId: number): boolean {
+  return boardItemSet().has(itemId);
+}
+
+let boardSet: { key: string; set: Set<number> } | null = null;
+function boardItemSet(): Set<number> {
+  const key = process.env.TSM_ITEM_IDS ?? "";
+  if (boardSet?.key !== key) boardSet = { key, set: new Set(boardItemIds()) };
+  return boardSet.set;
 }
 
 export const CSV_REVALIDATE_SECONDS = 600;

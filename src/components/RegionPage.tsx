@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { Region } from "@/lib/config";
+import { craftingRowsFromSnapshot, type CraftingRows } from "@/lib/crafting/rows";
 import { toPricesView, type PricesView } from "@/lib/prices";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { getCurrentSnapshot } from "@/lib/snapshots";
@@ -57,8 +58,11 @@ function jsonLd(region: Region, prices: PricesView | null) {
 
 export default async function RegionPage({ region }: { region: Region }) {
   let prices: PricesView | null = null;
+  let crafting: CraftingRows | null = null;
   try {
-    prices = toPricesView(await getCurrentSnapshot(region));
+    const snapshot = await getCurrentSnapshot(region);
+    prices = toPricesView(snapshot);
+    crafting = craftingRowsFromSnapshot(snapshot);
   } catch (err) {
     // Ohne Serverdaten lädt die Seite die Preise im Browser nach.
     console.error(err);
@@ -84,15 +88,19 @@ export default async function RegionPage({ region }: { region: Region }) {
           bei Blizzard ist <strong>minBuyout</strong> der günstigste Stückpreis,{" "}
           <strong>quantity</strong> die angebotene Menge und <strong>auctions</strong> die Zahl der
           Angebote. Ein Klick auf eine Zeile zeigt den Preisverlauf, ein Klick auf den Namen
-          kopiert ihn, der Stern setzt ein Item auf die Watchlist.
+          kopiert ihn, der Stern setzt ein Item auf die Watchlist. Unten stehen alle Craftsman&apos;s
+          Writs und Waylaid Crates mit Kosten, Ruf und Nettokosten je 1000 Ruf.
         </p>
       </header>
       {!prices && <noscript>Die Preise konnten nicht geladen werden.</noscript>}
-      <PriceBoard region={region} initial={prices} />
+      <PriceBoard region={region} initial={prices} initialCrafting={crafting} />
       <footer className="muted">
         Daten: <a href="https://tradeskillmaster.com/public-data">TradeSkillMaster Public Data</a>{" "}
         und Blizzard Game Data API
         {" · "}Maschinenlesbar: <a href={`/api/prices?region=${region}`}>/api/prices?region={region}</a>
+        {" · "}<a href="/api/writs">/api/writs</a>
+        {" · "}<a href="/api/crates">/api/crates</a>
+        {" · "}<a href="/openapi.json">OpenAPI</a>
         {" · "}<a href="/llms.txt">llms.txt</a>
       </footer>
     </main>
