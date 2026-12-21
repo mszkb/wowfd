@@ -146,8 +146,23 @@ describe("Crates, Items, Coverage", () => {
     expect(body.count).toBe(DATASET.crates.filter((c) => c.quality === "uncommon").length);
     const c = body.crates[0];
     expect(c.fillCost).toBe(Math.min(...c.fillOptions.filter((o: { cost: number | null }) => o.cost !== null).map((o: { cost: number }) => o.cost)));
-    expect(c.merchantsFavor).toBeNull();
-    expect(c.costPerFavor).toBeNull();
+    const source = DATASET.crates.find((x) => x.itemId === c.itemId)!;
+    expect(c.merchantsFavor).toBe(source.merchantsFavor);
+    expect(c.netCost).toBe(c.totalCost === null ? null : c.totalCost - (source.goldReward ?? 0));
+    expect(c.costPerFavor).toBe(c.netCost === null ? null : Math.round(c.netCost / source.merchantsFavor!));
+  });
+
+  it("sortiert Kisten nach costPerFavor und Writs nach netCostPer1000Rep, null am Ende", async () => {
+    const r = await routes();
+    const ascending = (xs: (number | null)[]) => {
+      const n = xs.filter((x): x is number => x !== null);
+      expect(xs.slice(0, n.length)).toEqual(n);
+      expect(n).toEqual([...n].sort((a, b) => a - b));
+    };
+    const crates = await (await r.crates(req("/api/crates?sort=costPerFavor"))).json();
+    ascending(crates.crates.map((c: { costPerFavor: number | null }) => c.costPerFavor));
+    const writs = await (await r.writs(req("/api/writs?sort=netCostPer1000Rep"))).json();
+    ascending(writs.writs.map((w: { netCostPer1000Rep: number | null }) => w.netCostPer1000Rep));
   });
 
   it("POST /api/items/batch dedupliziert IDs und unterscheidet Status", async () => {

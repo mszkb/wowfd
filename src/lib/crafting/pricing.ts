@@ -86,10 +86,13 @@ const sum = (values: (number | null)[]) =>
 
 /** Ruf für eine Seite; ohne Seite der gemeinsame Wert, falls alle Fraktionen gleich viel geben. */
 export function reputationFor(
-  rewards: { factionId: number; value: number }[],
+  rewards: { factionId: number; value: number }[] | null,
   factions: CraftingDataset["factions"],
   side?: Side,
 ): number | null {
+  if (!rewards) return null;
+  // Belegt: kein Ruf.
+  if (rewards.length === 0) return 0;
   if (side) {
     const id = factions.find((f) => f.side === side)?.id;
     return rewards.find((r) => r.factionId === id)?.value ?? null;
@@ -100,6 +103,16 @@ export function reputationFor(
 
 const per = (cost: number | null, amount: number | null, unit: number) =>
   cost === null || !amount ? null : Math.round((cost / amount) * unit);
+
+/**
+ * Blizzard liefert je Item nur den günstigsten Stückpreis und die Gesamtmenge über alle
+ * Preisstufen. Wer mehr als ein Stück kauft, zahlt daher womöglich mehr als gerechnet.
+ */
+function bulkAssumption(lines: Line[]): string[] {
+  return lines.some((l) => l.available !== undefined && l.quantityUsed > 1)
+    ? ["Mehrere Stück zum günstigsten Angebotspreis gerechnet (keine Preisstaffel; available zählt alle Preisstufen): Untergrenze"]
+    : [];
+}
 
 export interface WritView {
   itemId: number;
@@ -130,6 +143,7 @@ export interface WritView {
   sources: string[];
   verifiedAt: string;
   missing: string[];
+  unconfirmed: string[];
 }
 
 export function priceWrit(writ: Writ, prices: PriceLookup, factions: CraftingDataset["factions"], side?: Side): WritView {
@@ -140,8 +154,12 @@ export function priceWrit(writ: Writ, prices: PriceLookup, factions: CraftingDat
   const assumptions: string[] = [];
   if (lines.some((l) => l.quantity === null)) {
     assumptions.push("requiredItems.quantity unbelegt: mit Mindestmenge 1 gerechnet (Kosten sind eine Untergrenze)");
+  } else if (writ.unconfirmed.includes("requiredItems.quantity")) {
+    assumptions.push("requiredItems.quantity nur von einer Quelle belegt");
   }
   if (writ.goldReward === null) assumptions.push("goldReward unbelegt: mit 0 gerechnet");
+  else if (writ.unconfirmed.includes("goldReward")) assumptions.push("goldReward nur von einer Quelle belegt");
+  assumptions.push(...bulkAssumption(lines));
   const netCost = totalCost === null ? null : totalCost - (writ.goldReward ?? 0);
   const reputation = reputationFor(writ.reputation, factions, side);
   return {
@@ -170,6 +188,7 @@ export function priceWrit(writ: Writ, prices: PriceLookup, factions: CraftingDat
     sources: writ.sources,
     verifiedAt: writ.verifiedAt,
     missing: writ.missing,
+    unconfirmed: writ.unconfirmed,
   };
 }
 
@@ -213,9 +232,11 @@ export interface CrateView {
   warnings: string[];
   turnIn: Crate["turnIn"];
   repeatable: boolean | null;
+  notes: string[];
   sources: string[];
   verifiedAt: string;
   missing: string[];
+  unconfirmed: string[];
 }
 
 export function priceCrate(crate: Crate, prices: PriceLookup, factions: CraftingDataset["factions"], side?: Side): CrateView {
@@ -227,6 +248,11 @@ export function priceCrate(crate: Crate, prices: PriceLookup, factions: Crafting
   const totalCost = fillCost === null || cratePrice.price === null ? null : cratePrice.price + fillCost;
   const assumptions: string[] = [];
   if (crate.goldReward === null) assumptions.push("goldReward unbelegt: mit 0 gerechnet");
+  else if (crate.unconfirmed.includes("goldReward")) assumptions.push("goldReward nur von einer Quelle belegt");
+  if (crate.merchantsFavor !== null && crate.unconfirmed.includes("merchantsFavor")) {
+    assumptions.push("merchantsFavor nur aus unbestätigten Spielerberichten");
+  }
+  assumptions.push(...bulkAssumption(cheapestFill ? [cheapestFill] : []));
   if (priced.length > 0 && priced.length < options.length) {
     assumptions.push("Nicht alle Füllungen haben einen Preis: günstigste nur unter den bepreisten");
   }
@@ -258,8 +284,10 @@ export function priceCrate(crate: Crate, prices: PriceLookup, factions: Crafting
     warnings: cheapestFill ? warningsFor([cheapestFill]) : ["Keine Füllung mit Preis"],
     turnIn: crate.turnIn,
     repeatable: crate.repeatable,
+    notes: crate.notes,
     sources: crate.sources,
     verifiedAt: crate.verifiedAt,
     missing: crate.missing,
+    unconfirmed: crate.unconfirmed,
   };
 }
