@@ -91,8 +91,9 @@ und steht deshalb einmal je gefüllter Kiste in `sealedCrates`, nicht je Kiste.
 | Artisan | 20 | 40 | unbekannt | unbekannt | Favor nur „reported“/„expected“/geschätzt → `unconfirmed` |
 
 - Abgabe: Dokimi, The Barrens 50.1, 29.4 (Horde) und Marcy Baker, Redridge Mountains 9.8, 71.0
-  (Allianz), Quest „A Sealed Crate“, wiederholbar, kein Limit bekannt. Kein Ruf für die Abgabe
-  (metammo: „Filled crates pay Favor, not reputation“; nur eine Quelle → `unconfirmed`).
+  (Allianz), Quest „A Sealed Crate“ (Blizzard 91899–91908, `is_repeatable: true`, keine Voraussetzungen),
+  kein Limit bekannt. Kein Ruf für die Abgabe (metammo: „Filled crates pay Favor, not reputation“). Die
+  Quest-API nennt für diese Quests gar keine Belohnung, auch keinen Favor; Ruf bleibt deshalb `unconfirmed`.
 - Gefüllte Kisten binden beim Aufheben (Blizzard `binding: ON_ACQUIRE`), nur leere Kisten sind handelbar.
 - Journeyman Textiles: Das Etikett nennt 20 Wool Cloth, der Füll-Zauber 1316595 verbraucht 40
   (wago.tools SpellReagents); übernommen sind 40.
