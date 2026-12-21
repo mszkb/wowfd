@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CRATE_FIELDS, WRIT_FIELDS, type CraftingRows, type CrateRow, type WritRow } from "@/lib/crafting/rows";
 import type { PricesView, PriceViewItem } from "@/lib/prices";
 import {
   DEFAULT_SELECTION,
@@ -11,6 +12,8 @@ import {
   selectionQuery,
   type SourceSelection,
 } from "@/lib/sources";
+import CraftingTables from "./CraftingTables";
+import Money from "./Money";
 
 type PriceItem = PriceViewItem;
 type Prices = PricesView;
@@ -103,36 +106,13 @@ function useFavorites(): [Set<number>, (itemId: number) => boolean] {
 
 const PRICE_COLUMNS = new Set(["marketValue", "minBuyout", "recent", "historical", "avgSalePrice"]);
 
-const COINS = [
-  { key: "gold", label: "Gold", unit: "g" },
-  { key: "silver", label: "Silber", unit: "s" },
-  { key: "copper", label: "Kupfer", unit: "c" },
-] as const;
-
 /** Wert einer Spalte: Preise als Gold/Silber/Kupfer mit Münz-Icons, sonst als Zahl. */
 function Value({ column, n }: { column: string; n: number | undefined }) {
   if (n === undefined) return <>–</>;
   if (!PRICE_COLUMNS.has(column)) {
     return <>{n.toLocaleString("de-DE", { maximumFractionDigits: n < 10 ? 1 : 0 })}</>;
   }
-  const copper = Math.round(n);
-  if (copper === 0) return <>–</>;
-  const amounts = [Math.floor(copper / 10_000), Math.floor((copper % 10_000) / 100), copper % 100];
-  const first = amounts.findIndex((a) => a > 0);
-  return (
-    <span className="money">
-      {COINS.map((coin, i) =>
-        i < first ? null : (
-          <span key={coin.key} className="coin">
-            {amounts[i].toLocaleString("de-DE")}
-            {/* Der Alt-Text hält die Einheit für Screenreader, Crawler und Agents lesbar. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- 16-px-Icon */}
-            <img src={`/coins/${coin.key}.png`} alt={coin.unit} title={coin.label} width={14} height={14} />
-          </span>
-        ),
-      )}
-    </span>
-  );
+  return <Money copper={n} />;
 }
 
 interface ItemActions {
@@ -341,10 +321,13 @@ function CategoryTable({
 export default function PriceBoard({
   region,
   initial,
+  initialCrafting,
 }: {
   region: "eu" | "us";
   /** Serverseitig geladene Preise, damit die Tabellen schon im HTML stehen. */
   initial: Prices | null;
+  /** Writs und Kisten zu denselben (TSM-)Preisen. */
+  initialCrafting: CraftingRows | null;
 }) {
   const [selection, saveSelection] = useStoredSelection();
   const [favorites, toggleFavorite] = useFavorites();
@@ -360,10 +343,16 @@ export default function PriceBoard({
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const [craftingLoaded, setCraftingLoaded] = useState<{ key: string; data: CraftingRows } | null>(null);
 
   const prices =
     loaded?.key === selectionKey ? loaded.data : selection.source === "tsm" ? initial : null;
   const errorText = error?.key === selectionKey ? error.text : null;
+  const crafting =
+    craftingLoaded?.key === selectionKey
+      ? craftingLoaded.data
+      : selection.source === "tsm" ? initialCrafting : null;
+  const needCrafting = selection.source !== "tsm" || !initialCrafting;
   const historyKey = `${selectionKey}:${selected}:${days}`;
   const points = history?.key === historyKey ? history.points : null;
 
@@ -381,6 +370,26 @@ export default function PriceBoard({
       stale = true;
     };
   }, [region, query, selectionKey]);
+
+  // Writs und Kisten anderer Quellen kommen aus der Daten-API (gespeicherter Snapshot).
+  useEffect(() => {
+    if (!needCrafting) return;
+    let stale = false;
+    const q = `region=${region}${query}`;
+    Promise.all([
+      getJson<{ writs: WritRow[]; meta: { dataUpdatedAt: string | null } }>(`/api/writs?${q}&fields=${WRIT_FIELDS.join(",")}`),
+      getJson<{ crates: CrateRow[] }>(`/api/crates?${q}&fields=${CRATE_FIELDS.join(",")}`),
+    ])
+      .then(([w, c]) => {
+        if (!stale) {
+          setCraftingLoaded({ key: selectionKey, data: { writs: w.writs, crates: c.crates, dataUpdatedAt: w.meta.dataUpdatedAt } });
+        }
+      })
+      .catch((e: Error) => !stale && setError({ key: selectionKey, text: e.message }));
+    return () => {
+      stale = true;
+    };
+  }, [needCrafting, region, query, selectionKey]);
 
   const showToast = (text: string) => {
     setToast(text);
@@ -530,6 +539,8 @@ export default function PriceBoard({
           </div>
         </>
       )}
+
+      {crafting && <CraftingTables data={crafting} region={region} />}
 
       <div className="toast" role="status" aria-live="polite">
         {toast && <span>{toast}</span>}

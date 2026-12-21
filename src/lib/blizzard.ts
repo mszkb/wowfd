@@ -90,6 +90,7 @@ export async function fetchBlizzardSnapshot(region: Region, house: number): Prom
     scope: `blizzard/${house}`,
     tsmUpdatedAt: updated.toISOString(),
     fetchedAt: now.toISOString(),
+    trackedItemIds: [...tracked].sort((a, b) => a - b),
     items,
   };
 }

@@ -319,3 +319,25 @@ button.fav:focus-visible {
   flex: none;
   max-width: 1000px;
 }
+
+/* Writs und Waylaid Crates: Zeilen ohne Klickaktion, Namen dürfen umbrechen. */
+tbody tr.static {
+  cursor: default;
+}
+
+td.wrap {
+  white-space: normal;
+  min-width: 180px;
+}
+
+p.note {
+  font-size: 13px;
+}
+
+p.note a {
+  text-decoration: underline;
+}
+
+.category.full {
+  flex: 1 1 100%;
+}

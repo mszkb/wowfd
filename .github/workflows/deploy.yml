@@ -28,6 +28,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm test
       - run: npx vercel@latest pull --yes --environment=production
       - run: npx vercel@latest build --prod
       - run: npx vercel@latest deploy --prebuilt --prod

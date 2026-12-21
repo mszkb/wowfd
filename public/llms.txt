@@ -1,8 +1,9 @@
 # WoW-Forever-Preise
 
 > Auktionshauspreise für World of Warcraft: Forever (EU und US) aus den öffentlichen Daten von
-> TradeSkillMaster (TSM): alle Kräuter mit Farm-Zonen, Bufffood,
-> Verzauberkunst-Materialien und Righteous Orb, mit Preisverlauf.
+> TradeSkillMaster (TSM) und der Blizzard-API: alle Kräuter mit Farm-Zonen, Bufffood,
+> Verzauberkunst-Materialien und Righteous Orb, mit Preisverlauf – sowie alle Craftsman's Writs
+> und Waylaid Crates mit Anforderungen, Belohnungen und berechneten Kosten.
 
 Die Seiten enthalten die vollständigen Preistabellen als HTML. Für Programme und Agents gibt es
 dieselben Daten als JSON ohne Anmeldung.
@@ -25,9 +26,31 @@ dieselben Daten als JSON ohne Anmeldung.
   Preisverlauf eines Items. `days` von 1 bis 365. Antwort: `points[]` mit `t` und `values`.
   `source` und `house` wie bei `/api/prices`.
 
+## Writs, Waylaid Crates, Items (für KI-Assistenten)
+
+Vollständige Spezifikation: [/openapi.json](/openapi.json). Alle Antworten kommen aus dem
+gespeicherten Datenbestand (keine Live-Abfrage bei Blizzard/TSM), eine Anfrage reicht für alles.
+
+- [/api/writs](/api/writs): alle 150 Craftsman's Writs mit Quest-ID, Stufe, benötigten Items, Ruf,
+  Writ-Preis, Materialkosten, `totalCost`, `netCost` und `netCostPer1000Rep`.
+  Filter: `region`, `source`, `house` oder `ruleset`+`faction` (z. B. `ruleset=normal&faction=horde`
+  = PvE-Auktionshaus der Horde), `tier`, `itemId` (kommagetrennt), `fields`, `sort`, `limit`.
+- [/api/crates](/api/crates): alle Waylaid Crates mit Füllungen (Alternativen), günstigster Füllung,
+  Kosten und – falls belegt – Merchant's Favor und `costPerFavor`. Filter wie oben plus `quality`.
+- [/api/items?ids=2447,765](/api/items?ids=2447,765) bzw. `POST /api/items/batch` mit
+  `{"ids":[…]}`: Preise von bis zu 500 Items; `status` = ok, no_listings (kein Angebot),
+  no_price_data (keine Statistik), not_in_snapshot.
+- [/api/coverage](/api/coverage): Datenlücken, Validierungsmeldungen, fehlende Preise.
+- MCP (nur lesend): `POST /api/mcp` mit Tools `get_writs`, `get_crates`, `get_item_prices`, `get_coverage`.
+
+Wichtig: `null` heißt unbekannt (nie geraten). `accuracy: "estimate"` mit `assumptions` heißt, dass
+mit einer Annahme gerechnet wurde (z. B. Stückzahl 1, Goldbelohnung 0). `meta.dataUpdatedAt`,
+`meta.ageSeconds` und `meta.stale` nennen Alter und Aktualität der Preise. Limit: 120 Anfragen pro
+Minute und IP.
+
 ## Einheiten
 
-- Preise (`marketValue`, `historical`, `avgSalePrice`, `minBuyout`) stehen in Kupfer: 10000 Kupfer = 1 Gold,
+- Preise und Kosten (`marketValue`, `historical`, `avgSalePrice`, `minBuyout`, `*Cost`, `*Price`, `goldReward`) stehen in Kupfer: 10000 Kupfer = 1 Gold,
   100 Kupfer = 1 Silber.
 - `soldPerDay` ist die verkaufte Menge pro Tag, `saleRate` der Anteil verkaufter Auktionen (0 bis 1).
 - TSM aktualisiert etwa einmal täglich, die Blizzard-API etwa stündlich.
