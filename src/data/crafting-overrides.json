@@ -36,6 +36,12 @@
    "name": "Blizzard-Itemsuche (static-forever-eu) und wago.tools DB2 ItemSparse (Build 1.60.1.71542)",
    "url": "https://eu.api.blizzard.com/data/wow/search/item?namespace=static-forever-eu&name.en_US=Micro-Adjust",
    "usedFor": "Writ 264089: einziges passendes Item ist 10498 Gyromatic Micro-Adjustor"
+  },
+  {
+   "id": "blizzard-sealed-crate-quests",
+   "name": "Blizzard Quest-API (static-forever-eu): „A Sealed Crate“, Quests 91899–91908",
+   "url": "https://eu.api.blizzard.com/data/wow/quest/91899?namespace=static-forever-eu",
+   "usedFor": "Kisten: Abgabe-Quest wiederholbar (is_repeatable), keine Voraussetzungen; die API nennt keine Belohnungen (auch keinen Favor) und belegt deshalb Ruf nicht"
   }
  ],
  "writDefaults": {
@@ -51,12 +57,12 @@
   "repeatable": true,
   "reputation": [],
   "notes": [
-   "Abgabe über die wiederholbare Quest „A Sealed Crate“; kein Tages- oder Wochenlimit bekannt",
+   "Abgabe über die wiederholbare Quest „A Sealed Crate“ (Blizzard-Quests 91899–91908); kein Tages- oder Wochenlimit bekannt",
    "Die erste gefüllte Kiste startet einmalig „Shipping Label“: +50 Merchant's Favor, +2000 Ruf (Blizzard-Quest 98248 Horde, 98247 Allianz)",
    "Legacy-Talent Performance Bonus: 5/10/15 % Chance je Rang auf doppelten Favor (in den Kosten nicht berücksichtigt)"
   ],
-  "unconfirmed": ["reputation", "repeatable"],
-  "source": ["talentsforever-crates", "metammo-crates", "metammo-favor"],
+  "unconfirmed": ["reputation"],
+  "source": ["talentsforever-crates", "metammo-crates", "metammo-favor", "blizzard-sealed-crate-quests"],
   "verifiedAt": "2026-12-21"
  },
  "writs": {

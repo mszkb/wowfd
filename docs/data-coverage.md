@@ -27,7 +27,7 @@ Erzeugt von `npm run import:crafting` am 2026-12-21. Nicht von Hand bearbeiten.
 | crates.goldReward | 22/30 | 22 | 73 % |
 | crates.reputation | 30/30 | 30 | 100 % |
 | crates.turnIn | 30/30 | 0 | 100 % |
-| crates.repeatable | 30/30 | 30 | 100 % |
+| crates.repeatable | 30/30 | 0 | 100 % |
 
 ## Fehler und Warnungen
 
@@ -54,3 +54,4 @@ Keine.
 - **WoW Forever Market Tools: data/crates.js (Favor nach zockify, forevermastery, wowforeverbuilds; Artisan als Schätzung markiert)** (https://aidvir.github.io/wow-forever-favor/data/crates.js): Kisten: Gegenprobe Merchant's Favor
 - **Out of Games: Waylaid Crates (Artisan als 'expected' markiert)** (https://outof.games/realms/forever/auctions/waylaid-crates/): Kisten: Gegenprobe Artisan-Favor
 - **Blizzard-Itemsuche (static-forever-eu) und wago.tools DB2 ItemSparse (Build 1.60.1.71542)** (https://eu.api.blizzard.com/data/wow/search/item?namespace=static-forever-eu&name.en_US=Micro-Adjust): Writ 264089: einziges passendes Item ist 10498 Gyromatic Micro-Adjustor
+- **Blizzard Quest-API (static-forever-eu): „A Sealed Crate“, Quests 91899–91908** (https://eu.api.blizzard.com/data/wow/quest/91899?namespace=static-forever-eu): Kisten: Abgabe-Quest wiederholbar (is_repeatable), keine Voraussetzungen; die API nennt keine Belohnungen (auch keinen Favor) und belegt deshalb Ruf nicht
