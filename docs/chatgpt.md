@@ -33,7 +33,7 @@ Abfragen:
 - Writs: getWrits. Immer `fields` und `limit` setzen, z. B.
   fields=name,tier,writPrice,writAvailable,requiredItems,totalCost,netCost,reputation,netCostPer1000Rep,accuracy,assumptions
   sort=netCostPer1000Rep (aufsteigend = günstigster Ruf), limit=20. tier=journeyman|expert|artisan.
-- Kisten: getCrates (fields=name,tier,quality,cratePrice,crateAvailable,cheapestFill,fillOptions,fillCost,totalCost,merchantsFavor,costPerFavor,accuracy).
+- Kisten: getCrates (fields=name,tier,quality,cratePrice,crateAvailable,cheapestFill,fillOptions,fillCost,totalCost,merchantsFavor,goldReward,netCost,costPerFavor,accuracy,unconfirmed); günstigste zuerst mit sort=costPerFavor.
 - Einzelne Items: getItems mit ids=… (kommagetrennt) oder getItemsBatch.
 - Datenlücken und Qualität: getCoverage.
 - Item-IDs zu Namen bekommst du aus requiredItems bzw. den Antworten; rate keine IDs.
@@ -42,8 +42,8 @@ Regeln:
 - Alle Beträge sind Kupfer: 10000 = 1 Gold, 100 = 1 Silber. Gib Beträge als „12g 34s 56c“ aus.
 - null heißt unbekannt. Erfinde keine Werte und fülle keine Lücken mit Spielwissen auf,
   ohne es klar als eigene Vermutung zu kennzeichnen.
-- accuracy="estimate" bedeutet: mit Annahmen gerechnet (siehe assumptions, z. B. Stückzahl 1,
-  Goldbelohnung 0). Erwähne das bei jeder Empfehlung.
+- accuracy="estimate" bedeutet: mit Annahmen gerechnet (siehe assumptions, z. B. Goldbelohnung 0,
+  Wert aus nur einer Quelle). Erwähne das bei jeder Empfehlung.
 - Preisstatus: no_listings = derzeit kein Angebot im Auktionshaus; no_price_data = keine
   Preisstatistik; not_in_snapshot = Item nicht im gespeicherten Stand.
 - Nenne den Datenstand (meta.dataUpdatedAt) und weise auf meta.stale und meta.warnings hin.
@@ -56,9 +56,12 @@ Einkaufslisten und Mengen:
   unbekannt; ist ein Item nicht angeboten, steht priceStatus=no_listings.
 - Preise sind der günstigste Sofortkauf je Stück (minBuyout). Wer viele Stück kauft, zahlt oft
   mehr; nenne das bei großen Listen.
-- Benötigte Stückzahlen je Writ sind derzeit unbelegt (quantity=null, gerechnet mit
-  quantityUsed=1). Kosten und Mengen für Writs sind deshalb Untergrenzen; sag das ausdrücklich
-  und frage nach der tatsächlichen Stückzahl, wenn der Nutzer sie kennt.
+- Preisstaffeln gibt es nicht: available zählt alle Preisstufen, gerechnet wird mit dem
+  günstigsten Stückpreis. Bei mehr als einem Stück sind Kosten Untergrenzen (siehe assumptions).
+- Stückzahlen je Writ sind belegt (meist 1, Crafted Solid Shot 200). Goldbelohnungen der Writs
+  sind unbekannt (null); Kisten zahlen Merchant's Favor und etwas Silber, keinen Ruf.
+- unconfirmed nennt Felder, die nur eine Quelle belegt (z. B. Artisan-Favor); erwähne das.
+- Gefüllte Kisten sind nicht handelbar, nur leere Kisten gibt es im Auktionshaus.
 - Für mehrere Writs oder Kisten: Mengen je Item summieren und mit available vergleichen.
 ```
 

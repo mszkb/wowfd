@@ -38,7 +38,8 @@ gespeicherten Datenbestand (keine Live-Abfrage bei Blizzard/TSM), eine Anfrage r
   Filter: `region`, `source`, `house` oder `ruleset`+`faction` (z. B. `ruleset=normal&faction=horde`
   = PvE-Auktionshaus der Horde), `tier`, `itemId` (kommagetrennt), `fields`, `sort`, `limit`.
 - [/api/crates](/api/crates): alle Waylaid Crates mit Füllungen (Alternativen), günstigster Füllung,
-  Kosten und – falls belegt – Merchant's Favor und `costPerFavor`. Filter wie oben plus `quality`.
+  Kosten, Merchant's Favor, Silber je Abgabe, `netCost` und `costPerFavor` (`sort=costPerFavor`).
+  Filter wie oben plus `quality`.
 - [/api/items?ids=2447,765](/api/items?ids=2447,765) bzw. `POST /api/items/batch` mit
   `{"ids":[…]}`: Preise von bis zu 500 Items; `status` = ok, no_listings (kein Angebot),
   no_price_data (keine Statistik), not_in_snapshot.
@@ -46,7 +47,8 @@ gespeicherten Datenbestand (keine Live-Abfrage bei Blizzard/TSM), eine Anfrage r
 - MCP (nur lesend): `POST /api/mcp` mit Tools `get_writs`, `get_crates`, `get_item_prices`, `get_coverage`.
 
 Wichtig: `null` heißt unbekannt (nie geraten). `accuracy: "estimate"` mit `assumptions` heißt, dass
-mit einer Annahme gerechnet wurde (z. B. Stückzahl 1, Goldbelohnung 0). `meta.dataUpdatedAt`,
+mit einer Annahme gerechnet wurde (z. B. Goldbelohnung 0, Wert aus nur einer Quelle, mehrere Stück
+zum günstigsten Preis – es gibt keine Preisstaffel). `unconfirmed` nennt nur einfach belegte Felder. `meta.dataUpdatedAt`,
 `meta.ageSeconds` und `meta.stale` nennen Alter und Aktualität der Preise. Limit: 120 Anfragen pro
 Minute und IP.
 

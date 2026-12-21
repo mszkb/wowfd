@@ -125,10 +125,57 @@ describe("buildDataset", () => {
     expect(w.requiredItems[0].quantity).toBe(3);
     expect(w.goldReward).toBe(5000);
     expect(w.reputation[1].value).toBe(225); // API gewinnt
-    expect(w.sources).toContain("override");
+    expect(w.sources).toContain("in-game");
+    expect(w.verifiedAt).toBe("2026-12-20");
     expect(ds.issues.some((i) => i.code === "override-conflict" && i.subject === "writ:100")).toBe(true);
     expect(ds.writs[1].goldReward).toBeNull();
     expect(ds.issues.some((i) => i.code === "override-unsourced" && i.subject === "writ:101")).toBe(true);
     expect(ds.crates[0].merchantsFavor).toBe(5);
+  });
+
+  it("wendet Kisten-Regeln je gefüllter Kiste und Vorgaben nacheinander an und merkt Unbestätigtes", () => {
+    const input = fixture({
+      crateDefaults: {
+        turnIn: { horde: { npc: "Dokimi", zone: "The Barrens", x: 50.1, y: 29.4 } },
+        repeatable: true,
+        reputation: [],
+        notes: ["Hinweis"],
+        unconfirmed: ["reputation"],
+        source: ["guide-a", "guide-b"],
+        verifiedAt: "2026-12-19",
+      },
+      sealedCrates: { "300": { merchantsFavor: 5, goldReward: 250, unconfirmed: ["goldReward"], source: "guide-a", verifiedAt: "2026-12-20" } },
+    });
+    input.sealedCrates[0].preview_item = { binding: { type: "ON_ACQUIRE" } };
+    const c = buildDataset(input).crates[0];
+    expect(c).toMatchObject({ merchantsFavor: 5, goldReward: 250, repeatable: true, reputation: [] });
+    expect(c.turnIn?.horde?.npc).toBe("Dokimi");
+    expect(c.unconfirmed.sort()).toEqual(["goldReward", "reputation"]);
+    expect(c.sources).toEqual(expect.arrayContaining(["guide-a", "guide-b"]));
+    expect(c.verifiedAt).toBe("2026-12-19");
+    expect(c.missing).not.toContain("reputation"); // [] = belegt: kein Ruf
+    expect(c.notes[0]).toMatch(/bindet beim Aufheben/);
+    expect(c.notes).toContain("Hinweis");
+  });
+
+  it("übernimmt abweichende Füllmengen aus den Reagenzien des Füll-Zaubers", () => {
+    const input = fixture();
+    input.fillQuantities = new Map([[200, new Map([[2449, 40]])]]);
+    const ds = buildDataset(input);
+    expect(ds.crates[0].fillOptions[1]).toEqual({ itemId: 2449, name: "Earthroot", quantity: 40 });
+    expect(ds.crates[0].sources).toContain("wago-db2");
+    expect(ds.issues.some((i) => i.code === "fill-quantity-from-client" && i.subject === "crate:200")).toBe(true);
+  });
+
+  it("lässt Overrides vor Community-Daten gelten und meldet Widersprüche", () => {
+    const input = fixture({ writs: { "100": { requiredItems: [{ itemId: 10, quantity: 2 }], source: "in-game", verifiedAt: "2026-12-20" } } });
+    input.community = {
+      writs: { "100": { requiredItems: [{ itemId: 10, quantity: 1 }], source: ["aidvir"], verifiedAt: "2026-12-21", unconfirmed: ["requiredItems.quantity"] } },
+      issues: [],
+    };
+    const ds = buildDataset(input);
+    expect(ds.writs[0].requiredItems[0].quantity).toBe(2);
+    expect(ds.writs[0].unconfirmed).toEqual([]);
+    expect(ds.issues.some((i) => i.code === "override-conflict" && i.message.includes("aidvir"))).toBe(true);
   });
 });

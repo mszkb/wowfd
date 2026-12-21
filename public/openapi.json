@@ -936,6 +936,13 @@
       "items": {
        "type": "string"
       }
+     },
+     "unconfirmed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Felder, deren Wert nur eine Quelle oder unbestätigte Spielerberichte belegen (z. B. merchantsFavor, goldReward, requiredItems.quantity, turnIn, notes); die Kosten gelten dann als estimate"
      }
     }
    },
@@ -1051,7 +1058,8 @@
       "type": [
        "integer",
        "null"
-      ]
+      ],
+      "description": "Ruf je Abgabe für die gewählte Fraktion; 0 = belegt kein Ruf, null = unbekannt"
      },
      "netCostPer1000Rep": {
       "type": [
@@ -1089,6 +1097,32 @@
       "items": {
        "type": "string"
       }
+     },
+     "turnIn": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "repeatable": {
+      "type": [
+       "boolean",
+       "null"
+      ]
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Hinweise: Abgabe-Quest, Bindung der gefüllten Kiste, einmalige Bonus-Quests"
+     },
+     "unconfirmed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Felder, deren Wert nur eine Quelle oder unbestätigte Spielerberichte belegen (z. B. merchantsFavor, goldReward, requiredItems.quantity, turnIn, notes); die Kosten gelten dann als estimate"
      }
     }
    },

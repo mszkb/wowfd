@@ -34,6 +34,8 @@ export interface Provenance {
   verifiedAt: string;
   /** Felder ohne belegten Wert. */
   missing: string[];
+  /** Felder, deren Wert nur aus einer einzelnen Quelle oder aus unbestätigten Spielerberichten stammt. */
+  unconfirmed: string[];
 }
 
 export interface Writ extends Provenance {
@@ -65,9 +67,12 @@ export interface Crate extends Provenance {
   fillOptions: ItemRef[];
   merchantsFavor: number | null;
   goldReward: number | null;
-  reputation: ReputationReward[];
+  /** null = unbekannt, [] = belegt: keine Rufbelohnung. */
+  reputation: ReputationReward[] | null;
   turnIn: Partial<Record<Side, TurnIn>> | null;
   repeatable: boolean | null;
+  /** Einschränkungen und Hinweise (z. B. Bindung der gefüllten Kiste). */
+  notes: string[];
 }
 
 export interface SealedWrit {
@@ -82,6 +87,8 @@ export interface SealedCrate {
   name: string;
   tier: string | null;
   quality: string | null;
+  /** Laut Blizzard-API beim Aufheben gebunden (nicht handelbar); null = unbekannt. */
+  bindsOnPickup: boolean | null;
 }
 
 export interface Issue {

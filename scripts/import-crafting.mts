@@ -20,12 +20,21 @@ import {
   writTarget,
   parseFillOptions,
   resolveName,
+  tierFromText,
   type BlizzardItem,
   type BlizzardQuest,
   type NamedItem,
   type Overrides,
 } from "../src/lib/crafting/importer.ts";
 import { parseCsv } from "../src/lib/csv.ts";
+import {
+  communityWritOverrides,
+  fillQuantitiesFromReagents,
+  parseAidvirTurnins,
+  parseAidvirWrits,
+  parseTalentsWrits,
+} from "../src/lib/crafting/community.ts";
+import type { Issue } from "../src/lib/crafting/types.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CACHE_DIR = join(ROOT, ".cache", "crafting-import");
@@ -159,6 +168,40 @@ async function searchItems(name: string, maxPages = 10): Promise<NamedItem[]> {
   return out;
 }
 
+/** GET einer öffentlichen Seite oder Datei, gecacht wie die Blizzard-Antworten; Fehler ergeben null. */
+async function cachedText(url: string): Promise<string | null> {
+  const file = join(CACHE_DIR, `${url.replace(/[^a-z0-9]+/gi, "_").slice(0, 180)}.txt`);
+  if (!REFRESH) {
+    try {
+      const text = await readFile(file, "utf8");
+      cacheHits++;
+      return text;
+    } catch {
+      // nicht im Cache
+    }
+  }
+  for (let attempt = 0; attempt <= 3; attempt++) {
+    try {
+      requests++;
+      const res = await fetch(url, { headers: { "User-Agent": "wowfd-import (+https://wowfd.vercel.app)" } });
+      if (res.ok) {
+        const text = await res.text();
+        await writeFile(file, text);
+        return text;
+      }
+      if (res.status !== 429 && res.status < 500) break;
+    } catch {
+      // Netzwerkfehler: erneut versuchen
+    }
+    await new Promise((r) => setTimeout(r, 500 * 2 ** attempt));
+  }
+  console.warn(`Nicht abrufbar: ${url}`);
+  return null;
+}
+
+const AIDVIR = "https://aidvir.github.io/wow-forever-favor";
+const TALENTS = "https://talentsforever.com/craftsmans-writs";
+
 async function tsmCsv(region: string): Promise<Record<string, string>[]> {
   const url = `https://public-data.tradeskillmaster.com/forever/${region}/region/items.csv`;
   const res = await fetch(url);
@@ -241,7 +284,39 @@ async function main() {
     namePool.push(...(await searchItems(name, 3)));
   }
 
-  // 5. Aufbauen, validieren, schreiben.
+  // 5. Community-Daten für Writs (Stückzahl, Kunde) und Reagenzien der Füll-Zauber (Client-DB2).
+  const sourceIssues: Issue[] = [];
+  const unavailable = (id: string, url: string) =>
+    sourceIssues.push({ severity: "warning", code: "source-unavailable", subject: `source:${id}`, message: `${url} nicht abrufbar oder nicht lesbar – Werte fehlen` });
+  const [aWrits, aTurnins, tHtml] = await Promise.all([
+    cachedText(`${AIDVIR}/data/writs.js`),
+    cachedText(`${AIDVIR}/data/writ-turnins.json`),
+    cachedText(TALENTS),
+  ]);
+  let aidvir = null;
+  try {
+    if (aWrits && aTurnins) aidvir = { writs: parseAidvirWrits(aWrits), turnins: parseAidvirTurnins(aTurnins) };
+  } catch {
+    // unten gemeldet
+  }
+  if (!aidvir?.writs.size) unavailable("aidvir", AIDVIR);
+  const talents = tHtml ? parseTalentsWrits(tHtml) : null;
+  if (!talents?.length) unavailable("talentsforever", TALENTS);
+  const writKeys = writIds.flatMap((itemId) => {
+    const item = items.get(itemId);
+    const target = writTarget(item?.name ?? "");
+    return target ? [{ itemId, target, tier: tierFromText(item?.preview_item?.name_description?.display_string), requiredItemId: null }] : [];
+  });
+  const community = communityWritOverrides(writKeys, aidvir?.writs.size ? aidvir : null, talents?.length ? talents : null, importedAt);
+  community.issues.unshift(...sourceIssues);
+
+  const builds = JSON.parse((await cachedText("https://wago.tools/api/builds")) ?? "{}") as Record<string, { version: string }[]>;
+  const wagoBuild = builds.wowf?.[0]?.version;
+  const reagentsCsv = wagoBuild ? await cachedText(`https://wago.tools/db2/SpellReagents/csv?build=${wagoBuild}`) : null;
+  const fillQuantities = reagentsCsv ? fillQuantitiesFromReagents(parseCsv(reagentsCsv), crateIds) : undefined;
+  if (!fillQuantities) unavailable("wago-db2", "https://wago.tools/db2/SpellReagents");
+
+  // 6. Aufbauen, validieren, schreiben.
   const overridesPath = join(ROOT, "src", "data", "crafting-overrides.json");
   const overrides = JSON.parse(await readFile(overridesPath, "utf8")) as Overrides;
   const build = (await blizzard<{ _links?: { self?: { href?: string } } }>(`/data/wow/item/${writIds[0]}`))?._links?.self?.href;
@@ -263,10 +338,28 @@ async function main() {
         usedFor: "Quest-IDs, Writ-Stufe, Mindeststufe, Rufbelohnung, Geldbelohnung, Wiederholbarkeit, Kisten-Füllungen, gefüllte Kisten",
       },
       {
+        id: "aidvir",
+        name: "WoW Forever Market Tools (aidvir.github.io): data/writs.js und data/writ-turnins.json; nach eigener Angabe aus dem Live-Client über foreverchanges.pro und craftmanshelper",
+        url: `${AIDVIR}/writs.html`,
+        usedFor: "Writs: Stückzahl und Item-ID des verlangten Items, Kunde mit Zone und Koordinaten, Fraktionseinschränkung",
+      },
+      {
+        id: "talentsforever",
+        name: "Talents Forever: Craftsman's Writs, Daten aus der AllTheThings-Datenbank",
+        url: TALENTS,
+        usedFor: "Writs: unabhängige Gegenprobe für Stückzahl und Kunde",
+      },
+      {
+        id: "wago-db2",
+        name: `wago.tools DB2 SpellReagents${wagoBuild ? ` (Client-Build ${wagoBuild})` : ""}`,
+        url: `https://wago.tools/db2/SpellReagents?build=${wagoBuild ?? ""}`,
+        usedFor: "Kisten: tatsächlich verbrauchte Füllmengen, wenn das Etikett abweicht",
+      },
+      {
         id: "override",
         name: "src/data/crafting-overrides.json",
         url: "src/data/crafting-overrides.json",
-        usedFor: "Von Hand geprüfte Werte, die keine API liefert (je Eintrag mit source und verifiedAt)",
+        usedFor: "Von Hand geprüfte Werte und Regeln, die keine API liefert (je Eintrag mit source und verifiedAt)",
       },
     ],
     writIds,
@@ -278,6 +371,8 @@ async function main() {
     namePool,
     tsmRegions,
     overrides,
+    community: { writs: community.overrides, issues: community.issues },
+    fillQuantities,
   });
 
   await writeFile(join(ROOT, "src", "data", "crafting.json"), `${JSON.stringify(dataset, null, 1)}\n`);

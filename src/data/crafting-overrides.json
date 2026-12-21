@@ -1,8 +1,104 @@
 {
- "_doc": "Von Hand geprüfte Werte, die keine API liefert. Jeder Eintrag braucht source (URL oder 'in-game') und verifiedAt (YYYY-MM-DD), sonst wird er ignoriert. Overrides füllen nur Felder ohne API-Wert; Widersprüche zur API erscheinen im Coverage-Report. Schlüssel: Item-ID des Writs, der Kiste bzw. der gefüllten Kiste (sealedCrates). Beispiel siehe docs/crafting-data.md.",
- "writDefaults": {},
- "crateDefaults": {},
- "writs": {},
+ "_doc": "Von Hand geprüfte Werte und Regeln, die keine API liefert. Jeder Eintrag braucht source (Quellen-ID aus 'sources' oder URL, auch mehrere) und verifiedAt (YYYY-MM-DD), sonst wird er ignoriert. Felder in 'unconfirmed' sind nur durch eine Quelle oder unbestätigte Spielerberichte belegt. Einträge füllen nur Felder ohne API-Wert; Widersprüche erscheinen im Coverage-Report. Kisten-Belohnungen hängen an der gefüllten Kiste (sealedCrates = Stufe × Qualität) und gelten für alle Kisten, die dazu werden. Beispiel siehe docs/crafting-data.md.",
+ "sources": [
+  {
+   "id": "metammo-crates",
+   "name": "METAMMO: WoW Forever Waylaid Crates (Fakten geprüft 26.11.2026, gegen method.gg, wowhandbook, conquestcapped, games.gg)",
+   "url": "https://metammo.com/wow-forever/waylaid-crates",
+   "usedFor": "Kisten: Merchant's Favor, Silber je Abgabe, Abgabe-NPCs, Wiederholbarkeit, Bindung"
+  },
+  {
+   "id": "metammo-favor",
+   "name": "METAMMO: Merchant's Favor",
+   "url": "https://metammo.com/wow-forever/merchants-favor",
+   "usedFor": "Kisten geben Favor, keinen Ruf; Writs seit dem Hotfix vom 8.12.2026 einmalig"
+  },
+  {
+   "id": "talentsforever-crates",
+   "name": "Talents Forever: Waylaid Crates and Merchant's Favor",
+   "url": "https://talentsforever.com/waylaid-crates",
+   "usedFor": "Kisten: Merchant's Favor je Stufe (auch Artisan), Abgabe-NPCs mit Koordinaten, Rufquellen"
+  },
+  {
+   "id": "aidvir-crates",
+   "name": "WoW Forever Market Tools: data/crates.js (Favor nach zockify, forevermastery, wowforeverbuilds; Artisan als Schätzung markiert)",
+   "url": "https://aidvir.github.io/wow-forever-favor/data/crates.js",
+   "usedFor": "Kisten: Gegenprobe Merchant's Favor"
+  },
+  {
+   "id": "outof-crates",
+   "name": "Out of Games: Waylaid Crates (Artisan als 'expected' markiert)",
+   "url": "https://outof.games/realms/forever/auctions/waylaid-crates/",
+   "usedFor": "Kisten: Gegenprobe Artisan-Favor"
+  },
+  {
+   "id": "blizzard-quest-search",
+   "name": "Blizzard-Itemsuche (static-forever-eu) und wago.tools DB2 ItemSparse (Build 1.60.1.71542)",
+   "url": "https://eu.api.blizzard.com/data/wow/search/item?namespace=static-forever-eu&name.en_US=Micro-Adjust",
+   "usedFor": "Writ 264089: einziges passendes Item ist 10498 Gyromatic Micro-Adjustor"
+  }
+ ],
+ "writDefaults": {
+  "notes": ["Einmalig pro Charakter seit dem Hotfix vom 8. Dezember 2026 (vorher täglich)"],
+  "source": ["metammo-favor", "talentsforever", "aidvir"],
+  "verifiedAt": "2026-12-21"
+ },
+ "crateDefaults": {
+  "turnIn": {
+   "horde": { "npc": "Dokimi", "zone": "The Barrens", "x": 50.1, "y": 29.4 },
+   "alliance": { "npc": "Marcy Baker", "zone": "Redridge Mountains", "x": 9.8, "y": 71.0 }
+  },
+  "repeatable": true,
+  "reputation": [],
+  "notes": [
+   "Abgabe über die wiederholbare Quest „A Sealed Crate“; kein Tages- oder Wochenlimit bekannt",
+   "Die erste gefüllte Kiste startet einmalig „Shipping Label“: +50 Merchant's Favor, +2000 Ruf (Blizzard-Quest 98248 Horde, 98247 Allianz)",
+   "Legacy-Talent Performance Bonus: 5/10/15 % Chance je Rang auf doppelten Favor (in den Kosten nicht berücksichtigt)"
+  ],
+  "unconfirmed": ["reputation", "repeatable"],
+  "source": ["talentsforever-crates", "metammo-crates", "metammo-favor"],
+  "verifiedAt": "2026-12-21"
+ },
+ "writs": {
+  "264089": {
+   "requiredItems": [{ "itemId": 10498, "quantity": 1 }],
+   "source": ["blizzard-quest-search", "aidvir", "talentsforever"],
+   "verifiedAt": "2026-12-21"
+  }
+ },
  "crates": {},
- "sealedCrates": {}
+ "sealedCrates": {
+  "248765": {
+   "merchantsFavor": 5, "goldReward": 250, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248766": {
+   "merchantsFavor": 10, "goldReward": 500, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248767": {
+   "merchantsFavor": 15, "goldReward": 750, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248768": {
+   "merchantsFavor": 20, "unconfirmed": ["merchantsFavor"],
+   "source": ["talentsforever-crates", "metammo-crates", "aidvir-crates", "outof-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248770": {
+   "merchantsFavor": 10, "goldReward": 500, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248771": {
+   "merchantsFavor": 20, "goldReward": 1000, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248772": {
+   "merchantsFavor": 30, "goldReward": 1500, "unconfirmed": ["goldReward"],
+   "source": ["metammo-crates", "talentsforever-crates", "aidvir-crates"], "verifiedAt": "2026-12-21"
+  },
+  "248773": {
+   "merchantsFavor": 40, "unconfirmed": ["merchantsFavor"],
+   "source": ["talentsforever-crates", "metammo-crates", "aidvir-crates", "outof-crates"], "verifiedAt": "2026-12-21"
+  }
+ }
 }

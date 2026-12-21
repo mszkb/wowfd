@@ -31,6 +31,7 @@ const writ = (over: Partial<Writ> = {}): Writ => ({
   sources: ["blizzard-static"],
   verifiedAt: "2026-12-21",
   missing: [],
+  unconfirmed: [],
   ...over,
 });
 
@@ -101,8 +102,8 @@ describe("priceCrate", () => {
       { itemId: 2, name: "B", quantity: 10 },
       { itemId: 3, name: "C", quantity: 10 },
     ],
-    merchantsFavor: 5, goldReward: null, reputation: [], turnIn: null, repeatable: null,
-    sources: ["blizzard-static"], verifiedAt: "2026-12-21", missing: [],
+    merchantsFavor: 5, goldReward: null, reputation: [], turnIn: null, repeatable: null, notes: [],
+    sources: ["blizzard-static"], verifiedAt: "2026-12-21", missing: [], unconfirmed: [],
   };
   it("wählt die günstigste Füllung und rechnet Kosten je Favor", () => {
     const s = snap([[200, { minBuyout: 1_000, quantity: 1 }], [1, { minBuyout: 30, quantity: 100 }], [2, { minBuyout: 50, quantity: 5 }]], [200, 1, 2, 3]);
@@ -113,7 +114,8 @@ describe("priceCrate", () => {
     expect(v.totalCost).toBe(1_500);
     expect(v.costPerFavor).toBe(300);
     expect(v.warnings).toEqual(["B: nur 5 angeboten, 10 benötigt"]);
-    expect(v.assumptions.length).toBe(2);
+    // goldReward unbelegt, nicht alle Füllungen bepreist, Mehrstückpreis aus dem günstigsten Angebot
+    expect(v.assumptions.length).toBe(3);
     expect(v.crateAvailable).toBe(1);
     expect(v.fillOptions[0].available).toBe(100);
   });
@@ -125,5 +127,64 @@ describe("priceCrate", () => {
     expect(blizz.requiredItems[0].available).toBe(40);
     const tsm = priceWrit(writ(), priceLookup(s, "tsm", "marketValue"), factions);
     expect("writAvailable" in tsm).toBe(false);
+  });
+
+  const s = snap(
+    [[200, { minBuyout: 4_000, quantity: 3 }], [1, { minBuyout: 30, quantity: 100 }], [2, { minBuyout: 50, quantity: 50 }], [3, { minBuyout: 45, quantity: 50 }]],
+    [200, 1, 2, 3],
+  );
+  const blizz = priceLookup(s, "blizzard", "minBuyout");
+
+  it("rechnet netCost und costPerFavor mit Silberbelohnung in Kupfer", () => {
+    // Kiste 40s + günstigste Füllung 10 × 45c = 4s50c → 44s50c; minus 2s50c Belohnung = 42s; je Favor 8s40c
+    const v = priceCrate({ ...crate, goldReward: 250 }, blizz, factions);
+    expect(v.cheapestFill?.name).toBe("C");
+    expect(v.fillCost).toBe(450);
+    expect(v.totalCost).toBe(4_450);
+    expect(v.netCost).toBe(4_200);
+    expect(v.costPerFavor).toBe(840);
+    expect(v.netCostPer1000Rep).toBeNull();
+    expect(v.assumptions).toEqual([
+      "Mehrere Stück zum günstigsten Angebotspreis gerechnet (keine Preisstaffel; available zählt alle Preisstufen): Untergrenze",
+    ]);
+  });
+
+  it("kennzeichnet unbestätigten Favor und unbestätigtes Silber als Schätzung", () => {
+    const v = priceCrate({ ...crate, merchantsFavor: 40, goldReward: 500, unconfirmed: ["merchantsFavor", "goldReward"] }, blizz, factions);
+    expect(v.costPerFavor).toBe(Math.round(3_950 / 40));
+    expect(v.accuracy).toBe("estimate");
+    expect(v.assumptions).toContain("merchantsFavor nur aus unbestätigten Spielerberichten");
+    expect(v.assumptions).toContain("goldReward nur von einer Quelle belegt");
+  });
+
+  it("liefert ohne belegten Favor keine Kosten je Favor und behandelt unbekannten Ruf als null", () => {
+    const v = priceCrate({ ...crate, merchantsFavor: null, reputation: null }, blizz, factions, "horde");
+    expect(v.totalCost).toBe(4_450);
+    expect(v.costPerFavor).toBeNull();
+    expect(v.reputation).toBeNull();
+    const none = priceCrate({ ...crate, reputation: [] }, blizz, factions, "horde");
+    expect(none.reputation).toBe(0);
+    expect(none.netCostPer1000Rep).toBeNull();
+  });
+});
+
+describe("priceWrit mit belegten Stückzahlen", () => {
+  const s = snap([[100, { minBuyout: 475, quantity: 134 }], [10, { minBuyout: 5, quantity: 5_000 }]], [100, 10]);
+  const blizz = priceLookup(s, "blizzard", "minBuyout");
+
+  it("multipliziert die belegte Stückzahl (200 Stück) und markiert den Mehrstückpreis", () => {
+    const v = priceWrit(writ({ requiredItems: [{ itemId: 10, name: "Shot", quantity: 200 }], goldReward: null }), blizz, factions, "horde");
+    expect(v.requiredItems[0]).toMatchObject({ quantity: 200, quantityUsed: 200, cost: 1_000 });
+    expect(v.totalCost).toBe(1_475);
+    expect(v.netCostPer1000Rep).toBe(Math.round((1_475 / 175) * 1000));
+    expect(v.assumptions).toContain("goldReward unbelegt: mit 0 gerechnet");
+    expect(v.assumptions.some((a) => a.startsWith("Mehrere Stück"))).toBe(true);
+  });
+
+  it("nennt eine nur einfach belegte Stückzahl als Annahme", () => {
+    const v = priceWrit(writ({ requiredItems: [{ itemId: 10, name: "Shot", quantity: 1 }], goldReward: 0, unconfirmed: ["requiredItems.quantity"] }), blizz, factions);
+    expect(v.assumptions).toEqual(["requiredItems.quantity nur von einer Quelle belegt"]);
+    expect(v.accuracy).toBe("estimate");
+    expect(v.unconfirmed).toEqual(["requiredItems.quantity"]);
   });
 });

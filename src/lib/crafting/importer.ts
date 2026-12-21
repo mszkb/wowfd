@@ -47,6 +47,7 @@ export interface BlizzardItem {
     item_starts_quest?: { quest?: { id: number; name?: string } };
     spells?: { spell?: { id: number; name?: string }; description?: string }[];
     description?: string;
+    binding?: { type?: string };
   };
 }
 
@@ -72,6 +73,8 @@ export interface NamedItem {
 }
 
 export interface Overrides {
+  /** Quellen, auf die sich die Einträge per ID beziehen (landen in `sources` des Datenbestands). */
+  sources?: Source[];
   writDefaults?: OverrideFields;
   crateDefaults?: OverrideFields;
   writs?: Record<string, OverrideFields>;
@@ -87,9 +90,12 @@ export interface OverrideFields {
   reputation?: ReputationReward[];
   turnIn?: Partial<Record<Side, TurnIn>>;
   repeatable?: boolean;
+  /** Writs: Voraussetzungen; Kisten: Einschränkungen und Hinweise. */
   notes?: string[];
-  /** Pflicht: woher der Wert stammt (URL oder "in-game"). */
-  source?: string;
+  /** Felder, deren Wert nur eine Quelle bzw. unbestätigte Spielerberichte belegen. */
+  unconfirmed?: string[];
+  /** Pflicht: woher der Wert stammt (URL, Quellen-ID oder "in-game"); mehrere erlaubt. */
+  source?: string | string[];
   /** Pflicht: Datum der Prüfung (YYYY-MM-DD). */
   verifiedAt?: string;
 }
@@ -213,6 +219,10 @@ export interface ImportInput {
   /** In welchen TSM-Regionen ein Item vorkommt. */
   tsmRegions: Map<number, string[]>;
   overrides: Overrides;
+  /** Writ-Werte aus Community-Datenbanken (je Writ-Item-ID, wie Overrides) und ihre Meldungen. */
+  community?: { writs: Record<string, OverrideFields>; issues: Issue[] };
+  /** Füllmengen aus den Reagenzien der Client-Zauber: Kisten-ID → Item-ID → Menge. */
+  fillQuantities?: Map<number, Map<number, number>>;
 }
 
 const quality = (i: BlizzardItem | undefined) => i?.quality?.type?.toLowerCase() ?? null;
@@ -263,8 +273,10 @@ function missingFields(record: Record<string, unknown>, fields: string[]): strin
   });
 }
 
+const sourcesOf = (o: OverrideFields) => (Array.isArray(o.source) ? o.source : o.source ? [o.source] : []);
+
 function overrideValid(o: OverrideFields, subject: string, issues: Issue[]): boolean {
-  if (o.source && /^\d{4}-\d{2}-\d{2}$/.test(o.verifiedAt ?? "")) return true;
+  if (sourcesOf(o).length > 0 && /^\d{4}-\d{2}-\d{2}$/.test(o.verifiedAt ?? "")) return true;
   issues.push({
     severity: "error",
     code: "override-unsourced",
@@ -275,8 +287,9 @@ function overrideValid(o: OverrideFields, subject: string, issues: Issue[]): boo
 }
 
 /**
- * Übernimmt geprüfte Werte aus den Overrides, aber nur für Felder ohne API-Wert.
- * Widerspricht ein Override der API, gewinnt die API und der Konflikt wird gemeldet.
+ * Übernimmt geprüfte Werte aus Overrides bzw. Community-Daten, aber nur für Felder ohne Wert.
+ * Widerspricht ein Eintrag einem vorhandenen Wert (API oder früher angewandter Eintrag), bleibt
+ * der vorhandene Wert und der Konflikt wird gemeldet. Felder aus `unconfirmed` werden markiert.
  */
 function applyOverride<T extends Writ | Crate>(
   record: T,
@@ -286,21 +299,24 @@ function applyOverride<T extends Writ | Crate>(
   issues: Issue[],
 ): void {
   if (!o || !overrideValid(o, subject, issues)) return;
-  const conflict = (field: string, api: unknown, given: unknown) =>
+  const label = sourcesOf(o).join(", ");
+  const conflict = (field: string, current: unknown, given: unknown) =>
     issues.push({
       severity: "warning",
       code: "override-conflict",
       subject,
-      message: `${field}: Override ${JSON.stringify(given)} widerspricht API ${JSON.stringify(api)} – API-Wert behalten`,
+      message: `${field}: ${JSON.stringify(given)} (${label}) widerspricht vorhandenem Wert ${JSON.stringify(current)} – vorhandener Wert behalten`,
     });
-  let used = false;
+  const used = new Set<string>();
+  const sortRep = (r: ReputationReward[]) => [...r].sort((a, b) => a.factionId - b.factionId);
 
   if (o.reputation) {
-    if (record.reputation.length === 0) {
-      record.reputation = [...o.reputation].sort((a, b) => a.factionId - b.factionId);
-      used = true;
-    } else if (JSON.stringify(record.reputation) !== JSON.stringify([...o.reputation].sort((a, b) => a.factionId - b.factionId))) {
-      conflict("reputation", record.reputation, o.reputation);
+    const current = record.reputation;
+    if (current === null || (current.length === 0 && "questId" in record)) {
+      record.reputation = sortRep(o.reputation);
+      used.add("reputation");
+    } else if (JSON.stringify(current) !== JSON.stringify(sortRep(o.reputation))) {
+      conflict("reputation", current, o.reputation);
     }
   }
   for (const field of ["goldReward", "repeatable"] as const) {
@@ -308,17 +324,23 @@ function applyOverride<T extends Writ | Crate>(
     if (given === undefined) continue;
     if (record[field] === null) {
       (record as unknown as Record<string, unknown>)[field] = given;
-      used = true;
+      used.add(field);
     } else if (record[field] !== given) conflict(field, record[field], given);
   }
   if (o.turnIn) {
-    record.turnIn = { ...(record.turnIn ?? {}), ...o.turnIn };
-    used = true;
+    const current = record.turnIn ?? {};
+    for (const [side, t] of Object.entries(o.turnIn) as [Side, TurnIn][]) {
+      if (!current[side]) {
+        current[side] = t;
+        used.add("turnIn");
+      } else if (current[side]!.npc !== t.npc) conflict(`turnIn.${side}`, current[side], t);
+    }
+    record.turnIn = Object.keys(current).length ? current : null;
   }
   if ("merchantsFavor" in record && o.merchantsFavor !== undefined) {
     if (record.merchantsFavor === null) {
       record.merchantsFavor = o.merchantsFavor;
-      used = true;
+      used.add("merchantsFavor");
     } else if (record.merchantsFavor !== o.merchantsFavor) {
       conflict("merchantsFavor", record.merchantsFavor, o.merchantsFavor);
     }
@@ -328,32 +350,37 @@ function applyOverride<T extends Writ | Crate>(
       const ref = record.requiredItems.find((r) => r.itemId === given.itemId);
       if (ref && ref.quantity === null) {
         ref.quantity = given.quantity;
-        used = true;
+        used.add("requiredItems.quantity");
       } else if (ref && ref.quantity !== given.quantity) {
         conflict(`requiredItems[${given.itemId}].quantity`, ref.quantity, given.quantity);
       } else if (!ref) {
-        // Zusätzliches oder vom Namen nicht zuordenbares Item: aus dem Override übernehmen.
+        // Zusätzliches oder vom Namen nicht zuordenbares Item: aus dem Eintrag übernehmen.
         const unresolved = record.requiredItems.findIndex((r) => r.itemId === null);
         const name = pool.find((p) => p.id === given.itemId)?.name ?? `Item ${given.itemId}`;
         const entry = { itemId: given.itemId, name, quantity: given.quantity };
         if (unresolved >= 0) record.requiredItems[unresolved] = entry;
         else record.requiredItems.push(entry);
-        used = true;
+        used.add("requiredItems.itemId");
+        used.add("requiredItems.quantity");
       }
     }
   }
-  if ("prerequisites" in record && o.notes) {
-    record.prerequisites.notes.push(...o.notes);
-    used = true;
+  if (o.notes?.length) {
+    const notes = "prerequisites" in record ? record.prerequisites.notes : record.notes;
+    for (const n of o.notes) if (!notes.includes(n)) notes.push(n);
+    used.add("notes");
   }
-  if (used && !record.sources.includes("override")) {
-    record.sources.push("override");
-    record.verifiedAt = o.verifiedAt ?? record.verifiedAt;
+  if (used.size === 0) return;
+  for (const src of sourcesOf(o)) if (!record.sources.includes(src)) record.sources.push(src);
+  // Ältestes Prüfdatum der verwendeten Quellen.
+  if (o.verifiedAt! < record.verifiedAt) record.verifiedAt = o.verifiedAt!;
+  for (const f of o.unconfirmed ?? []) {
+    if (used.has(f) && !record.unconfirmed.includes(f)) record.unconfirmed.push(f);
   }
 }
 
 export function buildDataset(input: ImportInput): CraftingDataset {
-  const issues: Issue[] = [];
+  const issues: Issue[] = [...(input.community?.issues ?? [])];
   const { items, quests, namePool, overrides, importedAt } = input;
   const names = new Map<number, string>();
   const note = (id: number | null, name: string) => id !== null && names.set(id, name);
@@ -400,10 +427,14 @@ export function buildDataset(input: ImportInput): CraftingDataset {
       sources: ["blizzard-static", ...(input.tsmRegions.has(itemId) ? ["tsm-csv"] : [])],
       verifiedAt: importedAt,
       missing: [],
+      unconfirmed: [],
     };
     if (!writ.tier) issues.push({ severity: "warning", code: "tier-missing", subject, message: "Writ-Stufe nicht erkennbar" });
-    const merged = { ...overrides.writDefaults, ...overrides.writs?.[itemId] };
-    if (!isEmptyOverride(merged)) applyOverride(writ, merged as OverrideFields, subject, namePool, issues);
+    // Spezifische Einträge zuerst (Vorrang), dann Community-Daten, dann Vorgaben für alle.
+    for (const o of [overrides.writs?.[itemId], input.community?.writs[itemId], overrides.writDefaults]) {
+      if (!isEmptyOverride(o)) applyOverride(writ, o, subject, namePool, issues);
+    }
+    resolvedByOverride(writ.requiredItems, subject, issues);
     writ.missing = [
       ...missingFields(writ as unknown as Record<string, unknown>, ["questId", "tier", "reputation", "goldReward", "turnIn", "repeatable"]),
       ...(writ.requiredItems.some((r) => r.itemId === null) ? ["requiredItems.itemId"] : []),
@@ -422,6 +453,7 @@ export function buildDataset(input: ImportInput): CraftingDataset {
       name: i.name,
       tier: /^Sealed (\w+) Crate$/.exec(i.name)?.[1]?.toLowerCase() ?? null,
       quality: quality(i),
+      bindsOnPickup: i.preview_item?.binding?.type ? i.preview_item.binding.type === "ON_ACQUIRE" : null,
     }))
     .sort((a, b) => a.itemId - b.itemId);
   for (const s of sealedCrates) note(s.itemId, s.name);
@@ -451,6 +483,23 @@ export function buildDataset(input: ImportInput): CraftingDataset {
         message: `Gefüllte Kiste für Stufe ${tier} / Qualität ${q} nicht eindeutig (${sealed.length} Treffer)`,
       });
     }
+    const fillOptions = parsed.map((f) => toRef(f.name, f.quantity, namePool, subject, issues));
+    // Die Reagenzien des Füll-Zaubers sind maßgeblich, wenn sie vom Etikett abweichen.
+    const reagents = input.fillQuantities?.get(itemId);
+    let fromClient = false;
+    for (const f of fillOptions) {
+      const qty = f.itemId !== null ? reagents?.get(f.itemId) : undefined;
+      if (qty === undefined || qty === f.quantity) continue;
+      issues.push({
+        severity: "info",
+        code: "fill-quantity-from-client",
+        subject,
+        message: `${f.name}: Etikett nennt ${f.quantity}, der Füll-Zauber verbraucht ${qty} – ${qty} übernommen`,
+      });
+      f.quantity = qty;
+      fromClient = true;
+    }
+    const sealedCrate = sealed.length === 1 ? sealed[0] : null;
     const crate: Crate = {
       itemId,
       name: item.name,
@@ -458,24 +507,35 @@ export function buildDataset(input: ImportInput): CraftingDataset {
       category,
       quality: q,
       requiredLevel: item.required_level ?? null,
-      sealedCrateItemId: sealed.length === 1 ? sealed[0].itemId : null,
-      fillOptions: parsed.map((f) => toRef(f.name, f.quantity, namePool, subject, issues)),
+      sealedCrateItemId: sealedCrate?.itemId ?? null,
+      fillOptions,
       merchantsFavor: null,
       goldReward: null,
-      reputation: [],
+      reputation: null,
       turnIn: null,
       repeatable: null,
-      sources: ["blizzard-static", ...(input.tsmRegions.has(itemId) ? ["tsm-csv"] : [])],
+      notes: sealedCrate?.bindsOnPickup
+        ? ["Gefüllte Kiste bindet beim Aufheben: nicht handelbar, nur leere Kisten gibt es im Auktionshaus"]
+        : [],
+      sources: [
+        "blizzard-static",
+        ...(input.tsmRegions.has(itemId) ? ["tsm-csv"] : []),
+        ...(fromClient ? ["wago-db2"] : []),
+      ],
       verifiedAt: importedAt,
       missing: [],
+      unconfirmed: [],
     };
     const sealedOverride = crate.sealedCrateItemId ? overrides.sealedCrates?.[crate.sealedCrateItemId] : undefined;
-    const merged = { ...overrides.crateDefaults, ...sealedOverride, ...overrides.crates?.[itemId] };
-    if (!isEmptyOverride(merged)) applyOverride(crate, merged as OverrideFields, subject, namePool, issues);
+    for (const o of [overrides.crates?.[itemId], sealedOverride, overrides.crateDefaults]) {
+      if (!isEmptyOverride(o)) applyOverride(crate, o, subject, namePool, issues);
+    }
     crate.missing = [
       ...missingFields(crate as unknown as Record<string, unknown>, [
-        "tier", "sealedCrateItemId", "fillOptions", "merchantsFavor", "goldReward", "reputation", "turnIn", "repeatable",
+        "tier", "sealedCrateItemId", "fillOptions", "merchantsFavor", "goldReward", "turnIn", "repeatable",
       ]),
+      // Leere Liste heißt hier "keine Rufbelohnung" (belegt), nur null ist unbekannt.
+      ...(crate.reputation === null ? ["reputation"] : []),
       ...(crate.fillOptions.some((r) => r.itemId === null) ? ["fillOptions.itemId"] : []),
     ];
     note(itemId, item.name);
@@ -495,7 +555,7 @@ export function buildDataset(input: ImportInput): CraftingDataset {
   const dataset: CraftingDataset = {
     schemaVersion: 1,
     importedAt,
-    sources: input.sources,
+    sources: [...input.sources, ...(overrides.sources ?? []).filter((o) => !input.sources.some((x) => x.id === o.id))],
     factions: SUPPLY_FACTIONS,
     writs: writs.sort((a, b) => a.itemId - b.itemId),
     crates: crates.sort((a, b) => a.itemId - b.itemId),
@@ -513,7 +573,19 @@ export function buildDataset(input: ImportInput): CraftingDataset {
 
 const severityRank = (s: Issue["severity"]) => (s === "error" ? 0 : s === "warning" ? 1 : 2);
 const unique = (ids: number[]) => [...new Set(ids)].sort((a, b) => a - b);
-const isEmptyOverride = (o: object | undefined) => !o || Object.keys(o).length === 0;
+const isEmptyOverride = (o: object | undefined): o is undefined => !o || Object.keys(o).length === 0;
+
+/** Ein per Override aufgelöster Name ist keine Warnung mehr, nur noch ein Hinweis. */
+function resolvedByOverride(refs: ItemRef[], subject: string, issues: Issue[]) {
+  if (refs.some((r) => r.itemId === null)) return;
+  for (const i of issues) {
+    if (i.subject === subject && i.code === "name-unresolved") {
+      i.severity = "info";
+      i.code = "name-resolved-by-override";
+      i.message += " – per Override zugeordnet";
+    }
+  }
+}
 
 /** Plausibilitäts- und Duplikatprüfung über den fertigen Datenbestand. */
 export function validate(ds: CraftingDataset, tsmRegions?: Map<number, string[]>): Issue[] {
@@ -551,6 +623,13 @@ export function validate(ds: CraftingDataset, tsmRegions?: Map<number, string[]>
       issues.push({ severity: "info", code: "reputation-asymmetric", subject: `writ:${w.itemId}`, message: "Ruf unterscheidet sich je Fraktion" });
     }
   }
+  for (const w of ds.writs) {
+    for (const r of w.requiredItems) {
+      if (r.quantity !== null && (!Number.isInteger(r.quantity) || r.quantity <= 0)) {
+        issues.push({ severity: "error", code: "quantity-invalid", subject: `writ:${w.itemId}`, message: `Ungültige Menge ${r.quantity} für ${r.name}` });
+      }
+    }
+  }
   for (const c of ds.crates) {
     for (const f of c.fillOptions) {
       if (f.quantity !== null && (!Number.isInteger(f.quantity) || f.quantity <= 0)) {
@@ -576,14 +655,20 @@ export interface CoverageSummary {
   writs: number;
   crates: number;
   sealedWrits: number;
-  fields: Record<string, { known: number; total: number }>;
+  /** unconfirmed: davon nur durch eine Quelle bzw. unbestätigte Berichte belegt. */
+  fields: Record<string, { known: number; unconfirmed: number; total: number }>;
   issues: Record<Issue["severity"], number>;
 }
 
 export function coverageSummary(ds: CraftingDataset): CoverageSummary {
   const fields: CoverageSummary["fields"] = {};
-  const count = (key: string, list: { missing: string[] }[], field: string) => {
-    fields[key] = { known: list.filter((r) => !r.missing.includes(field)).length, total: list.length };
+  const count = (key: string, list: { missing: string[]; unconfirmed: string[] }[], field: string) => {
+    const known = list.filter((r) => !r.missing.includes(field));
+    fields[key] = {
+      known: known.length,
+      unconfirmed: known.filter((r) => r.unconfirmed.includes(field)).length,
+      total: list.length,
+    };
   };
   for (const f of ["questId", "tier", "requiredItems.itemId", "requiredItems.quantity", "reputation", "goldReward", "turnIn", "repeatable"]) {
     count(`writs.${f}`, ds.writs, f);
@@ -600,7 +685,7 @@ export function coverageSummary(ds: CraftingDataset): CoverageSummary {
 export function coverageMarkdown(ds: CraftingDataset): string {
   const s = coverageSummary(ds);
   const rows = Object.entries(s.fields).map(
-    ([k, v]) => `| ${k} | ${v.known}/${v.total} | ${v.total ? Math.round((v.known / v.total) * 100) : 0} % |`,
+    ([k, v]) => `| ${k} | ${v.known}/${v.total} | ${v.unconfirmed} | ${v.total ? Math.round((v.known / v.total) * 100) : 0} % |`,
   );
   const issueRows = ds.issues
     .filter((i) => i.severity !== "info")
@@ -617,8 +702,10 @@ export function coverageMarkdown(ds: CraftingDataset): string {
     "",
     "## Feldabdeckung",
     "",
-    "| Feld | belegt | Anteil |",
-    "| --- | --- | --- |",
+    "`davon unbestätigt`: nur eine Quelle oder unbestätigte Spielerberichte (Feld `unconfirmed` je Eintrag).",
+    "",
+    "| Feld | belegt | davon unbestätigt | Anteil |",
+    "| --- | --- | --- | --- |",
     ...rows,
     "",
     "## Fehler und Warnungen",

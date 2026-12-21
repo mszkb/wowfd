@@ -20,9 +20,16 @@ KI-Assistent; die App liefert dafür verlässliche, gekennzeichnete Daten.
 - Beträge in **Kupfer** (10000 = 1 Gold). `totalCost` = Writ-/Kisten-Preis + Material,
   `netCost` = `totalCost` − Goldbelohnung (negativ = Gewinn), `netCostPer1000Rep` = `netCost` / Ruf × 1000.
 - Kisten: `fillOptions` sind Alternativen, `cheapestFill`/`fillCost` die günstigste bepreiste.
-- `accuracy: "estimate"` + `assumptions`: Es wurde mit einer Annahme gerechnet (z. B. Menge 1,
-  weil keine Quelle die Stückzahl belegt; Goldbelohnung 0, weil unbekannt). Nicht als Fakt ausgeben.
+- `accuracy: "estimate"` + `assumptions`: Es wurde mit einer Annahme gerechnet (z. B. Goldbelohnung 0,
+  weil unbekannt; Wert nur von einer Quelle belegt; mehrere Stück zum günstigsten Angebotspreis).
+  Nicht als Fakt ausgeben.
 - `missing`: Felder ohne belegten Wert (`null`). Werte werden nie geraten.
+- `unconfirmed`: Felder, deren Wert nur eine Quelle oder unbestätigte Spielerberichte belegen
+  (z. B. Artisan-Favor, Silber je Kistenabgabe). Sie fließen in die Kosten ein, machen sie aber zur
+  Schätzung.
+- Mengen: Blizzard liefert je Item nur den günstigsten Stückpreis und die Gesamtmenge über **alle**
+  Preisstufen (`available`); eine Preisstaffel gibt es nicht. Kosten für mehrere Stück sind deshalb
+  Untergrenzen.
 - Preis-Status je Item: `ok`, `no_listings` (verfolgt, aber kein Angebot im Auktionshaus),
   `no_price_data` (Quelle hat keine Statistik), `not_in_snapshot`, `unresolved_item`.
 - `meta.dataUpdatedAt`, `meta.ageSeconds`, `meta.stale`, `meta.warnings`: Alter und Zustand der Preise.
@@ -31,7 +38,10 @@ KI-Assistent; die App liefert dafür verlässliche, gekennzeichnete Daten.
 
 1. **Import** (`npm run import:crafting`, lokal/CI): TSM-CSV (EU+US) und Blizzard-Suche finden alle
    Writ- und Kisten-Items; die Blizzard Static API liefert Quest-ID, Stufe, Mindeststufe, Ruf,
-   Geldbelohnung, Wiederholbarkeit, Kisten-Füllungen und gefüllte Kisten. Ergebnis:
+   Geldbelohnung, Wiederholbarkeit, Kisten-Füllungen und gefüllte Kisten. Danach (je eine Datei, kein
+   Abruf je Item) Writ-Stückzahlen und -Kunden von aidvir (`data/writs.js`, `data/writ-turnins.json`)
+   mit Gegenprobe gegen talentsforever (`/craftsmans-writs`) sowie die tatsächlich verbrauchten
+   Füllmengen aus wago.tools DB2 `SpellReagents`. Ergebnis:
    `src/data/crafting.json` (eingecheckt) und [`docs/data-coverage.md`](data-coverage.md).
    Wiederholbar ohne Duplikate (IDs dedupliziert, sortiert, deterministisch); Antworten liegen in
    `.cache/crafting-import/` (`-- --refresh` lädt neu). Gedrosselt (4 parallel, höchstens ~17 Anfragen/s),
@@ -45,10 +55,12 @@ KI-Assistent; die App liefert dafür verlässliche, gekennzeichnete Daten.
 
 ## Ergänzen geprüfter Werte
 
-Was keine API liefert (Abgabe-NPC, Koordinaten, Stückzahlen, Gold, Merchant's Favor), kommt in
-`src/data/crafting-overrides.json`. Jeder Eintrag braucht `source` und `verifiedAt`; Overrides füllen
-nur leere Felder, Widersprüche zur API landen als Warnung im Coverage-Report. Danach Import erneut
-ausführen.
+Was keine API und kein Community-Import liefert, kommt in `src/data/crafting-overrides.json`.
+Jeder Eintrag braucht `source` (ID aus `sources` oder eigene Liste) und `verifiedAt`; Felder aus
+nur einer Quelle stehen in `unconfirmed`. Reihenfolge: Override je Writ/Kiste → Community-Import →
+Regel je gefüllter Kiste (`sealedCrates`) → Standard (`writDefaults`/`crateDefaults`). Jede Stufe
+füllt nur leere Felder; Widersprüche landen als Warnung im Coverage-Report, der vorhandene Wert
+bleibt. Danach Import erneut ausführen.
 
 ```json
 {
@@ -62,9 +74,28 @@ ausführen.
     }
   },
   "crateDefaults": { "turnIn": { "horde": { "npc": "…", "zone": "…", "x": null, "y": null } }, "source": "…", "verifiedAt": "…" },
-  "sealedCrates": { "248765": { "merchantsFavor": 0, "source": "…", "verifiedAt": "…" } }
+  "sealedCrates": { "248765": { "merchantsFavor": 5, "goldReward": 250, "unconfirmed": ["goldReward"], "source": "metammo-crates", "verifiedAt": "…" } }
 }
 ```
+
+## Belohnungsregeln der Kisten (geprüft 2026-12-21)
+
+Die Belohnung hängt nur von Stufe und Qualität ab (common = Rohstoffe, uncommon = verarbeitete Waren)
+und steht deshalb einmal je gefüllter Kiste in `sealedCrates`, nicht je Kiste.
+
+| Stufe | Favor common | Favor uncommon | Silber common | Silber uncommon | Beleg |
+| --- | --- | --- | --- | --- | --- |
+| Apprentice | 5 | 10 | 2s 50c | 5s | Favor: metammo („confirmed“), talentsforever, aidvir, outof; Silber: nur metammo |
+| Journeyman | 10 | 20 | 5s | 10s | wie oben |
+| Expert | 15 | 30 | 7s 50c | 15s | wie oben |
+| Artisan | 20 | 40 | unbekannt | unbekannt | Favor nur „reported“/„expected“/geschätzt → `unconfirmed` |
+
+- Abgabe: Dokimi, The Barrens 50.1, 29.4 (Horde) und Marcy Baker, Redridge Mountains 9.8, 71.0
+  (Allianz), Quest „A Sealed Crate“, wiederholbar, kein Limit bekannt. Kein Ruf für die Abgabe
+  (metammo: „Filled crates pay Favor, not reputation“; nur eine Quelle → `unconfirmed`).
+- Gefüllte Kisten binden beim Aufheben (Blizzard `binding: ON_ACQUIRE`), nur leere Kisten sind handelbar.
+- Journeyman Textiles: Das Etikett nennt 20 Wool Cloth, der Füll-Zauber 1316595 verbraucht 40
+  (wago.tools SpellReagents); übernommen sind 40.
 
 ## Verbleibende Datenlücken (Stand Import 2026-12-21)
 
@@ -72,12 +103,11 @@ Aktuelle Zahlen: [`docs/data-coverage.md`](data-coverage.md) bzw. `/api/coverage
 
 | Lücke | Grund |
 | --- | --- |
-| Stückzahl der Writ-Items (0/150) | Die Quest-API liefert keine Ziele; der Questtext ist ein Platzhalter ohne Menge. Kosten sind deshalb Untergrenzen (`accuracy: "estimate"`). |
-| Goldbelohnung der Writs (0/150) | Die Quest-API nennt bei diesen Quests kein Geld (bei anderen Quests schon); Guides erwähnen einen „Coin Pouch“ mit unbekanntem Inhalt. |
-| Abgabe-NPC, Gebiet, Koordinaten | Nicht in der API. Community-Guides widersprechen sich (fester Ort vs. „je Auftrag“). |
-| Merchant's Favor, Gold, Ruf und Abgabe der Kisten | Nicht in der API; Guides nennen widersprüchliche Werte (5/10/15/20 je Stufe vs. 5/10 je Qualität). Deshalb ist `costPerFavor` noch `null`. |
-| „Gyromatic Micro-Adjuster“ | Schreibweise weicht vom Item „Gyromatic Micro-Adjustor“ (10498) ab; nur als Kandidat gemeldet, nicht zugeordnet. |
-| Quest „Crate Return“ (93862, +50 Ruf, wiederholbar) | Zusammenhang mit der Kistenabgabe nicht belegt; deshalb nicht übernommen. |
+| Goldbelohnung der Writs (0/150) | Die Quest-API nennt kein Geld; talentsforever nennt bei 20 Journeyman-Writs einen „Coin Pouch“ (Items 284583–284586 ohne Inhaltsdaten), metammo nur „bis zu 1g / 2g 50s / 6g“. Kein belegter Einzelwert, deshalb `null`; eine Umrechnung auf Stufe 60 gibt es mangels Geldbelohnung nicht. |
+| Kunde von 9 Writs (264130, 264131, 264132, 264142, 264143, 264144, 264145, 264149, 264157) | In keiner Quelle gefunden („Customer not found yet“). |
+| Kunde von 4 Writs nur aus einer Quelle | Nur aidvir/craftmanshelper → `unconfirmed`. |
+| Fraktion von 20 Writs | aidvir nennt 8 als nur Allianz und 12 als nur Horde, die Blizzard-API keine Einschränkung; als unbestätigter Hinweis in `prerequisites.notes`, Abgabe nur für die genannte Seite. |
+| Silber der Artisan-Kisten, Artisan-Favor bestätigt | Artisan-Kisten sind kaum gemeldet. |
+| Preisstaffel im Auktionshaus | Snapshots speichern je Item nur Mindestpreis und Gesamtmenge. |
 
-Die Quellen (Wowhead, warcraft.wiki.gg, Icy Veins u. a.) waren aus der Build-Umgebung nicht
-erreichbar; belegte Werte bitte über die Overrides eintragen.
+Zockify (403) und Wowhead wurden nicht genutzt; GitHub-Repositories Dritter wurden nicht gelesen.

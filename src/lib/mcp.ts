@@ -23,7 +23,7 @@ const TOOLS = [
   {
     name: "get_writs",
     description:
-      "Alle Craftsman's Writs (WoW Forever) mit benötigten Items, Ruf, Writ-Preis, Materialkosten, Gesamt- und Nettokosten sowie Nettokosten je 1000 Ruf in einer Antwort. Beträge in Kupfer. accuracy/assumptions nennen unbelegte Werte.",
+      "Alle Craftsman's Writs (WoW Forever) mit benötigten Items, Ruf, Writ-Preis, Materialkosten, Gesamt- und Nettokosten sowie Nettokosten je 1000 Ruf in einer Antwort. Beträge in Kupfer. accuracy/assumptions nennen Annahmen, unconfirmed nur einfach belegte Felder.",
     inputSchema: {
       type: "object",
       properties: {
@@ -37,7 +37,7 @@ const TOOLS = [
   {
     name: "get_crates",
     description:
-      "Alle Waylaid Crates mit Füllungen (Alternativen), günstigster Füllung, Kisten-Preis, Gesamtkosten und – falls belegt – Merchant's Favor und Kosten je Favor. Beträge in Kupfer.",
+      "Alle Waylaid Crates mit Füllungen (Alternativen), günstigster Füllung, Kisten-Preis, Gesamt- und Nettokosten, Merchant's Favor, Silber je Abgabe und Kosten je Favor (sort=costPerFavor). Beträge in Kupfer.",
     inputSchema: {
       type: "object",
       properties: {
