@@ -1,19 +1,20 @@
 # Craftsman's Writs & Waylaid Crates – Daten und KI-Zugriff
 
-Die Website zeigt nur zwei Tabellen. Planung, Empfehlungen und Routen übernimmt der
+Die Website zeigt nur drei Tabellen. Planung, Empfehlungen und Routen übernimmt der
 KI-Assistent; die App liefert dafür verlässliche, gekennzeichnete Daten.
 
 ## Kurzanleitung für KI-Assistenten
 
 - Spezifikation: [`/openapi.json`](../public/openapi.json), Überblick: [`/llms.txt`](../public/llms.txt)
 - Alles in einer Anfrage: `GET /api/writs` (150 Writs inkl. Kosten), `GET /api/crates` (30 Kisten)
+- Verzauberungen je Rolle: `GET /api/enchants?role=healer|tank|rdps|mdps`
 - Beispiel EU, PvE (Normal), Horde, Auktionshaus-Preise:
   `GET /api/writs?region=eu&ruleset=normal&faction=horde&fields=name,tier,netCostPer1000Rep,accuracy`
 - Ohne `ruleset`/`house` rechnet die API mit der TSM-Regionsstatistik (alle Realms).
 - Mehrere Items: `GET /api/items?ids=2447,765` oder `POST /api/items/batch` mit `{"ids":[…]}`
 - Lücken und Datenqualität: `GET /api/coverage`
 - MCP (nur lesend, gleiche Daten): `POST /api/mcp`, Tools `get_writs`, `get_crates`,
-  `get_item_prices`, `get_coverage`. Einbinden z. B. `claude mcp add --transport http wowfd https://<host>/api/mcp`.
+  `get_enchants`, `get_item_prices`, `get_coverage`. Einbinden z. B. `claude mcp add --transport http wowfd https://<host>/api/mcp`.
 
 ### So sind die Zahlen zu lesen
 
@@ -46,12 +47,26 @@ KI-Assistent; die App liefert dafür verlässliche, gekennzeichnete Daten.
    Wiederholbar ohne Duplikate (IDs dedupliziert, sortiert, deterministisch); Antworten liegen in
    `.cache/crafting-import/` (`-- --refresh` lädt neu). Gedrosselt (4 parallel, höchstens ~17 Anfragen/s),
    exponentielles Backoff bei 429/5xx, jede URL nur einmal.
-2. **Preise**: Writs, Kisten, benötigte Items und Füllungen werden in den bestehenden Snapshots
+2. **Preise**: Writs, Kisten, benötigte Items, Füllungen, handelbare Formeln und Reagenzien werden in den bestehenden Snapshots
    mitgespeichert (Cron täglich; TSM und – per `CRON_BLIZZARD_HOUSES` – Blizzard-Häuser). Sie
    erscheinen nicht in den Preistabellen und nicht in der Historie.
 3. **Lesen**: `/api/writs` & Co. lesen nur `latest.json` aus Vercel Blob (60 s im Speicher,
    gleichzeitige Anfragen teilen sich einen Zugriff, bei Blob-Störung letzter Stand mit
    `snapshot.servedFrom = "stale-memory"`). Kein Leseaufruf erreicht Blizzard oder TSM.
+
+## Verzauberungen
+
+`src/data/enchants.json` ist von Hand gepflegt (kein Import): 51 Formeln und vier fertige Items
+(Rüstungssets, Zielfernrohr), die denselben Platz belegen. Effekt, Fertigkeit, Bindung und Reagenzien
+stammen aus den Client-Daten, Favor-Preise von METAMMO, Drops und Händler von Out of Games und Talents
+Forever; die Rollen-Empfehlungen aus den Klassenlisten von Talents Forever (Wowhead, Icy Veins, Method).
+`sources` und `verifiedAt` stehen in der Datei.
+
+- `unconfirmed: ["formula.text"]`: Die Quelle steht in einer Forever-Datenbank, ein Beleg aus dem
+  Spiel fehlt (sie kann aus Classic übernommen sein). `["effect"]`: Quellen widersprechen sich, siehe `notes`.
+- `missing: ["formula.text"]`: noch keine Quelle bekannt; diese Formeln haben keine Empfehlung (`roles: []`).
+- `materialCost` zählt nur handelbare Reagenzien; seelengebundene (z. B. Blood of Heroes) stehen in `assumptions`.
+- Für Paladin-Tank und -Heiler gab es am 24.12.2026 keine lesbare Guide-Liste.
 
 ## Ergänzen geprüfter Werte
 

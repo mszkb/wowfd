@@ -226,7 +226,7 @@ export function boardItemIds(): number[] {
 
 /**
  * Item-IDs, die aus den Quellen übernommen werden: die Items der Preistabellen plus alle Items
- * für Writs und Waylaid Crates (Preisgrundlage von /api/writs und /api/crates).
+ * für Writs, Waylaid Crates und Verzauberungen (Preisgrundlage von /api/writs, /api/crates, /api/enchants).
  */
 export function trackedItemIds(): number[] {
   return [...new Set([...boardItemIds(), ...CRAFTING_ITEM_IDS])];

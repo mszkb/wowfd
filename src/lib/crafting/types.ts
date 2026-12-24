@@ -106,6 +106,51 @@ export interface Source {
   usedFor: string;
 }
 
+export const ENCHANT_ROLES = ["healer", "tank", "rdps", "mdps"] as const;
+export type EnchantRole = (typeof ENCHANT_ROLES)[number];
+/** weapon: jede Nahkampfwaffe, weapon2h: nur Zweihand. */
+export const ENCHANT_SLOTS = [
+  "weapon", "weapon2h", "ranged", "offhand", "shield", "neck", "chest", "wrist", "hands", "legs", "feet", "cloak",
+] as const;
+export type EnchantSlot = (typeof ENCHANT_SLOTS)[number];
+
+/** Verzauberung (oder fertiges Item, das den Verzauberungsplatz belegt) aus src/data/enchants.json. */
+export interface Enchant {
+  /** Item-ID der Formel; bei type "item" das fertige Item. */
+  itemId: number;
+  type: "enchant" | "item";
+  name: string;
+  slots: EnchantSlot[];
+  effect: string;
+  /** Verlangte Verzauberkunst-Fertigkeit der Formel. */
+  skill: number | null;
+  /** Empfohlen für diese Rollen; leer = keine Empfehlung (z. B. noch nicht erhältlich). */
+  roles: { role: EnchantRole; note: string | null }[];
+  /** Woher die Formel (bzw. das Item) kommt. */
+  formula: {
+    kind: "favor-vendor" | "vendor" | "drop" | "world-drop" | "crafted" | "unknown";
+    text: string | null;
+    /** Verlangte Rufstufe; null = keine bzw. unbekannt. */
+    standing: string | null;
+    merchantsFavor: number | null;
+    /** Händlerpreis in Kupfer; null = unbekannt oder nicht gegen Gold. */
+    vendorPrice: number | null;
+    bindsOnPickup: boolean | null;
+  };
+  materials: { itemId: number; name: string; quantity: number; bindsOnPickup: boolean }[];
+  notes: string[];
+  sources: string[];
+  missing: string[];
+  unconfirmed: string[];
+}
+
+export interface EnchantDataset {
+  schemaVersion: 1;
+  verifiedAt: string;
+  sources: Source[];
+  enchants: Enchant[];
+}
+
 export interface CraftingDataset {
   schemaVersion: 1;
   importedAt: string;

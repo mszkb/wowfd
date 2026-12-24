@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CRAFTING_ITEM_IDS, DATASET } from "@/lib/crafting/dataset";
+import { CRAFTING_ITEM_IDS, DATASET, ENCHANTS } from "@/lib/crafting/dataset";
 
 // Blob-Speicher: liefert gespeicherte Snapshots und zählt die Lesezugriffe.
 const blob = vi.hoisted(() => ({ get: vi.fn(), snapshots: new Map<string, unknown>() }));
@@ -32,6 +32,7 @@ async function routes() {
   return {
     writs: (await import("../writs/route")).GET,
     crates: (await import("../crates/route")).GET,
+    enchants: (await import("../enchants/route")).GET,
     items: (await import("../items/route")).GET,
     batch: (await import("../items/batch/route")).POST,
     coverage: (await import("../coverage/route")).GET,
@@ -189,6 +190,42 @@ describe("Crates, Items, Coverage", () => {
   });
 });
 
+describe("GET /api/enchants", () => {
+  it("filtert nach Rolle und Platz und rechnet Reagenzien aus dem gespeicherten Snapshot", async () => {
+    const r = await routes();
+    const all = await (await r.enchants(req("/api/enchants"))).json();
+    expect(all.count).toBe(ENCHANTS.enchants.length);
+    for (const role of ["healer", "tank", "rdps", "mdps"]) {
+      const body = await (await r.enchants(req(`/api/enchants?role=${role}`))).json();
+      expect(body.count).toBeGreaterThan(8);
+      for (const e of body.enchants) {
+        expect(e.roles.map((x: { role: string }) => x.role)).toContain(role);
+        expect(e.formula.text).toBeTruthy();
+      }
+    }
+    for (const e of all.enchants) {
+      const costs = e.materials.filter((m: { priceStatus: string }) => m.priceStatus !== "binds_on_pickup").map((m: { cost: number | null }) => m.cost);
+      expect(e.materialCost).toBe(costs.includes(null) ? null : costs.reduce((a: number, b: number) => a + b, 0));
+    }
+    expect(blob.get).toHaveBeenCalledTimes(1);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("weist seelengebundene Reagenzien aus statt sie zu bepreisen", async () => {
+    const r = await routes();
+    const body = await (await r.enchants(req("/api/enchants?itemId=274394"))).json();
+    const [e] = body.enchants;
+    expect(e).toMatchObject({ name: "Enchant 2H Weapon - Spellblasting", accuracy: "estimate", formulaPrice: null, formulaPriceStatus: null });
+    expect(e.assumptions[0]).toContain("1× Blood of Heroes");
+    expect(e.materials.find((m: { name: string }) => m.name === "Blood of Heroes")).toMatchObject({ priceStatus: "binds_on_pickup", cost: null });
+  });
+
+  it("lehnt unbekannte Rollen und Plätze mit 400 ab", async () => {
+    const r = await routes();
+    for (const q of ["role=dps", "slot=head", "sort=nope"]) expect((await r.enchants(req(`/api/enchants?${q}`))).status).toBe(400);
+  });
+});
+
 describe("MCP", () => {
   const rpc = (r: Awaited<ReturnType<typeof routes>>, body: unknown) =>
     r.mcp(req("/api/mcp", { method: "POST", body: JSON.stringify(body) }));
@@ -199,9 +236,11 @@ describe("MCP", () => {
     expect(init.result.protocolVersion).toBe("2025-06-18");
     expect((await rpc(r, { jsonrpc: "2.0", method: "notifications/initialized" })).status).toBe(202);
     const list = await (await rpc(r, { jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
-    expect(list.result.tools.map((t: { name: string }) => t.name)).toEqual(["get_writs", "get_crates", "get_item_prices", "get_coverage"]);
+    expect(list.result.tools.map((t: { name: string }) => t.name)).toEqual(["get_writs", "get_crates", "get_enchants", "get_item_prices", "get_coverage"]);
     const call = await (await rpc(r, { jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "get_writs", arguments: { fields: ["name", "netCost"] } } })).json();
     expect(call.result.structuredContent.count).toBe(150);
+    const tank = await (await rpc(r, { jsonrpc: "2.0", id: 6, method: "tools/call", params: { name: "get_enchants", arguments: { role: ["tank"], slot: ["neck"] } } })).json();
+    expect(tank.result.structuredContent.enchants.map((e: { name: string }) => e.name)).toEqual(["Enchant Necklace - Deflection"]);
     const ids = DATASET.crates.slice(0, 3).map((c) => c.itemId);
     const items = await (await rpc(r, { jsonrpc: "2.0", id: 4, method: "tools/call", params: { name: "get_item_prices", arguments: { ids } } })).json();
     expect(items.result.structuredContent.items).toHaveLength(3);

@@ -4,7 +4,7 @@ import { readLatestSnapshot } from "./store";
 import type { Snapshot } from "./tsm";
 
 /**
- * Lesepfad für /api/writs, /api/crates, /api/items, /api/coverage und MCP: liest nur den zuletzt
+ * Lesepfad für /api/writs, /api/crates, /api/enchants, /api/items, /api/coverage und MCP: liest nur den zuletzt
  * gespeicherten Snapshot aus Vercel Blob – nie TSM oder Blizzard. Aktualisiert wird getrennt davon
  * (Cron, /api/prices). Pro Function-Instanz kurz im Speicher gehalten; gleichzeitige Anfragen
  * teilen sich einen Blob-Lesezugriff. Ist Blob gestört, wird der letzte bekannte Stand mit

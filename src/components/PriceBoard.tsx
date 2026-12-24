@@ -2,7 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { CRATE_FIELDS, WRIT_FIELDS, type CraftingRows, type CrateRow, type WritRow } from "@/lib/crafting/rows";
+import {
+  CRATE_FIELDS, ENCHANT_FIELDS, WRIT_FIELDS,
+  type CraftingRows, type CrateRow, type EnchantRow, type WritRow,
+} from "@/lib/crafting/rows";
 import type { PricesView, PriceViewItem } from "@/lib/prices";
 import {
   DEFAULT_SELECTION,
@@ -326,7 +329,7 @@ export default function PriceBoard({
   region: "eu" | "us";
   /** Serverseitig geladene Preise, damit die Tabellen schon im HTML stehen. */
   initial: Prices | null;
-  /** Writs und Kisten zu denselben (TSM-)Preisen. */
+  /** Writs, Kisten und Verzauberungen zu denselben (TSM-)Preisen. */
   initialCrafting: CraftingRows | null;
 }) {
   const [selection, saveSelection] = useStoredSelection();
@@ -371,7 +374,7 @@ export default function PriceBoard({
     };
   }, [region, query, selectionKey]);
 
-  // Writs und Kisten anderer Quellen kommen aus der Daten-API (gespeicherter Snapshot).
+  // Writs, Kisten und Verzauberungen anderer Quellen kommen aus der Daten-API (gespeicherter Snapshot).
   useEffect(() => {
     if (!needCrafting) return;
     let stale = false;
@@ -379,10 +382,11 @@ export default function PriceBoard({
     Promise.all([
       getJson<{ writs: WritRow[]; meta: { dataUpdatedAt: string | null } }>(`/api/writs?${q}&fields=${WRIT_FIELDS.join(",")}`),
       getJson<{ crates: CrateRow[] }>(`/api/crates?${q}&fields=${CRATE_FIELDS.join(",")}`),
+      getJson<{ enchants: EnchantRow[] }>(`/api/enchants?${q}&fields=${ENCHANT_FIELDS.join(",")}`),
     ])
-      .then(([w, c]) => {
+      .then(([w, c, e]) => {
         if (!stale) {
-          setCraftingLoaded({ key: selectionKey, data: { writs: w.writs, crates: c.crates, dataUpdatedAt: w.meta.dataUpdatedAt } });
+          setCraftingLoaded({ key: selectionKey, data: { writs: w.writs, crates: c.crates, enchants: e.enchants, dataUpdatedAt: w.meta.dataUpdatedAt } });
         }
       })
       .catch((e: Error) => !stale && setError({ key: selectionKey, text: e.message }));

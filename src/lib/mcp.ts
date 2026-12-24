@@ -3,7 +3,8 @@
  * Die Tools rufen dieselben Abfragen wie die REST-Endpunkte auf und lesen damit ausschließlich
  * den lokalen Datenbestand und den gespeicherten Preis-Snapshot.
  */
-import { QueryError, queryCoverage, queryCrates, queryItems, queryWrits, type Params } from "./crafting/query";
+import { QueryError, queryCoverage, queryCrates, queryEnchants, queryItems, queryWrits, type Params } from "./crafting/query";
+import { ENCHANT_ROLES, ENCHANT_SLOTS } from "./crafting/types";
 
 const PROTOCOL_VERSIONS = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 
@@ -48,6 +49,21 @@ const TOOLS = [
       },
     },
     run: (a: Params) => queryCrates({ ...a, itemId: a.itemIds }),
+  },
+  {
+    name: "get_enchants",
+    description:
+      "Empfohlene Verzauberungen (WoW Forever, Stufe 60) je Rolle und Ausrüstungsplatz mit Effekt, Formelquelle (Händler, Drop, Ruf, Merchant's Favor), Formelpreis, Reagenzien und Materialkosten. Beträge in Kupfer. roles leer = keine Empfehlung, meist noch ohne bekannte Quelle; unconfirmed nennt unbestätigte Felder.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ...common,
+        role: { type: "array", items: { type: "string", enum: ENCHANT_ROLES }, description: "rdps = Fernkampf/Caster, mdps = Nahkampf" },
+        slot: { type: "array", items: { type: "string", enum: ENCHANT_SLOTS } },
+        itemIds: { type: "array", items: { type: "integer" }, description: "Formel- oder Reagenzien-IDs" },
+      },
+    },
+    run: (a: Params) => queryEnchants({ ...a, itemId: a.itemIds }),
   },
   {
     name: "get_item_prices",
@@ -100,9 +116,9 @@ export async function handleRpc(msg: RpcRequest): Promise<object | null> {
       return ok(id, {
         protocolVersion: PROTOCOL_VERSIONS.includes(requested) ? requested : PROTOCOL_VERSIONS[0],
         capabilities: { tools: { listChanged: false } },
-        serverInfo: { name: "wowfd", title: "WoW-Forever-Preise (Writs & Waylaid Crates)", version: "1.0.0" },
+        serverInfo: { name: "wowfd", title: "WoW-Forever-Preise (Writs, Waylaid Crates & Verzauberungen)", version: "1.0.0" },
         instructions:
-          "Nur lesend. Daten zu Craftsman's Writs, Waylaid Crates und Auktionshauspreisen für WoW Forever. " +
+          "Nur lesend. Daten zu Craftsman's Writs, Waylaid Crates, Verzauberungen und Auktionshauspreisen für WoW Forever. " +
           "Beträge in Kupfer (10000 = 1 Gold). meta.dataUpdatedAt/ageSeconds/stale nennen den Datenstand; " +
           "assumptions und missing kennzeichnen unbelegte Werte – nicht als Fakten behandeln.",
       });

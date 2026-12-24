@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import type { CraftingRows, CrateRow, WritRow } from "@/lib/crafting/rows";
+import type { CraftingRows, CrateRow, EnchantRow, WritRow } from "@/lib/crafting/rows";
 import Money from "./Money";
 
 interface Column<T> {
@@ -21,6 +21,7 @@ function SortTable<T extends { itemId: number; name: string }>({
   columns,
   defaultSort,
   note,
+  filter,
 }: {
   label: string;
   caption: string;
@@ -28,6 +29,8 @@ function SortTable<T extends { itemId: number; name: string }>({
   columns: Column<T>[];
   defaultSort: string;
   note: ReactNode;
+  /** Zusätzliches Bedienelement neben der Suche. */
+  filter?: ReactNode;
 }) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState({ key: defaultSort, desc: false });
@@ -51,6 +54,7 @@ function SortTable<T extends { itemId: number; name: string }>({
         <h2>{label}</h2>
         <input type="search" value={query} onChange={(e) => setQuery(e.target.value)}
           placeholder={`${label} durchsuchen`} aria-label={`${label} durchsuchen`} />
+        {filter}
         <span className="muted">{shown.length} Einträge</span>
       </div>
       <div className="scroll">
@@ -149,18 +153,79 @@ const crateColumns: Column<CrateRow>[] = [
     render: (r) => <Est copper={r.costPerFavor} estimate={r.accuracy === "estimate"} title={r.assumptions.join("\n")} /> },
 ];
 
+const SLOTS: Record<string, string> = {
+  weapon: "Waffe", weapon2h: "Zweihand", ranged: "Fernwaffe", offhand: "Nebenhand", shield: "Schild", neck: "Hals",
+  chest: "Brust", wrist: "Armschienen", hands: "Handschuhe", legs: "Beine", feet: "Stiefel", cloak: "Umhang",
+};
+const SLOT_ORDER = Object.keys(SLOTS);
+const ROLES: Record<string, string> = { healer: "Heiler", tank: "Tank", rdps: "Ranged DPS", mdps: "Melee DPS" };
+
+/** Quelle der Formel in einer Zeile, z. B. „Favor-Händler · Honored · 240 Favor“. */
+function formulaSource({ formula, unconfirmed }: EnchantRow) {
+  if (!formula.text) return "noch keine bekannt";
+  // Immer dieselben zwei NPCs: Adresse steht einmal unter der Tabelle.
+  const where = formula.kind === "favor-vendor" ? "Favor-Händler" : formula.text;
+  return (
+    <>
+      {[where, formula.standing, formula.merchantsFavor && `${formula.merchantsFavor} Favor`].filter(Boolean).join(" · ")}
+      {formula.vendorPrice !== null && <> · <Money copper={formula.vendorPrice} /></>}
+      {unconfirmed.includes("formula.text") && <span title="Steht in einer Datenbank, im Spiel noch nicht belegt"> ⚠</span>}
+    </>
+  );
+}
+
+const enchantColumns = (role: string): Column<EnchantRow>[] => [
+  { key: "slot", label: "Platz", left: true, sortValue: (r) => SLOT_ORDER.indexOf(r.slots[0]), render: (r) => r.slots.map((s) => SLOTS[s]).join(", ") },
+  { key: "name", label: "Verzauberung", left: true, sortValue: (r) => r.name,
+    render: (r) => (
+      <>
+        {r.name.replace(/^Enchant /, "")}
+        <span className="muted"> · {r.effect}</span>
+      </>
+    ) },
+  { key: "roles", label: role ? "Für" : "Rollen", left: true, sortValue: (r) => r.roles.map((x) => ROLES[x.role]).join() || null,
+    render: (r) => role
+      ? r.roles.find((x) => x.role === role)?.note ?? "alle"
+      : r.roles.map((x) => ROLES[x.role] + (x.note ? ` (${x.note})` : "")).join(", ") || "–" },
+  { key: "source", label: "Quelle der Formel", left: true, sortValue: (r) => r.formula.text, render: formulaSource },
+  { key: "formulaPrice", label: "Formel", title: "Auktionshauspreis der Formel", sortValue: (r) => r.formulaPrice, render: (r) => <Money copper={r.formulaPrice} /> },
+  { key: "materials", label: "Reagenzien", left: true, sortValue: (r) => r.materials.length,
+    render: (r) => r.materials.map((m) => `${m.quantity}× ${m.name}`).join(", ") },
+  { key: "materialCost", label: "Material", title: "Reagenzien für eine Anwendung", sortValue: (r) => r.materialCost,
+    render: (r) => <Est copper={r.materialCost} estimate={r.accuracy === "estimate"} title={r.assumptions.join("\n")} /> },
+];
+
+function EnchantTable({ rows, region }: { rows: EnchantRow[]; region: string }) {
+  const [role, setRole] = useState("");
+  const favorVendor = rows.find((r) => r.formula.kind === "favor-vendor")?.formula.text;
+  return (
+    <SortTable label="Verzauberungen" caption={`Verzauberungen je Rolle in WoW Forever, Region ${region.toUpperCase()}`}
+      rows={role ? rows.filter((r) => r.roles.some((x) => x.role === role)) : rows}
+      columns={enchantColumns(role)} defaultSort="slot"
+      filter={
+        <select value={role} onChange={(e) => setRole(e.target.value)} aria-label="Rolle">
+          <option value="">Alle Rollen</option>
+          {Object.entries(ROLES).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      }
+      note={<>Favor-Händler: {favorVendor}. Empfehlungen aus Klassen-Guides, Werte aus den Client-Daten. ⚠ Quelle im Spiel noch nicht belegt,
+        – ohne Rolle: noch keine Quelle bekannt. Details in <a href={`/api/enchants?region=${region}`}>/api/enchants</a>.</>} />
+  );
+}
+
 export default function CraftingTables({ data, region }: { data: CraftingRows; region: string }) {
   const r = region.toUpperCase();
   return (
     <div className="categories">
       <SortTable label="Craftsman's Writs" caption={`Craftsman's Writs: Kosten und Ruf in WoW Forever, Region ${r}`}
         rows={data.writs} columns={writColumns} defaultSort="netCostPer1000Rep"
-        note={<>≈ geschätzt: Stückzahl und Goldbelohnung sind noch unbelegt (Menge 1, Gold 0 angenommen) –
+        note={<>≈ geschätzt: Die Goldbelohnung ist noch unbelegt (mit 0 gerechnet) –
           Details in <a href={`/api/writs?region=${region}`}>/api/writs</a> und <a href="/api/coverage">/api/coverage</a>.</>} />
       <SortTable label="Waylaid Crates" caption={`Waylaid Crates: Kosten in WoW Forever, Region ${r}`}
         rows={data.crates} columns={crateColumns} defaultSort="totalCost"
-        note={<>Gesamt = Kistenpreis + günstigste Füllung. Merchant&apos;s Favor ist noch unbelegt (?) –
+        note={<>Gesamt = Kistenpreis + günstigste Füllung. ≈ geschätzt: Favor (Artisan) oder Silber nur einfach belegt –
           siehe <a href={`/api/crates?region=${region}`}>/api/crates</a>.</>} />
+      <EnchantTable rows={data.enchants} region={region} />
     </div>
   );
 }

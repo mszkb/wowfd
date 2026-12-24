@@ -3,7 +3,8 @@
 > Auktionshauspreise für World of Warcraft: Forever (EU und US) aus den öffentlichen Daten von
 > TradeSkillMaster (TSM) und der Blizzard-API: alle Kräuter mit Farm-Zonen, Bufffood,
 > Verzauberkunst-Materialien und Righteous Orb, mit Preisverlauf – sowie alle Craftsman's Writs
-> und Waylaid Crates mit Anforderungen, Belohnungen und berechneten Kosten.
+> und Waylaid Crates mit Anforderungen, Belohnungen und berechneten Kosten und die besten
+> Verzauberungen je Rolle mit Formelquelle und Reagenzien.
 
 Die Seiten enthalten die vollständigen Preistabellen als HTML. Für Programme und Agents gibt es
 dieselben Daten als JSON ohne Anmeldung.
@@ -28,7 +29,7 @@ dieselben Daten als JSON ohne Anmeldung.
   Preisverlauf eines Items. `days` von 1 bis 365. Antwort: `points[]` mit `t` und `values`.
   `source` und `house` wie bei `/api/prices`.
 
-## Writs, Waylaid Crates, Items (für KI-Assistenten)
+## Writs, Waylaid Crates, Verzauberungen, Items (für KI-Assistenten)
 
 Vollständige Spezifikation: [/openapi.json](/openapi.json). Alle Antworten kommen aus dem
 gespeicherten Datenbestand (keine Live-Abfrage bei Blizzard/TSM), eine Anfrage reicht für alles.
@@ -40,11 +41,16 @@ gespeicherten Datenbestand (keine Live-Abfrage bei Blizzard/TSM), eine Anfrage r
 - [/api/crates](/api/crates): alle Waylaid Crates mit Füllungen (Alternativen), günstigster Füllung,
   Kosten, Merchant's Favor, Silber je Abgabe, `netCost` und `costPerFavor` (`sort=costPerFavor`).
   Filter wie oben plus `quality`.
+- [/api/enchants?role=tank](/api/enchants?role=tank): empfohlene Verzauberungen für Stufe 60 mit
+  Effekt, Formelquelle (`formula`: NPC/Drop, Ruf, Favor, Goldpreis), Formelpreis, Reagenzien und
+  `materialCost`. Filter: `role` (healer, tank, rdps, mdps), `slot`, `itemId` und wie oben.
+  `roles: []` = keine Empfehlung, meist noch ohne bekannte Quelle (`missing`);
+  `unconfirmed: ["formula.text"]` = Quelle im Spiel noch nicht belegt.
 - [/api/items?ids=2447,765](/api/items?ids=2447,765) bzw. `POST /api/items/batch` mit
   `{"ids":[…]}`: Preise von bis zu 500 Items; `status` = ok, no_listings (kein Angebot),
   no_price_data (keine Statistik), not_in_snapshot.
 - [/api/coverage](/api/coverage): Datenlücken, Validierungsmeldungen, fehlende Preise.
-- MCP (nur lesend): `POST /api/mcp` mit Tools `get_writs`, `get_crates`, `get_item_prices`, `get_coverage`.
+- MCP (nur lesend): `POST /api/mcp` mit Tools `get_writs`, `get_crates`, `get_enchants`, `get_item_prices`, `get_coverage`.
 
 Wichtig: `null` heißt unbekannt (nie geraten). `accuracy: "estimate"` mit `assumptions` heißt, dass
 mit einer Annahme gerechnet wurde (z. B. Goldbelohnung 0, Wert aus nur einer Quelle, mehrere Stück
