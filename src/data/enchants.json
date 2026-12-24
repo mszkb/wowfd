@@ -1,0 +1,1623 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-12-24",
+  "sources": [
+    {
+      "id": "wago-db2",
+      "name": "wago.tools DB2: SpellItemEnchantment, SpellEffect, SpellReagents, ItemSparse (Client-Build 1.60.1.71619)",
+      "url": "https://wago.tools/db2/SpellItemEnchantment?build=1.60.1.71619",
+      "usedFor": "Effekt, Fertigkeit, Reagenzien, Bindung, verlangter Ruf"
+    },
+    {
+      "id": "metammo-favor",
+      "name": "METAMMO: Merchant's Favor (auf Live-Servern geprüft 23.12.2026)",
+      "url": "https://metammo.com/wow-forever/merchants-favor",
+      "usedFor": "Favor-Preise und Rufstufen der Formeln"
+    },
+    {
+      "id": "outof-formulas",
+      "name": "Out of Games: Enchanting Formulas (WoW Forever)",
+      "url": "https://outof.games/realms/forever/items/enchanting-formulas/",
+      "usedFor": "Händler und Drops der Formeln, Angebot im Auktionshaus"
+    },
+    {
+      "id": "talentsforever-enchanting",
+      "name": "Talents Forever: Enchanting",
+      "url": "https://talentsforever.com/professions/enchanting",
+      "usedFor": "Im Spiel gesehene Quellen und Händlerpreise der Formeln"
+    },
+    {
+      "id": "talentsforever-classes",
+      "name": "Talents Forever: Verzauberungen je Klasse (wertet Wowhead, Icy Veins und Method aus, Stand 3.–8.12.2026)",
+      "url": "https://talentsforever.com/warrior/raid/course/enchants",
+      "usedFor": "Empfehlung je Rolle"
+    }
+  ],
+  "enchants": [
+    {
+      "itemId": 16252,
+      "type": "enchant",
+      "name": "Enchant Weapon - Crusader",
+      "slots": ["weapon"],
+      "effect": "Nahkampftreffer: manchmal +100 Stärke für 15 s und 75–125 Heilung",
+      "skill": 300,
+      "roles": [
+        { "role": "tank", "note": "Krieger und Bär" },
+        { "role": "mdps", "note": "alle; Furor-Krieger und Schurke auf beiden Waffen" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Scarlet Spellbinder (Western Plaguelands), Scarlet Archmage (Eastern Plaguelands)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 249480,
+      "type": "enchant",
+      "name": "Enchant Weapon - Recovery",
+      "slots": ["weapon"],
+      "effect": "Nach Parieren oder Ausweichen des Gegners: heilt 5 % des maximalen Lebens, höchstens alle 10 s",
+      "skill": 140,
+      "roles": [
+        { "role": "tank", "note": "Bär, Alternative zu Crusader" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": null,
+        "merchantsFavor": 45,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11083, "name": "Soul Dust", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 11084, "name": "Large Glimmering Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 11082, "name": "Greater Astral Essence", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 249391, "name": "Pyrite", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 2775, "name": "Silver Ore", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249479,
+      "type": "enchant",
+      "name": "Enchant Weapon - Insight",
+      "slots": ["weapon"],
+      "effect": "Zauber: 35 % Chance auf +100 % Willenskraft für 10 s, höchstens alle 45 s",
+      "skill": 140,
+      "roles": [
+        { "role": "healer", "note": "mit Einhandwaffe" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": null,
+        "merchantsFavor": 45,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 10940, "name": "Strange Dust", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 11084, "name": "Large Glimmering Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 11082, "name": "Greater Astral Essence", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249391, "name": "Pyrite", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249399, "name": "Frilled Lichen", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Client-Daten nennen +100 % Willenskraft, METAMMO im Text +5 %"
+      ],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["effect"]
+    },
+    {
+      "itemId": 249481,
+      "type": "enchant",
+      "name": "Enchant Weapon - Revelation",
+      "slots": ["weapon"],
+      "effect": "Nicht-kritischer Zauber kann dem nächsten direkten Zauber +100 % kritische Trefferchance geben",
+      "skill": 140,
+      "roles": [
+        { "role": "rdps", "note": "Caster mit Einhandwaffe" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": null,
+        "merchantsFavor": 45,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11083, "name": "Soul Dust", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 11084, "name": "Large Glimmering Shard", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 11082, "name": "Greater Astral Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 249409, "name": "Cerulean Dye", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 249410, "name": "Sulfuric Acid", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 18260,
+      "type": "enchant",
+      "name": "Enchant Weapon - Healing Power",
+      "slots": ["weapon"],
+      "effect": "+55 Heilung, +19 Schaden",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 12803, "name": "Living Essence", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 7080, "name": "Essence of Water", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 18259,
+      "type": "enchant",
+      "name": "Enchant Weapon - Spell Power",
+      "slots": ["weapon"],
+      "effect": "+30 Zaubermacht",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 12, "bindsOnPickup": false },
+        { "itemId": 7078, "name": "Essence of Fire", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 7080, "name": "Essence of Water", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 7082, "name": "Essence of Air", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 13926, "name": "Golden Pearl", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 241191,
+      "type": "enchant",
+      "name": "Enchant Weapon - Grand Crusader",
+      "slots": ["weapon"],
+      "effect": "Nahkampftreffer: manchmal +120 Stärke für 20 s und 400 Heilung",
+      "skill": 280,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 241201,
+      "type": "enchant",
+      "name": "Enchant Weapon - Grand Sorcerer",
+      "slots": ["weapon"],
+      "effect": "Zauber: manchmal +70 Zaubermacht für 20 s und 400 Mana",
+      "skill": 280,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 274394,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Spellblasting",
+      "slots": ["weapon2h"],
+      "effect": "+65 Zaubermacht",
+      "skill": 300,
+      "roles": [
+        { "role": "rdps", "note": "Caster" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 24, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true },
+        { "itemId": 8831, "name": "Purple Lotus", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249525,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Mighty Spell Power",
+      "slots": ["weapon2h"],
+      "effect": "+55 Zaubermacht",
+      "skill": 300,
+      "roles": [
+        { "role": "rdps", "note": "Caster, Alternative ohne Blood of Heroes" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 248819, "name": "Fel Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 7076, "name": "Essence of Earth", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 12808, "name": "Essence of Undeath", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 248820, "name": "Torbernite", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249526,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Mighty Healing Power",
+      "slots": ["weapon2h"],
+      "effect": "+100 Heilung, +34 Schaden",
+      "skill": 300,
+      "roles": [
+        { "role": "healer", "note": "eigene Wahl nach Client-Wert, keine Guide-Empfehlung" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 248819, "name": "Fel Crystal", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 249726, "name": "Azerothium Bar", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249274, "name": "Stranglevine", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 248820, "name": "Torbernite", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 22392,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Agility",
+      "slots": ["weapon2h"],
+      "effect": "+25 Beweglichkeit",
+      "skill": 290,
+      "roles": [
+        { "role": "rdps", "note": "Jäger" }
+      ],
+      "formula": {
+        "kind": "vendor",
+        "text": "Meilosh (Felwood 65.7, 2.8), Timbermaw Hold",
+        "standing": "Friendly",
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 14, "bindsOnPickup": false },
+        { "itemId": 7082, "name": "Essence of Air", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 249511,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Lesser Agility",
+      "slots": ["weapon2h"],
+      "effect": "+15 Beweglichkeit",
+      "skill": 210,
+      "roles": [
+        { "role": "rdps", "note": "Jäger, bis +25 erreichbar ist (eigene Wahl)" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Firemane Scout",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11137, "name": "Vision Dust", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11139, "name": "Large Glowing Shard", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 11174, "name": "Lesser Nether Essence", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 242361,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Grand Inquisitor",
+      "slots": ["weapon2h"],
+      "effect": "Nahkampftreffer: manchmal +200 Stärke für 20 s und 400 Heilung",
+      "skill": 280,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 241195,
+      "type": "enchant",
+      "name": "Enchant 2H Weapon - Grand Arcanist",
+      "slots": ["weapon2h"],
+      "effect": "Zauber: manchmal +140 Zaubermacht für 20 s und 400 Mana",
+      "skill": 280,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 10548,
+      "type": "item",
+      "name": "Sniper Scope",
+      "slots": ["ranged"],
+      "effect": "+7 Schaden auf Bogen oder Schusswaffe",
+      "skill": null,
+      "roles": [
+        { "role": "rdps", "note": "Jäger" }
+      ],
+      "formula": {
+        "kind": "crafted",
+        "text": "Ingenieur oder Auktionshaus",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": null
+      },
+      "materials": [
+        { "itemId": 10548, "name": "Sniper Scope", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Kein Enchant: fertiges Item, belegt aber den Verzauberungsplatz"
+      ],
+      "sources": ["wago-db2", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 274393,
+      "type": "enchant",
+      "name": "Enchant Off-Hand - Wisdom",
+      "slots": ["offhand"],
+      "effect": "+6 Intelligenz, +5 Willenskraft",
+      "skill": 300,
+      "roles": [
+        { "role": "healer", "note": null }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 18, "bindsOnPickup": false },
+        { "itemId": 7082, "name": "Essence of Air", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7080, "name": "Essence of Water", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16217,
+      "type": "enchant",
+      "name": "Enchant Shield - Greater Stamina",
+      "slots": ["shield"],
+      "effect": "+9 Ausdauer",
+      "skill": 265,
+      "roles": [
+        { "role": "tank", "note": "Krieger" }
+      ],
+      "formula": {
+        "kind": "vendor",
+        "text": "Daniel Bartlett (Horde: Undercity 64.1, 37.4) oder Mythrin'dir (Allianz: Darnassus 61.0, 17.7)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 16222,
+      "type": "enchant",
+      "name": "Enchant Shield - Superior Spirit",
+      "slots": ["shield"],
+      "effect": "+9 Willenskraft",
+      "skill": 280,
+      "roles": [
+        { "role": "healer", "note": "eigene Wahl nach Client-Wert, keine Guide-Empfehlung" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Scarlet Warder (Eastern Plaguelands)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 274400,
+      "type": "enchant",
+      "name": "Enchant Shield - Critical Strike",
+      "slots": ["shield"],
+      "effect": "+1 % kritische Trefferchance",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 15, "bindsOnPickup": false },
+        { "itemId": 12938, "name": "Blood of Heroes", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 274395,
+      "type": "enchant",
+      "name": "Enchant Shield - Excellent Stamina",
+      "slots": ["shield"],
+      "effect": "+12 Ausdauer",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 18, "bindsOnPickup": false },
+        { "itemId": 7076, "name": "Essence of Earth", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249503,
+      "type": "enchant",
+      "name": "Enchant Necklace - Healing Power",
+      "slots": ["neck"],
+      "effect": "+11 Heilung, +4 Schaden",
+      "skill": 210,
+      "roles": [
+        { "role": "healer", "note": null }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Friendly",
+        "merchantsFavor": 120,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249391, "name": "Pyrite", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249424, "name": "Rosecap", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249505,
+      "type": "enchant",
+      "name": "Enchant Necklace - Deflection",
+      "slots": ["neck"],
+      "effect": "+5 Verteidigung",
+      "skill": 210,
+      "roles": [
+        { "role": "tank", "note": null }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Friendly",
+        "merchantsFavor": 120,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 249409, "name": "Cerulean Dye", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 249430, "name": "Magenta Dye", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249502,
+      "type": "enchant",
+      "name": "Enchant Necklace - Spell Power",
+      "slots": ["neck"],
+      "effect": "+6 Zaubermacht",
+      "skill": 210,
+      "roles": [
+        { "role": "rdps", "note": "Caster" },
+        { "role": "mdps", "note": "Vergelter" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Friendly",
+        "merchantsFavor": 120,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 249409, "name": "Cerulean Dye", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 249430, "name": "Magenta Dye", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249504,
+      "type": "enchant",
+      "name": "Enchant Necklace - Agility",
+      "slots": ["neck"],
+      "effect": "+5 Beweglichkeit",
+      "skill": 210,
+      "roles": [
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": "Schurke, Katze" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Friendly",
+        "merchantsFavor": 120,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 249410, "name": "Sulfuric Acid", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249430, "name": "Magenta Dye", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249496,
+      "type": "enchant",
+      "name": "Enchant Necklace - Strength",
+      "slots": ["neck"],
+      "effect": "+5 Stärke",
+      "skill": 210,
+      "roles": [
+        { "role": "mdps", "note": "Krieger, Verstärker" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Friendly",
+        "merchantsFavor": 120,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 249410, "name": "Sulfuric Acid", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 249425, "name": "Bauxite", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16253,
+      "type": "enchant",
+      "name": "Enchant Chest - Greater Stats",
+      "slots": ["chest"],
+      "effect": "+4 auf alle Werte",
+      "skill": 300,
+      "roles": [
+        { "role": "healer", "note": null },
+        { "role": "tank", "note": "Krieger, Alternative zu Major Stamina" },
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": null }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Blackhand-Elite (Blackrock Spire) und Schlachtzugsgegner",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 15, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 10, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 16242,
+      "type": "enchant",
+      "name": "Enchant Chest - Major Intellect",
+      "slots": ["chest"],
+      "effect": "+10 Intelligenz",
+      "skill": 290,
+      "roles": [
+        { "role": "healer", "note": "Schamane" },
+        { "role": "rdps", "note": "Caster, Alternative zum Mystic Rugged Armor Kit" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Scarlet Enchanter (Eastern Plaguelands)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14343, "name": "Small Brilliant Shard", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 16221,
+      "type": "enchant",
+      "name": "Enchant Chest - Major Stamina",
+      "slots": ["chest"],
+      "effect": "+10 Ausdauer",
+      "skill": 275,
+      "roles": [
+        { "role": "tank", "note": "Krieger" }
+      ],
+      "formula": {
+        "kind": "vendor",
+        "text": "Qia (Winterspring 61.2, 37.2)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": 16000,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 14343, "name": "Small Brilliant Shard", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 252487,
+      "type": "item",
+      "name": "Mystic Rugged Armor Kit",
+      "slots": ["chest", "hands", "legs", "feet"],
+      "effect": "+6 Zaubermacht, +40 Rüstung",
+      "skill": null,
+      "roles": [
+        { "role": "healer", "note": "Handschuhe" },
+        { "role": "rdps", "note": "Caster: Brust, Handschuhe, Beine, Stiefel" }
+      ],
+      "formula": {
+        "kind": "crafted",
+        "text": "Lederer (Muster: Favor-Händler, Honored, 90 Merchant's Favor) oder Auktionshaus",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": null
+      },
+      "materials": [
+        { "itemId": 252487, "name": "Mystic Rugged Armor Kit", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Kein Enchant: fertiges Item, belegt aber den Verzauberungsplatz"
+      ],
+      "sources": ["wago-db2", "talentsforever-classes", "metammo-favor"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 15564,
+      "type": "item",
+      "name": "Rugged Armor Kit",
+      "slots": ["chest", "hands", "legs", "feet"],
+      "effect": "+5 Ausdauer, +40 Rüstung",
+      "skill": null,
+      "roles": [
+        { "role": "tank", "note": "Krieger: Beine; Bär: Brust, Beine, Stiefel, Handschuhe" }
+      ],
+      "formula": {
+        "kind": "crafted",
+        "text": "Lederer oder Auktionshaus",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": null
+      },
+      "materials": [
+        { "itemId": 15564, "name": "Rugged Armor Kit", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Kein Enchant: fertiges Item, belegt aber den Verzauberungsplatz"
+      ],
+      "sources": ["wago-db2", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 252488,
+      "type": "item",
+      "name": "Forceful Rugged Armor Kit",
+      "slots": ["chest", "hands", "legs", "feet"],
+      "effect": "+10 Angriffskraft, +40 Rüstung",
+      "skill": null,
+      "roles": [
+        { "role": "mdps", "note": "Schurke, Krieger: Beine und Stiefel" }
+      ],
+      "formula": {
+        "kind": "crafted",
+        "text": "Lederer oder Auktionshaus",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": null
+      },
+      "materials": [
+        { "itemId": 252488, "name": "Forceful Rugged Armor Kit", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Kein Enchant: fertiges Item, belegt aber den Verzauberungsplatz"
+      ],
+      "sources": ["wago-db2", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 19447,
+      "type": "enchant",
+      "name": "Enchant Bracer - Healing Power",
+      "slots": ["wrist"],
+      "effect": "+24 Heilung, +8 Schaden",
+      "skill": 300,
+      "roles": [
+        { "role": "healer", "note": null }
+      ],
+      "formula": {
+        "kind": "vendor",
+        "text": "Argent-Dawn-Quartiermeister: Hasana (Tirisfal Glades 83.3, 68.1), Lightspark (Western Plaguelands 42.8, 83.7), Miranda Breechlock (Eastern Plaguelands 71.8, 50.3)",
+        "standing": "Revered",
+        "merchantsFavor": null,
+        "vendorPrice": 60000,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 20, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 12803, "name": "Living Essence", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16251,
+      "type": "enchant",
+      "name": "Enchant Bracer - Superior Stamina",
+      "slots": ["wrist"],
+      "effect": "+9 Ausdauer",
+      "skill": 300,
+      "roles": [
+        { "role": "tank", "note": "Krieger" }
+      ],
+      "formula": {
+        "kind": "world-drop",
+        "text": "Weltdrop, z. B. Scarlet Hunter, Atal'ai High Priest, Spirestone Warlord",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 15, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249539,
+      "type": "enchant",
+      "name": "Enchant Bracer - Superior Deflection",
+      "slots": ["wrist"],
+      "effect": "+9 Verteidigung",
+      "skill": 300,
+      "roles": [
+        { "role": "tank", "note": "Bär" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 3, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Verzauberung laut Client +9 Verteidigung, Formeltext +6"
+      ],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["effect"]
+    },
+    {
+      "itemId": 274401,
+      "type": "enchant",
+      "name": "Enchant Bracer - Greater Spellpower",
+      "slots": ["wrist"],
+      "effect": "+16 Zaubermacht",
+      "skill": 300,
+      "roles": [
+        { "role": "rdps", "note": "Caster" },
+        { "role": "mdps", "note": "Vergelter" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 9, "bindsOnPickup": false },
+        { "itemId": 12808, "name": "Essence of Undeath", "quantity": 12, "bindsOnPickup": false },
+        { "itemId": 8831, "name": "Purple Lotus", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249524,
+      "type": "enchant",
+      "name": "Enchant Bracer - Superior Agility",
+      "slots": ["wrist"],
+      "effect": "+9 Beweglichkeit",
+      "skill": 295,
+      "roles": [
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": "Schurke, Katze" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Thuzadin Acolyte (Stratholme)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16246,
+      "type": "enchant",
+      "name": "Enchant Bracer - Superior Strength",
+      "slots": ["wrist"],
+      "effect": "+9 Stärke",
+      "skill": 295,
+      "roles": [
+        { "role": "mdps", "note": "Krieger, Verstärker" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Deadwind Warlock (Deadwind Pass)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 6, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 16219,
+      "type": "enchant",
+      "name": "Enchant Gloves - Greater Agility",
+      "slots": ["hands"],
+      "effect": "+10 Beweglichkeit",
+      "skill": 270,
+      "roles": [
+        { "role": "tank", "note": "Krieger" },
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": "Schurke" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Legashi Rogue (Azshara)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16202, "name": "Lesser Eternal Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 274398,
+      "type": "enchant",
+      "name": "Enchant Gloves - Superior Strength",
+      "slots": ["hands"],
+      "effect": "+15 Stärke",
+      "skill": 300,
+      "roles": [
+        { "role": "tank", "note": "Bär" },
+        { "role": "mdps", "note": "Krieger, Verstärker, Katze, Vergelter" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 4, "bindsOnPickup": false },
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 7076, "name": "Essence of Earth", "quantity": 2, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249534,
+      "type": "enchant",
+      "name": "Enchant Gloves - Arcane Power",
+      "slots": ["hands"],
+      "effect": "+20 Arkanschaden",
+      "skill": 300,
+      "roles": [
+        { "role": "rdps", "note": "Gleichgewicht-Druide, Arkan-Magier" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 12753, "name": "Skin of Shadow", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249535,
+      "type": "enchant",
+      "name": "Enchant Gloves - Natural Power",
+      "slots": ["hands"],
+      "effect": "+20 Naturschaden",
+      "skill": 300,
+      "roles": [
+        { "role": "rdps", "note": "Elementar-Schamane" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 248822, "name": "Death Lotus", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 249536,
+      "type": "enchant",
+      "name": "Enchant Gloves - Holy Power",
+      "slots": ["hands"],
+      "effect": "+20 Heiligschaden",
+      "skill": 300,
+      "roles": [
+        { "role": "mdps", "note": "Vergelter, Alternative" }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 5, "bindsOnPickup": false },
+        { "itemId": 13180, "name": "Stratholme Holy Water", "quantity": 2, "bindsOnPickup": true },
+        { "itemId": 12735, "name": "Frayed Abomination Stitching", "quantity": 1, "bindsOnPickup": true }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 20729,
+      "type": "enchant",
+      "name": "Enchant Gloves - Fire Power",
+      "slots": ["hands"],
+      "effect": "+20 Feuerschaden",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 7078, "name": "Essence of Fire", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 20728,
+      "type": "enchant",
+      "name": "Enchant Gloves - Frost Power",
+      "slots": ["hands"],
+      "effect": "+20 Frostschaden",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 7080, "name": "Essence of Water", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 20727,
+      "type": "enchant",
+      "name": "Enchant Gloves - Shadow Power",
+      "slots": ["hands"],
+      "effect": "+20 Schattenschaden",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 10, "bindsOnPickup": false },
+        { "itemId": 12808, "name": "Essence of Undeath", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 20730,
+      "type": "enchant",
+      "name": "Enchant Gloves - Healing Power",
+      "slots": ["hands"],
+      "effect": "+35 Heilung, +12 Schaden",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 12811, "name": "Righteous Orb", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 20731,
+      "type": "enchant",
+      "name": "Enchant Gloves - Superior Agility",
+      "slots": ["hands"],
+      "effect": "+15 Beweglichkeit",
+      "skill": 300,
+      "roles": [],
+      "formula": {
+        "kind": "unknown",
+        "text": null,
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 20725, "name": "Nexus Crystal", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 14344, "name": "Large Brilliant Shard", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 7082, "name": "Essence of Air", "quantity": 4, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "outof-formulas"],
+      "missing": ["formula.text"],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 289560,
+      "type": "enchant",
+      "name": "Enchant Boots - Speed",
+      "slots": ["feet"],
+      "effect": "+8 % Lauftempo",
+      "skill": 280,
+      "roles": [
+        { "role": "healer", "note": null },
+        { "role": "rdps", "note": "Caster" },
+        { "role": "mdps", "note": null }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 180,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 11178, "name": "Large Radiant Shard", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 8, "bindsOnPickup": false },
+        { "itemId": 11175, "name": "Greater Nether Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 12361, "name": "Blue Sapphire", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16220,
+      "type": "enchant",
+      "name": "Enchant Boots - Spirit",
+      "slots": ["feet"],
+      "effect": "+5 Willenskraft",
+      "skill": 275,
+      "roles": [
+        { "role": "healer", "note": "Alternative zu Speed" }
+      ],
+      "formula": {
+        "kind": "world-drop",
+        "text": "Weltdrop, auch aus Truhen",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 2, "bindsOnPickup": false },
+        { "itemId": 16202, "name": "Lesser Eternal Essence", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": ["formula.text"]
+    },
+    {
+      "itemId": 16215,
+      "type": "enchant",
+      "name": "Enchant Boots - Greater Stamina",
+      "slots": ["feet"],
+      "effect": "+7 Ausdauer",
+      "skill": 260,
+      "roles": [
+        { "role": "tank", "note": "Krieger" }
+      ],
+      "formula": {
+        "kind": "world-drop",
+        "text": "Weltdrop, z. B. Vilebranch Axe Thrower, Ice Thistle Yeti, Primordial Behemoth",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 11176, "name": "Dream Dust", "quantity": 6, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16245,
+      "type": "enchant",
+      "name": "Enchant Boots - Greater Agility",
+      "slots": ["feet"],
+      "effect": "+7 Beweglichkeit",
+      "skill": 295,
+      "roles": [
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": null }
+      ],
+      "formula": {
+        "kind": "world-drop",
+        "text": "Weltdrop, z. B. Heavy War Golem, Thunderhead Skystormer, Ghoul Ravener",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 8, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16216,
+      "type": "enchant",
+      "name": "Enchant Cloak - Greater Resistance",
+      "slots": ["cloak"],
+      "effect": "+5 auf alle Widerstände",
+      "skill": 265,
+      "roles": [
+        { "role": "healer", "note": null },
+        { "role": "rdps", "note": "Caster" }
+      ],
+      "formula": {
+        "kind": "drop",
+        "text": "Atal'ai Witch Doctor (Sunken Temple)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": null,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16202, "name": "Lesser Eternal Essence", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7077, "name": "Heart of Fire", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7075, "name": "Core of Earth", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7079, "name": "Globe of Water", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7081, "name": "Breath of Wind", "quantity": 1, "bindsOnPickup": false },
+        { "itemId": 7972, "name": "Ichor of Undeath", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 274399,
+      "type": "enchant",
+      "name": "Enchant Cloak - Agility",
+      "slots": ["cloak"],
+      "effect": "+5 Beweglichkeit",
+      "skill": 300,
+      "roles": [
+        { "role": "tank", "note": "Krieger" },
+        { "role": "rdps", "note": "Jäger" },
+        { "role": "mdps", "note": null }
+      ],
+      "formula": {
+        "kind": "favor-vendor",
+        "text": "Alynsia (Allianz: Three Corners, Redridge Mountains 11.2, 71.4) oder Beneris (Horde: bei Crossroads, The Barrens 49.6, 29.8)",
+        "standing": "Honored",
+        "merchantsFavor": 240,
+        "vendorPrice": null,
+        "bindsOnPickup": true
+      },
+      "materials": [
+        { "itemId": 16203, "name": "Greater Eternal Essence", "quantity": 3, "bindsOnPickup": false },
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 9, "bindsOnPickup": false },
+        { "itemId": 7078, "name": "Essence of Fire", "quantity": 1, "bindsOnPickup": false }
+      ],
+      "notes": [],
+      "sources": ["wago-db2", "metammo-favor", "outof-formulas", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    },
+    {
+      "itemId": 16224,
+      "type": "enchant",
+      "name": "Enchant Cloak - Superior Defense",
+      "slots": ["cloak"],
+      "effect": "+70 Rüstung",
+      "skill": 285,
+      "roles": [
+        { "role": "tank", "note": "Bär" }
+      ],
+      "formula": {
+        "kind": "vendor",
+        "text": "Lorelae Wintersong (Moonglade 48.2, 40.1)",
+        "standing": null,
+        "merchantsFavor": null,
+        "vendorPrice": 20000,
+        "bindsOnPickup": false
+      },
+      "materials": [
+        { "itemId": 16204, "name": "Illusion Dust", "quantity": 8, "bindsOnPickup": false }
+      ],
+      "notes": [
+        "Formel wird im Auktionshaus gehandelt"
+      ],
+      "sources": ["wago-db2", "outof-formulas", "talentsforever-enchanting", "talentsforever-classes"],
+      "missing": [],
+      "unconfirmed": []
+    }
+  ]
+}

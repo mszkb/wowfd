@@ -1,22 +1,23 @@
 /**
- * Gemeinsame Abfragelogik für /api/writs, /api/crates, /api/items, /api/coverage und MCP.
+ * Gemeinsame Abfragelogik für /api/writs, /api/crates, /api/enchants, /api/items, /api/coverage und MCP.
  * Jede Abfrage liest genau einen gespeicherten Snapshot (getStoredSnapshot) und rechnet dann
  * lokal – unabhängig davon, wie viele Writs, Kisten oder Items angefragt werden.
  */
 import { itemName, parseRegion, type Region } from "../config";
 import { DEFAULT_HOUSE, HOUSES, type SourceKey, type SourceSelection } from "../sources";
 import { getStoredSnapshot, type StoredSnapshot } from "../stored";
-import { CRAFTING_ITEM_IDS, DATASET } from "./dataset";
+import { CRAFTING_ITEM_IDS, DATASET, ENCHANTS } from "./dataset";
 import { coverageSummary } from "./importer";
 import {
   DEFAULT_PRICE_FIELD,
   PRICE_FIELDS,
   priceCrate,
+  priceEnchant,
   priceLookup,
   priceWrit,
   type PriceStatus,
 } from "./pricing";
-import { TIERS, type Side, type Tier } from "./types";
+import { ENCHANT_ROLES, ENCHANT_SLOTS, TIERS, type Side, type Tier } from "./types";
 
 export type Params = Record<string, string | number | (string | number)[] | null | undefined>;
 
@@ -197,6 +198,26 @@ export async function queryCrates(p: Params) {
     .map((c) => priceCrate(c, prices, DATASET.factions, ctx.side));
   const sorted = limitRows(sortRows(rows, str(p.sort), "totalCost"), p);
   return { meta: meta(ctx, stored), count: sorted.length, crates: pick(sorted, str(p.fields)) };
+}
+
+export async function queryEnchants(p: Params) {
+  const ctx = parseContext(p);
+  const roles = parseList(p.role, ENCHANT_ROLES, "role");
+  const slots = parseList(p.slot, ENCHANT_SLOTS, "slot");
+  const ids = parseIds(p.itemId ?? p.ids, "itemId");
+  const stored = await load(ctx);
+  const prices = priceLookup(stored.snapshot, ctx.selection.source, ctx.priceField);
+
+  const idSet = ids ? new Set(ids) : null;
+  const rows = ENCHANTS.enchants
+    .filter((e) => !roles || e.roles.some((r) => roles.includes(r.role)))
+    .filter((e) => !slots || e.slots.some((s) => slots.includes(s)))
+    .filter((e) => !idSet || idSet.has(e.itemId) || e.materials.some((m) => idSet.has(m.itemId)))
+    .map((e) => priceEnchant(e, prices, ENCHANTS.verifiedAt));
+  // Ohne sort bleibt die Reihenfolge nach Ausrüstungsplatz.
+  const sort = str(p.sort);
+  const sorted = limitRows(sort ? sortRows(rows, sort, sort) : rows, p);
+  return { meta: meta(ctx, stored), sources: ENCHANTS.sources, count: sorted.length, enchants: pick(sorted, str(p.fields)) };
 }
 
 export async function queryItems(p: Params) {

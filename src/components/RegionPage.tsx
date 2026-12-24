@@ -89,7 +89,8 @@ export default async function RegionPage({ region }: { region: Region }) {
           <strong>quantity</strong> die angebotene Menge und <strong>auctions</strong> die Zahl der
           Angebote. Ein Klick auf eine Zeile zeigt den Preisverlauf, ein Klick auf den Namen
           kopiert ihn, der Stern setzt ein Item auf die Watchlist. Unten stehen alle Craftsman&apos;s
-          Writs und Waylaid Crates mit Kosten, Ruf und Nettokosten je 1000 Ruf.
+          Writs und Waylaid Crates mit Kosten, Ruf und Nettokosten je 1000 Ruf sowie die besten
+          Verzauberungen je Rolle mit Formelquelle und Reagenzien.
         </p>
       </header>
       {!prices && <noscript>Die Preise konnten nicht geladen werden.</noscript>}
@@ -100,6 +101,7 @@ export default async function RegionPage({ region }: { region: Region }) {
         {" · "}Maschinenlesbar: <a href={`/api/prices?region=${region}`}>/api/prices?region={region}</a>
         {" · "}<a href="/api/writs">/api/writs</a>
         {" · "}<a href="/api/crates">/api/crates</a>
+        {" · "}<a href="/api/enchants">/api/enchants</a>
         {" · "}<a href="/openapi.json">OpenAPI</a>
         {" · "}<a href="/llms.txt">llms.txt</a>
       </footer>

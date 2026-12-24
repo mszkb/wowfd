@@ -1,9 +1,9 @@
 {
  "openapi": "3.1.0",
  "info": {
-  "title": "WoW-Forever-Preise: Writs, Waylaid Crates, Items",
+  "title": "WoW-Forever-Preise: Writs, Waylaid Crates, Verzauberungen, Items",
   "version": "1.0.0",
-  "description": "Nur lesende JSON-API für KI-Assistenten. Alle Antworten kommen aus dem lokalen Datenbestand (src/data/crafting.json) und dem zuletzt gespeicherten Preis-Snapshot; Leseanfragen lösen keine Anfragen an Blizzard oder TSM aus. Beträge in Kupfer. meta nennt Datenstand (dataUpdatedAt, ageSeconds, stale) und Warnungen. Unbelegte Werte sind null; accuracy=estimate und assumptions nennen Annahmen. Limit: 120 Anfragen/Minute je IP, GET-Antworten 5 Minuten CDN-gecacht. MCP (read-only): POST /api/mcp."
+  "description": "Nur lesende JSON-API für KI-Assistenten. Alle Antworten kommen aus dem lokalen Datenbestand (src/data/crafting.json, src/data/enchants.json) und dem zuletzt gespeicherten Preis-Snapshot; Leseanfragen lösen keine Anfragen an Blizzard oder TSM aus. Beträge in Kupfer. meta nennt Datenstand (dataUpdatedAt, ageSeconds, stale) und Warnungen. Unbelegte Werte sind null; accuracy=estimate und assumptions nennen Annahmen. Limit: 120 Anfragen/Minute je IP, GET-Antworten 5 Minuten CDN-gecacht. MCP (read-only): POST /api/mcp."
  },
  "servers": [
   {
@@ -304,6 +304,172 @@
            "type": "array",
            "items": {
             "$ref": "#/components/schemas/Crate"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "$ref": "#/components/responses/BadRequest"
+     },
+     "429": {
+      "$ref": "#/components/responses/TooMany"
+     }
+    }
+   }
+  },
+  "/api/enchants": {
+   "get": {
+    "operationId": "getEnchants",
+    "summary": "Beste Verzauberungen je Rolle mit Formelquelle und Reagenzien",
+    "parameters": [
+     {
+      "name": "region",
+      "in": "query",
+      "description": "Region",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "eu",
+        "us"
+       ],
+       "default": "eu"
+      }
+     },
+     {
+      "name": "source",
+      "in": "query",
+      "description": "tsm = Regionsstatistik über alle Realms (Standard), blizzard = Angebote eines Auktionshauses. Mit house oder ruleset automatisch blizzard.",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "tsm",
+        "blizzard"
+       ]
+      }
+     },
+     {
+      "name": "house",
+      "in": "query",
+      "description": "Blizzard-Auktionshaus: 111/114/117 Normal (Allianz/Horde/Blackwater), 110/113/116 PvP, 119/120/121 Roleplay, 123/124/125 Roleplay PvP",
+      "schema": {
+       "type": "integer"
+      }
+     },
+     {
+      "name": "ruleset",
+      "in": "query",
+      "description": "Statt house: Regelwerk (normal = PvE), zusammen mit faction",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "normal",
+        "pvp",
+        "roleplay",
+        "roleplay-pvp"
+       ]
+      }
+     },
+     {
+      "name": "faction",
+      "in": "query",
+      "description": "Ruf-Fraktion (horde = Durotar Supply and Logistics, alliance = Azeroth Commerce Authority); mit ruleset auch Auktionshaus",
+      "schema": {
+       "type": "string",
+       "enum": [
+        "horde",
+        "alliance"
+       ]
+      }
+     },
+     {
+      "name": "price",
+      "in": "query",
+      "description": "Preisfeld. tsm: marketValue (Standard), historical, avgSalePrice; blizzard: minBuyout",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "role",
+      "in": "query",
+      "description": "healer, tank, rdps (Fernkampf/Caster), mdps (Nahkampf); kommagetrennt",
+      "schema": {
+       "type": "string",
+       "example": "tank"
+      }
+     },
+     {
+      "name": "slot",
+      "in": "query",
+      "description": "weapon, weapon2h, ranged, offhand, shield, neck, chest, wrist, hands, legs, feet, cloak; kommagetrennt",
+      "schema": {
+       "type": "string",
+       "example": "weapon,weapon2h"
+      }
+     },
+     {
+      "name": "itemId",
+      "in": "query",
+      "description": "Kommagetrennte Formel- oder Reagenzien-IDs",
+      "schema": {
+       "type": "string",
+       "example": "16252"
+      }
+     },
+     {
+      "name": "fields",
+      "in": "query",
+      "description": "Kommagetrennte Feldnamen je Eintrag (itemId ist immer dabei), z. B. name,netCostPer1000Rep",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "sort",
+      "in": "query",
+      "description": "Sortierfeld, '-' davor = absteigend; null-Werte immer zuletzt",
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "description": "Höchstens so viele Einträge",
+      "schema": {
+       "type": "integer",
+       "minimum": 1
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Verzauberungen, ohne sort nach Ausrüstungsplatz",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "meta": {
+           "$ref": "#/components/schemas/Meta"
+          },
+          "sources": {
+           "type": "array",
+           "items": {
+            "type": "object"
+           },
+           "description": "Quellen zu den IDs in enchants[].sources"
+          },
+          "count": {
+           "type": "integer"
+          },
+          "enchants": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Enchant"
            }
           }
          }
@@ -641,9 +807,10 @@
      "no_listings",
      "no_price_data",
      "not_in_snapshot",
-     "unresolved_item"
+     "unresolved_item",
+     "binds_on_pickup"
     ],
-    "description": "ok; no_listings = verfolgt, aber kein Angebot im Auktionshaus (blizzard); no_price_data = Quelle hat keine Statistik/keinen Wert; not_in_snapshot = nicht verfolgt oder kein Snapshot; unresolved_item = Itemname ohne ID"
+    "description": "ok; no_listings = verfolgt, aber kein Angebot im Auktionshaus (blizzard); no_price_data = Quelle hat keine Statistik/keinen Wert; not_in_snapshot = nicht verfolgt oder kein Snapshot; unresolved_item = Itemname ohne ID; binds_on_pickup = seelengebundenes Reagenz, nicht kaufbar (nur Verzauberungen)"
    },
    "Meta": {
     "type": "object",
@@ -1123,6 +1290,192 @@
        "type": "string"
       },
       "description": "Felder, deren Wert nur eine Quelle oder unbestätigte Spielerberichte belegen (z. B. merchantsFavor, goldReward, requiredItems.quantity, turnIn, notes); die Kosten gelten dann als estimate"
+     }
+    }
+   },
+   "Enchant": {
+    "type": "object",
+    "properties": {
+     "itemId": {
+      "type": "integer",
+      "description": "Item-ID der Formel; bei type=item das fertige Item"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "enchant",
+       "item"
+      ],
+      "description": "item = Rüstungsset oder Zielfernrohr, belegt den Verzauberungsplatz"
+     },
+     "name": {
+      "type": "string"
+     },
+     "slots": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "effect": {
+      "type": "string"
+     },
+     "skill": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Verlangte Verzauberkunst-Fertigkeit"
+     },
+     "roles": {
+      "type": "array",
+      "description": "Empfohlen für; leer = keine Empfehlung",
+      "items": {
+       "type": "object",
+       "properties": {
+        "role": {
+         "type": "string",
+         "enum": [
+          "healer",
+          "tank",
+          "rdps",
+          "mdps"
+         ]
+        },
+        "note": {
+         "type": [
+          "string",
+          "null"
+         ],
+         "description": "Klasse oder Einschränkung"
+        }
+       }
+      }
+     },
+     "formula": {
+      "type": "object",
+      "description": "Woher die Formel kommt",
+      "properties": {
+       "kind": {
+        "type": "string",
+        "enum": [
+         "favor-vendor",
+         "vendor",
+         "drop",
+         "world-drop",
+         "crafted",
+         "unknown"
+        ]
+       },
+       "text": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "NPC und Ort; null = keine Quelle bekannt"
+       },
+       "standing": {
+        "type": [
+         "string",
+         "null"
+        ],
+        "description": "Verlangte Rufstufe"
+       },
+       "merchantsFavor": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       },
+       "vendorPrice": {
+        "type": [
+         "integer",
+         "null"
+        ],
+        "description": "Händlerpreis in Kupfer"
+       },
+       "bindsOnPickup": {
+        "type": [
+         "boolean",
+         "null"
+        ]
+       }
+      }
+     },
+     "formulaPrice": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Auktionshauspreis der Formel in Kupfer"
+     },
+     "formulaPriceStatus": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Preisstatus; null = Formel nicht handelbar"
+     },
+     "materials": {
+      "type": "array",
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      },
+      "description": "Reagenzien; priceStatus=binds_on_pickup = nicht kaufbar"
+     },
+     "materialCost": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Handelbare Reagenzien für eine Anwendung in Kupfer"
+     },
+     "accuracy": {
+      "type": "string",
+      "enum": [
+       "exact",
+       "estimate"
+      ]
+     },
+     "assumptions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "warnings": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "notes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "verifiedAt": {
+      "type": "string"
+     },
+     "missing": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "unconfirmed": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "z. B. formula.text = Quelle steht in einer Datenbank, im Spiel noch nicht belegt"
      }
     }
    },

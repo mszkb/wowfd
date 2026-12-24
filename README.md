@@ -11,6 +11,7 @@ Persistenz ausschließlich in Vercel Blob.
 | `GET /api/history?itemId=…&region=…&days=30` | Verlauf eines Items für die Charts. |
 | `GET /api/cron` | Speichert EU und US (TSM und die Blizzard-Häuser aus `CRON_BLIZZARD_HOUSES`, Standard alle). Nur mit `Authorization: Bearer $CRON_SECRET`. |
 | `GET /api/writs`, `/api/crates` | Alle Craftsman's Writs bzw. Waylaid Crates mit Preisen und berechneten Kosten, in einer Anfrage. |
+| `GET /api/enchants?role=…` | Beste Verzauberungen je Rolle mit Formelquelle, Reagenzien und Materialkosten. |
 | `GET /api/items?ids=…`, `POST /api/items/batch` | Preise von bis zu 500 Items. |
 | `GET /api/coverage` | Data-Coverage-Report. |
 | `POST /api/mcp` | Read-only MCP-Server mit denselben Daten. |
@@ -26,6 +27,9 @@ Blizzard Static API, braucht `BLIZZARD_CLIENT_ID`/`BLIZZARD_CLIENT_SECRET`; hint
 zusätzlich `NODE_USE_ENV_PROXY=1`). Der Import ist wiederholbar, schreibt
 `docs/data-coverage.md` und übernimmt geprüfte Ergänzungen aus `src/data/crafting-overrides.json`.
 Tests: `npm test`.
+
+Die Verzauberungen (`src/data/enchants.json`) sind von Hand gepflegt, siehe
+[`docs/crafting-data.md`](docs/crafting-data.md#verzauberungen).
 
 ## Seiten und Auffindbarkeit
 

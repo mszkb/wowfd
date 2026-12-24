@@ -1,11 +1,11 @@
 /**
- * Preisberechnung für Writs und Waylaid Crates aus einem vorhandenen Snapshot.
+ * Preisberechnung für Writs, Waylaid Crates und Verzauberungen aus einem vorhandenen Snapshot.
  * Rein und synchron: keine Netzwerkzugriffe, ein Snapshot reicht für beliebig viele Writs.
  * Alle Geldbeträge in Kupfer (10.000 Kupfer = 1 Gold).
  */
 import type { SourceKey } from "../sources";
 import type { Snapshot } from "../tsm";
-import type { Crate, CraftingDataset, ItemRef, Side, Writ } from "./types";
+import type { Crate, CraftingDataset, Enchant, ItemRef, Side, Writ } from "./types";
 
 /**
  * ok: Preis vorhanden.
@@ -289,5 +289,48 @@ export function priceCrate(crate: Crate, prices: PriceLookup, factions: Crafting
     verifiedAt: crate.verifiedAt,
     missing: crate.missing,
     unconfirmed: crate.unconfirmed,
+  };
+}
+
+export interface EnchantView extends Omit<Enchant, "materials"> {
+  /** Auktionshauspreis der Formel; null auch, wenn sie beim Aufheben bindet. */
+  formulaPrice: number | null;
+  /** null = Formel nicht handelbar oder Eintrag ohne Formel. */
+  formulaPriceStatus: PriceStatus | null;
+  /** Reagenzien; seelengebundene haben keinen Preis (priceStatus "binds_on_pickup"). */
+  materials: (Omit<Line, "priceStatus"> & { priceStatus: Line["priceStatus"] | "binds_on_pickup" })[];
+  /** Summe der handelbaren Reagenzien für eine Anwendung. */
+  materialCost: number | null;
+  accuracy: "exact" | "estimate";
+  assumptions: string[];
+  warnings: string[];
+  verifiedAt: string;
+}
+
+export function priceEnchant(enchant: Enchant, prices: PriceLookup, verifiedAt: string): EnchantView {
+  const formula = enchant.formula.bindsOnPickup === false ? prices(enchant.itemId) : null;
+  const tradeable = enchant.materials.filter((m) => !m.bindsOnPickup).map((m) => line(m, prices));
+  const bound = enchant.materials.filter((m) => m.bindsOnPickup);
+  const assumptions = [
+    ...(bound.length
+      ? [`Ohne ${bound.map((m) => `${m.quantity}× ${m.name}`).join(", ")} gerechnet (bindet beim Aufheben, nicht kaufbar)`]
+      : []),
+    ...bulkAssumption(tradeable),
+  ];
+  return {
+    ...enchant,
+    formulaPrice: formula?.price ?? null,
+    formulaPriceStatus: formula?.status ?? null,
+    materials: [
+      ...tradeable,
+      ...bound.map(({ itemId, name, quantity }) => ({
+        itemId, name, quantity, quantityUsed: quantity, unitPrice: null, priceStatus: "binds_on_pickup" as const, cost: null,
+      })),
+    ],
+    materialCost: sum(tradeable.map((l) => l.cost)),
+    accuracy: assumptions.length ? "estimate" : "exact",
+    assumptions,
+    warnings: warningsFor(tradeable),
+    verifiedAt,
   };
 }
